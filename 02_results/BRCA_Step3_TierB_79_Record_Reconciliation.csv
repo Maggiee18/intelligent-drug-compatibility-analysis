@@ -1,0 +1,9 @@
+"Manual_Review_Class","TierB_Recommendation","In_Existing_Provisional_TierB","Record_Count"
+"Broad kinase / phenotypic - exploratory","Do not automatically promote",FALSE,2
+"Human cellular / whole-blood functional assay","Tier B candidate - validation pending",FALSE,22
+"Human recombinant target functional assay","Tier B candidate - validation pending",FALSE,12
+"Human recombinant target functional assay","Tier B candidate - validation pending",TRUE,5
+"Human target named - assay format needs review","Do not automatically promote",FALSE,6
+"Target named - species/assay context unresolved","Do not automatically promote",FALSE,22
+"Target-specific biochemical binding - species unresolved","Do not automatically promote",FALSE,1
+"Target/organism unresolved","Do not automatically promote",FALSE,9

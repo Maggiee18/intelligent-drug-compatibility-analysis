@@ -1,0 +1,34 @@
+TCGA-BRCA STEP 1: MULTI-OMICS CANDIDATE SCORING AUDIT
+
+Candidate genes: 157
+Strict four-omics complete genes: 91
+Missingness-aware scored genes: 157
+
+PRIMARY SCORING METHOD
+Expression score: mean of zero-based percentile ranks of absolute logFC and -log10(adjusted p-value).
+Methylation score: same within-omics normalization using absolute tumour-normal beta-value difference and adjusted significance.
+CNV score: same within-omics normalization using absolute tumour-normal overlap-weighted segment-signal difference and adjusted significance.
+Mutation score: zero-based percentile rank of mutation frequency across all 157 candidate genes.
+Strict integrated score: equal-weight mean of all four component scores, for 91 complete genes.
+Missingness-aware score: mean of available component scores, reported separately for all 157 genes.
+
+MUTATION NORMALIZATION SENSITIVITY
+Positive-only mutation normalization was retained in the original integrated table as a sensitivity version.
+All-157 mutation normalization is used in the primary table.
+The two strict rankings had Spearman correlation 0.992467 and top-20 overlap 18 of 20.
+
+WEIGHT SENSITIVITY
+Alternative schemes emphasized one omics component at 40%, with the other three at 20% each.
+Primary ranking correlations versus equal weighting ranged from 0.9457238 to 0.9763816.
+Top-20 overlap ranged from 14 to 19 genes.
+
+METHODOLOGICAL SAFEGUARDS
+Methylation beta differences and CNV segment-signal differences are distinct biological measurements.
+Only within-omics normalized scores, not raw effect sizes, are combined.
+Methylation results are not assumed to be promoter-specific.
+Mutation frequencies use 58 evaluable patients; all candidate genes have mutation counts.
+No zero adjusted p-values were detected in the expression, methylation, or CNV evidence columns.
+No adjusted-p-value flooring was required for the current data.
+Missing evidence is not interpreted as evidence of no biological effect.
+
+Interpretation: rankings are prioritization evidence, not proof of causality, drug efficacy, or clinical actionability.

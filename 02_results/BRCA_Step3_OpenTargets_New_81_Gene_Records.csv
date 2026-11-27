@@ -1,0 +1,2 @@
+"Gene","Ensembl_ID","Drug_ID","Drug_Name","Drug_Type","Clinical_Stage","Target_Mechanism_Matched","Action_Type","Mechanism","Associated_Diseases","Evidence_Interpretation","Evidence_Source"
+"SMAD7","ENSG00000101665","CHEMBL3707383","MONGERSEN SODIUM","Oligonucleotide","PHASE_3","TRUE","ANTISENSE INHIBITOR","SMAD-7 mRNA antisense inhibitor","Crohn disease; ulcerative colitis","Open Targets drug/clinical-candidate association; mechanism specificity requires independent assessment","Open Targets"

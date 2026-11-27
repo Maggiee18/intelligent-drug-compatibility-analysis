@@ -1,0 +1,7 @@
+"molecule_chembl_id","molecule_pref_name","standard_type","Assay_Type","Records","Exact","Non_exact","Confidence_9"
+"CHEMBL2107337","ENZASTAURIN HYDROCHLORIDE","IC50","B",1,1,0,1
+"CHEMBL2107337","ENZASTAURIN HYDROCHLORIDE","Inhibition","B",1,1,0,1
+"CHEMBL300138","ENZASTAURIN","IC50","B",6,5,1,6
+"CHEMBL300138","ENZASTAURIN","IC50","F",1,0,1,1
+"CHEMBL300138","ENZASTAURIN","Kd","B",1,1,0,1
+"CHEMBL574737","UCN-01","Kd","B",1,1,0,1

@@ -1,0 +1,6 @@
+"Gene","Drug_ID","Drug_Name","A_Score","Action_Types","Mechanisms","A_Score_Interpretation","A_Specificity_Review","V_Score","V_Evidence_Status"
+"MMP9","CHEMBL3833374","ANDECALIXIMAB",1,"INHIBITOR","Matrix metalloproteinase 9 inhibitor","Action direction aligns with the provisional target-role hypothesis","No additional specificity flag",,"Pending independent functional evidence"
+"MMP9","CHEMBL4297352","AZD-1236",1,"INHIBITOR","Matrix metalloproteinase 9 inhibitor","Action direction aligns with the provisional target-role hypothesis","No additional specificity flag",,"Pending independent functional evidence"
+"MMP9","CHEMBL440498","CTS-1027",1,"INHIBITOR","Matrix metalloproteinase 9 inhibitor","Action direction aligns with the provisional target-role hypothesis","No additional specificity flag",,"Pending independent functional evidence"
+"MMP9","CHEMBL279785","MARIMASTAT",1,"INHIBITOR","Matrix metalloproteinase 9 inhibitor","Action direction aligns with the provisional target-role hypothesis","No additional specificity flag",,"Pending independent functional evidence"
+"MMP9","CHEMBL76222","REBIMASTAT",1,"INHIBITOR","Matrix metalloproteinase 9 inhibitor","Action direction aligns with the provisional target-role hypothesis","No additional specificity flag",,"Pending independent functional evidence"

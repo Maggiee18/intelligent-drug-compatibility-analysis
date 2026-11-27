@@ -1,0 +1,2 @@
+"target_chembl_id_source","molecule_chembl_id","assay_chembl_id_source","document_chembl_id_source","Endpoint","source_standard_type","source_value","source_units","Records_In_Group","Activity_IDs","Genes","Drugs"
+"CHEMBL230","CHEMBL118","CHEMBL762907","CHEMBL1132956","IC50","IC50",40,"nM",2,"403122;414342","PTGS2","CELECOXIB"

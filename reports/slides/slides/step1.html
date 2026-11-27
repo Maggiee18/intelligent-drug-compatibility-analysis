@@ -1,0 +1,13 @@
+<section id="step1" class="alt">
+<p class="eyebrow">Stage 1</p>
+<h2>Each tumour compared with its own normal tissue, four ways</h2>
+<div class="row" style="gap:24px">
+<div class="card r" style="--i:0"><h3>Expression</h3><p class="body">limma, paired design<br>q &lt; 0.05, |logFC| ≥ 1</p><p class="tag">39 of 96 significant</p></div>
+<div class="card r" style="--i:1"><h3>Methylation</h3><p class="body">paired limma, 90 pairs<br>|Δβ| ≥ 0.1</p><p class="tag">all 157 measured</p></div>
+<div class="card r" style="--i:2"><h3>Copy number</h3><p class="body">overlap weighted gene values, 58 pairs</p><p class="tag">111 of 151 significant</p></div>
+<div class="card r" style="--i:3"><h3>Mutation</h3><p class="body">frequency across 58 patients</p><p class="tag">20 genes mutated</p></div>
+</div>
+<div class="band"><p><b>Strict score:</b> mean of the four layer percentiles, 91 genes with all layers</p><p><b>Missingness aware score:</b> mean of the layers that exist, all 157 genes. Missing is never zero.</p></div>
+<div class="foot"><p style="font-size:24px">Intelligent Drug Compatibility Analysis · SRM University AP</p><div class="pg"></div></div>
+<aside>Each layer score is a percentile between 0 and 1, so the layers can be averaged fairly.</aside>
+</section>

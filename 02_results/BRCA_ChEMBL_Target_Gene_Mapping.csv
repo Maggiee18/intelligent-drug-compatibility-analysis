@@ -1,0 +1,59 @@
+"Target_ID","Target_Name","UniProt_ID","Gene_Symbols","Retrieved"
+"CHEMBL3217395","Angiopoietin-1","Q15389","ANGPT1; KIAA0003",TRUE
+"CHEMBL3580489","Angiopoietin-2","O15123","ANGPT2",TRUE
+"CHEMBL321","Matrix metalloproteinase-9","P14780","CLG4B; MMP9",TRUE
+"CHEMBL332","Interstitial collagenase","P03956","CLG; MMP1",TRUE
+"CHEMBL4393","Macrophage metalloelastase","P39900","HME; MMP12",TRUE
+"CHEMBL333","72 kDa type IV collagenase","P08253","CLG4A; MMP2",TRUE
+"CHEMBL283","Stromelysin-1","P08254","MMP3; STMY1",TRUE
+"CHEMBL4073","Matrilysin","P09237","MMP7; MPSL1; PUMP1",TRUE
+"CHEMBL3869","Matrix metalloproteinase-14","P50281","MMP14",TRUE
+"CHEMBL4588","Neutrophil collagenase","P22894","CLG1; MMP8",TRUE
+"CHEMBL280","Collagenase 3","P45452","MMP13",TRUE
+"CHEMBL2094257","Adenosine A2 receptor","P29275","ADORA2B",TRUE
+"CHEMBL2094257","Adenosine A2 receptor","P29274","ADORA2; ADORA2A",TRUE
+"CHEMBL2363066","3',5'-cyclic phosphodiesterase","O76074","PDE5; PDE5A",TRUE
+"CHEMBL2363066","3',5'-cyclic phosphodiesterase","P27815","DPDE2; PDE4A",TRUE
+"CHEMBL2363066","3',5'-cyclic phosphodiesterase","Q14432","PDE3A",TRUE
+"CHEMBL2363066","3',5'-cyclic phosphodiesterase","Q13956","PDE6H",TRUE
+"CHEMBL2363066","3',5'-cyclic phosphodiesterase","P18545","PDEG; PDE6G",TRUE
+"CHEMBL2363066","3',5'-cyclic phosphodiesterase","O00408","PDE2A",TRUE
+"CHEMBL2363066","3',5'-cyclic phosphodiesterase","Q13946","PDE7A",TRUE
+"CHEMBL2363066","3',5'-cyclic phosphodiesterase","P54750","PDE1A",TRUE
+"CHEMBL2363066","3',5'-cyclic phosphodiesterase","O76083","PDE9A",TRUE
+"CHEMBL2363066","3',5'-cyclic phosphodiesterase","P35913","PDEB; PDE6B",TRUE
+"CHEMBL2363066","3',5'-cyclic phosphodiesterase","Q08499","DPDE3; PDE4D",TRUE
+"CHEMBL2363066","3',5'-cyclic phosphodiesterase","Q07343","DPDE4; PDE4B",TRUE
+"CHEMBL2363066","3',5'-cyclic phosphodiesterase","O43924","PDED; PDE6D",TRUE
+"CHEMBL2363066","3',5'-cyclic phosphodiesterase","P16499","PDEA; PDE6A",TRUE
+"CHEMBL2363066","3',5'-cyclic phosphodiesterase","Q13370","PDE3B",TRUE
+"CHEMBL2363066","3',5'-cyclic phosphodiesterase","P51160","PDEA2; PDE6C",TRUE
+"CHEMBL2363066","3',5'-cyclic phosphodiesterase","O95263","PDE8B",TRUE
+"CHEMBL2363066","3',5'-cyclic phosphodiesterase","Q9Y233","PDE10A",TRUE
+"CHEMBL2363066","3',5'-cyclic phosphodiesterase","Q01064","PDE1B1; PDES1B; PDE1B",TRUE
+"CHEMBL2363066","3',5'-cyclic phosphodiesterase","Q08493","DPDE1; PDE4C",TRUE
+"CHEMBL2363066","3',5'-cyclic phosphodiesterase","Q14123","PDE1C",TRUE
+"CHEMBL2363066","3',5'-cyclic phosphodiesterase","O60658","PDE8A",TRUE
+"CHEMBL2363066","3',5'-cyclic phosphodiesterase","Q9NP56","PDE7B",TRUE
+"CHEMBL301","Cyclin-dependent kinase 2","P24941","CDK2; CDKN2",TRUE
+"CHEMBL331","Cyclin-dependent kinase 4","P11802","CDK4",TRUE
+"CHEMBL2508","Cyclin-dependent kinase 6","Q00534","CDK6; CDKN6",TRUE
+"CHEMBL4630","Serine/threonine-protein kinase Chk1","O14757","CHEK1; CHK1",TRUE
+"CHEMBL2534","3-phosphoinositide-dependent protein kinase 1","O15530","PDK1; PDPK1",TRUE
+"CHEMBL2093867","Protein kinase C (PKC)","O94806","EPK2; PRKCN; PRKD3",TRUE
+"CHEMBL2093867","Protein kinase C (PKC)","P41743","DXS1179E; PRKCI",TRUE
+"CHEMBL2093867","Protein kinase C (PKC)","P17252","PKCA; PRKACA; PRKCA",TRUE
+"CHEMBL2093867","Protein kinase C (PKC)","P05129","PKCG; PRKCG",TRUE
+"CHEMBL2093867","Protein kinase C (PKC)","Q05655","PRKCD; Synonyms=PKCD",TRUE
+"CHEMBL2093867","Protein kinase C (PKC)","P05771","PKCB; PRKCB; PRKCB1",TRUE
+"CHEMBL2093867","Protein kinase C (PKC)","Q05513","PKC2; PRKCZ",TRUE
+"CHEMBL2093867","Protein kinase C (PKC)","Q02156","PKCE; PRKCE",TRUE
+"CHEMBL2093867","Protein kinase C (PKC)","P24723","PKCL; PRKCH; PRKCL",TRUE
+"CHEMBL2093867","Protein kinase C (PKC)","Q15139","PKD; PKD1; PRKCM; PRKD1",TRUE
+"CHEMBL2093867","Protein kinase C (PKC)","Q04759","PRKCQ; PRKCT",TRUE
+"CHEMBL3045","Protein kinase C beta type","P05771","PKCB; PRKCB; PRKCB1",TRUE
+"CHEMBL2094253","Cyclooxygenase","P35354","COX2; PTGS2; Synonyms=COX2",TRUE
+"CHEMBL2094253","Cyclooxygenase","P23219","COX1; PTGS1; Synonyms=COX1",TRUE
+"CHEMBL230","Prostaglandin G/H synthase 2","P35354","COX2; PTGS2; Synonyms=COX2",TRUE
+"CHEMBL2243","Fatty-acid amide hydrolase 1","O00519","FAAH; FAAH1",TRUE
+"CHEMBL4794","Transient receptor potential cation channel subfamily V member 1","Q8NER1","TRPV1; VR1",TRUE

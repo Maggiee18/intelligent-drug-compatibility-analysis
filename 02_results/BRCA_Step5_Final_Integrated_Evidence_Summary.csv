@@ -1,0 +1,3 @@
+Evidence_Type,Dataset,Total_Breast_Models,Models_With_Data,Candidate_Genes,Genes_Mapped,Main_Finding,Interpretation
+DepMap CRISPR gene dependency,DepMap Public 26Q3,123,67,157,156,MYC showed strong median dependency; MRPL28 and HSF1 showed moderate median dependency.,Cell-line gene dependency; does not establish drug sensitivity or clinical efficacy.
+PRISM compound response,PRISM 24Q2 primary screen,26,26,,,UCN-01 synonym candidate showed the strongest negative median response; aspirin showed weaker depletion.,Single-dose 2.5 uM cell-line response; not an IC50 or clinical efficacy measurement.

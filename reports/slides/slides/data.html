@@ -1,0 +1,26 @@
+<section id="data">
+<p class="eyebrow">Materials</p>
+<h2>Four views of the same patients, plus drug and lab resources</h2>
+<div class="row" style="gap:48px">
+<div class="col" style="flex:1.15">
+<h3>TCGA BRCA, Firehose 2016</h3>
+<table><tr><th style="width:30%">Layer</th><th style="width:48%">What it measures</th><th style="width:22%;text-align:right">Pairs</th></tr>
+<tr><td>Expression</td><td>How active a gene is</td><td style="text-align:right">112</td></tr>
+<tr><td>Methylation</td><td>Chemical tags that silence genes</td><td style="text-align:right">90</td></tr>
+<tr><td>Copy number</td><td>Extra or missing gene copies</td><td style="text-align:right">58</td></tr>
+<tr><td>Mutation</td><td>Errors in the DNA code</td><td style="text-align:right">58</td></tr></table>
+<p class="note">Each tumour is compared with normal tissue from the same patient.</p>
+</div>
+<div class="col" style="flex:1">
+<h3>Drug and lab resources</h3>
+<table><tr><th style="width:42%">Resource</th><th style="width:58%">Used for</th></tr>
+<tr><td>Open Targets</td><td>Gene to drug links</td></tr>
+<tr><td>ChEMBL 37</td><td>Mechanism, activity, phase</td></tr>
+<tr><td>DepMap 26Q3</td><td>Genes cells need</td></tr>
+<tr><td>PRISM 24Q2</td><td>Drugs that kill cells</td></tr>
+<tr><td>GDSC2</td><td>Dose response coverage</td></tr></table>
+</div>
+</div>
+<div class="foot"><p style="font-size:24px">Tools: R (limma, clusterProfiler, ReactomePA, httr, ggplot2) and Python (pandas, SciPy)</p><div class="pg"></div></div>
+<aside>Emphasise the paired design: it removes person to person differences.</aside>
+</section>

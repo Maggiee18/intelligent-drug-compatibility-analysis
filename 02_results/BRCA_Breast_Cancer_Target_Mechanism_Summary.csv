@@ -1,0 +1,8 @@
+"Gene","Mechanism","Action_Type","Drug_Record_Count"
+"PDE1C","3',5'-cyclic phosphodiesterase inhibitor","INHIBITOR",1
+"ANGPT1","Angiopoietin-1 inhibitor","INHIBITOR",1
+"PTGS2","Cyclooxygenase-2 inhibitor","INHIBITOR",3
+"PTGS2","Cyclooxygenase inhibitor","INHIBITOR",4
+"MMP9","Matrix metalloproteinase 9 inhibitor","INHIBITOR",3
+"PRKCB","Protein kinase C (PKC) inhibitor","INHIBITOR",1
+"PRKCB","Protein kinase C beta inhibitor","INHIBITOR",1

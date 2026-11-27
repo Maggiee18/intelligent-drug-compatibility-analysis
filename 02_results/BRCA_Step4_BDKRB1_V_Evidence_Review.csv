@@ -1,0 +1,4 @@
+"Gene","Drug_ID","Drug_Name","A_Score","Action_Types","Mechanisms","A_Score_Interpretation","A_Specificity_Review","V_Score","V_Evidence_Status"
+"BDKRB1","CHEMBL3545386","BI113823",1,"ANTAGONIST","Bradykinin B1 receptor antagonist","Action direction aligns with the provisional target-role hypothesis","No additional specificity flag",,"Pending independent functional evidence"
+"BDKRB1","CHEMBL232943","MK0686",1,"ANTAGONIST","Bradykinin B1 receptor antagonist","Action direction aligns with the provisional target-role hypothesis","No additional specificity flag",,"Pending independent functional evidence"
+"BDKRB1","CHEMBL1254771","SAFOTIBANT",1,"ANTAGONIST","Bradykinin B1 receptor antagonist","Action direction aligns with the provisional target-role hypothesis","No additional specificity flag",,"Pending independent functional evidence"

@@ -1,0 +1,512 @@
+    xs[3], y, w, h,
+    "3. OMICS ANALYSIS",
+    paste(
+      "Expression",
+      "14,080 genes retained",
+      "",
+      "Methylation",
+      "4,290 genes",
+      "",
+      "CNV",
+      "151 genes analysed",
+      "",
+      "Mutation",
+      "58 evaluable patients",
+      sep = "\n"
+    ),
+    fill = "#F3EDFA",
+    border = "#8055A9",
+    title_fill = "#604080",
+    body_size = 8.4
+  )
+  # Stage 4: Gene integration
+  draw_panel(
+    xs[4], y, w, h,
+    "4. GENE INTEGRATION",
+    paste(
+      "157 candidate genes",
+      "",
+      "Four-omics evidence",
+      "integration",
+      "",
+      "Strict ranking",
+      "91 complete genes",
+      "",
+      "Missingness-aware",
+      "ranking",
+      "All 157 genes",
+      "",
+      "No zero imputation",
+      sep = "\n"
+    ),
+    fill = "#E9F6F3",
+    border = "#238E82",
+    title_fill = "#19766C",
+    body_size = 8.3
+  )
+  # Stage 5: Enrichment
+  draw_panel(
+    xs[5], y, w, h,
+    "5. ENRICHMENT",
+    paste(
+      "GO Biological Process",
+      "8 significant terms",
+      "",
+      "Reactome",
+      "2 significant terms",
+      "",
+      "KEGG",
+      "0 significant terms",
+      "",
+      "Functional interpretation",
+      sep = "\n"
+    ),
+    fill = "#FFF3E8",
+    border = "#DC8538",
+    title_fill = "#B9671C",
+    body_size = 8.5
+  )
+  # Stage 6: Drug-target evidence
+  draw_panel(
+    xs[6], y, w, h,
+    "6. DRUG-TARGET EVIDENCE",
+    paste(
+      "Open Targets",
+      "",
+      "ChEMBL",
+      "",
+      "Target mapping",
+      "",
+      "Mechanism of action",
+      "",
+      "Activity evidence",
+      "",
+      "Evidence-tier review",
+      "",
+      "351 gene-drug pairs",
+      "324 unique drugs",
+      sep = "\n"
+    ),
+    fill = "#EDF2FA",
+    border = "#316DA5",
+    title_fill = "#245783",
+    body_size = 8.2
+  )
+  # Forward arrows between stages 1-6
+  for (i in 1:5) {
+    draw_arrow(
+      xs[i] + w/2 + 0.003, y,
+      xs[i+1] - w/2 - 0.003, y
+    )
+  }
+  # ----------------------------------------------------------
+  # BOTTOM ROW: STAGES 7, 8 AND FINAL OUTPUT
+  # ----------------------------------------------------------
+  # Stage 7: Composite prioritization
+  draw_panel(
+    0.18, 0.285, 0.32, 0.23,
+    "7. COMPOSITE DRUG PRIORITIZATION",
+    paste(
+      "D(d) = 0.50T(d) + 0.25A(d) + 0.25V(d)",
+      "",
+      "T: Target evidence",
+      "A: Action compatibility",
+      "V: Independent functional evidence",
+      "",
+      "49 complete composites",
+      "45 with T+A; V missing",
+      "230 incomplete"
+    ),
+    fill = "#EAF6ED",
+    border = "#27824A",
+    title_fill = "#20683D",
+    body_size = 9.1
+  )
+  # Stage 8: Validation and robustness
+  draw_panel(
+    0.535, 0.285, 0.32, 0.23,
+    "8. VALIDATION AND ROBUSTNESS",
+    paste(
+      "DepMap: 123 breast models;",
+      "67 with CRISPR data",
+      "",
+      "PRISM: 26 breast cell lines;",
+      "260 response records",
+      "",
+      "GDSC2: 0/14 fitted responses",
+      "",
+      "Weight sensitivity: rho 0.930-0.936",
+      "Broader ranking: rho 0.99793"
+    ),
+    fill = "#F1ECFA",
+    border = "#7852A3",
+    title_fill = "#593B80",
+    body_size = 8.7
+  )
+  # Final output
+  draw_panel(
+    0.86, 0.285, 0.25, 0.23,
+    "FINAL OUTPUT",
+    paste(
+      "157 candidate genes",
+      "",
+      "351 gene-drug pairs",
+      "324 unique drugs",
+      "",
+      "Evidence-based ranking",
+      "",
+      "Research prioritization",
+      "not clinical recommendations"
+    ),
+    fill = "#FFF5E6",
+    border = "#C48B35",
+    title_fill = "#95651D",
+    body_size = 9
+  )
+  # ----------------------------------------------------------
+  # 4. CONNECTORS
+  # ----------------------------------------------------------
+  # Stage 6 -> Stage 7
+  # Route down, then left, with NO left-facing arrowhead.
+  # Only a downward arrow enters Stage 7.
+  grid.lines(
+    x = unit(c(0.915, 0.915), "npc"),
+    y = unit(c(0.430, 0.415), "npc"),
+    gp = gpar(
+      col = "#263F59",
+      lwd = 2
+    )
+  )
+  grid.lines(
+    x = unit(c(0.915, 0.18), "npc"),
+    y = unit(c(0.415, 0.415), "npc"),
+    gp = gpar(
+      col = "#263F59",
+      lwd = 2
+    )
+  )
+  # Downward arrow into Stage 7
+  draw_arrow(
+    0.18, 0.415,
+    0.18, 0.400
+  )
+  # Stage 7 -> Stage 8 -> Final Output
+  draw_arrow(
+    0.345, 0.285,
+    0.365, 0.285
+  )
+  draw_arrow(
+    0.70, 0.285,
+    0.735, 0.285
+  )
+  # ----------------------------------------------------------
+  # 5. FOOTER
+  # ----------------------------------------------------------
+  grid.text(
+    "Integrated multi-omics and drug-target evidence for therapeutic candidate prioritization in breast cancer",
+    x = 0.5, y = 0.105,
+    gp = gpar(
+      col = "#344C64",
+      fontsize = 10,
+      fontface = "italic"
+    )
+  )
+  grid.text(
+    "TCGA-BRCA | Computational research workflow",
+    x = 0.5, y = 0.065,
+    gp = gpar(
+      col = "#65778A",
+      fontsize = 8.5
+    )
+  )
+}
+# ------------------------------------------------------------
+# 6. SAVE PNG - 300 DPI
+# ------------------------------------------------------------
+png(
+  filename = file.path(
+    figures_dir,
+    "Figure_1_Computational_Workflow.png"
+  ),
+  width = 4800,
+  height = 3000,
+  res = 300,
+  bg = "white"
+)
+draw_figure1()
+dev.off()
+# ------------------------------------------------------------
+# 7. SAVE VECTOR PDF
+# ------------------------------------------------------------
+pdf(
+  file = file.path(
+    figures_dir,
+    "Figure_1_Computational_Workflow.pdf"
+  ),
+  width = 16,
+  height = 10,
+  useDingbats = FALSE
+)
+draw_figure1()
+dev.off()
+# ------------------------------------------------------------
+# 8. VERIFY SAVED FILES
+# ------------------------------------------------------------
+figure_paths <- file.path(
+  figures_dir,
+  c(
+    "Figure_1_Computational_Workflow.png",
+    "Figure_1_Computational_Workflow.pdf"
+  )
+)
+figure_audit <- data.frame(
+  File = basename(figure_paths),
+  Exists = file.exists(figure_paths),
+  Size_KB = round(
+    file.info(figure_paths)$size / 1024,
+    2
+  )
+)
+cat("\nFigure 1 generation completed.\n")
+print(figure_audit)
+# ============================================================
+# ORGANISE FINAL VALIDATION OUTPUTS FROM STEPS 1-6
+# Intelligent Drug Compatibility Analysis - TCGA-BRCA
+# COPY ONLY - ORIGINAL RESULTS ARE PRESERVED
+# ============================================================
+results_dir <- "C:/Intelligent drug compatability analysis/results"
+submission_dir <- file.path(
+  results_dir,
+  "Final_Submission_Package"
+)
+validation_dir <- file.path(
+  submission_dir,
+  "Final_Validation_Summary"
+)
+# ------------------------------------------------------------
+# 1. CREATE STEP-WISE FOLDERS
+# ------------------------------------------------------------
+step_folders <- c(
+  "Step_1_Multiomics",
+  "Step_2_Pathway_Enrichment",
+  "Step_3_Drug_Target_Evidence",
+  "Step_4_Drug_Prioritization",
+  "Step_5_Independent_Validation",
+  "Step_6_Robustness_Analysis"
+)
+for (folder in step_folders) {
+  dir.create(
+    file.path(validation_dir, folder),
+    recursive = TRUE,
+    showWarnings = FALSE
+  )
+}
+# ------------------------------------------------------------
+# 2. DEFINE FINAL OUTPUT FILES FOR EACH STEP
+# ------------------------------------------------------------
+step_files <- list(
+  Step_1_Multiomics = c(
+    "BRCA_157_candidate_integrated_scores_FINAL_VALIDATED.csv",
+    "BRCA_91_candidate_strict_four_omics_ranking.csv",
+    "BRCA_157_candidate_genes_four_omics_reconciled.csv",
+    "BRCA_four_omics_candidate_summary.csv",
+    "BRCA_differential_expression_all_genes.csv",
+    "BRCA_differential_CNV_all_genes.csv",
+    "BRCA_differential_methylation_all_genes.csv",
+    "BRCA_gene_mutation_frequency_58patients.csv",
+    "preprocessing_summary.csv",
+    "preprocessing_report.txt",
+    "paired_sample_manifest.csv",
+    "patient_level_omics_coverage.csv"
+  ),
+  Step_2_Pathway_Enrichment = c(
+    "BRCA_GO_BP_strict_91_all_results.csv",
+    "BRCA_GO_BP_strict_91_significant.csv",
+    "BRCA_KEGG_strict_91_all_results.csv",
+    "BRCA_KEGG_strict_91_significant.csv",
+    "BRCA_Reactome_strict_91_all_results.csv",
+    "BRCA_Reactome_strict_91_significant.csv",
+    "BRCA_Enrichment_Analysis_Comparison.csv"
+  ),
+  Step_3_Drug_Target_Evidence = c(
+    "BRCA_Step3_Final_Integrated_Evidence_Master_Closed.csv",
+    "BRCA_Step3_Final_Integrated_Evidence_Master_Closed.rds",
+    "BRCA_Step3_Final_OpenTargets_ChEMBL_Gene_Drug_Reconciliation.csv",
+    "BRCA_Step3_Final_Primary_Network_Edges.csv",
+    "BRCA_Step3_Final_Primary_Network_Edges_Reviewed.csv",
+    "BRCA_Step3_Final_Primary_Network_Nodes.csv",
+    "BRCA_Step3_Final_Exploratory_Network_Edges_Reviewed.csv",
+    "BRCA_Step3_Final_Exploratory_Network_Nodes.csv",
+    "BRCA_Step3_Final_Gene_Coverage_Summary.csv",
+    "BRCA_Step3_Final_157_Gene_Network_Coverage.csv",
+    "BRCA_Step3_Final_81_Gene_Classification_Summary.csv",
+    "BRCA_Step3_Final_81_Gene_Mapping_Audit.csv",
+    "BRCA_Step3_Final_Consistency_Audit.csv",
+    "BRCA_Step3_Final_Closure_Summary.csv",
+    "BRCA_Step3_Coverage_and_QC_Report.csv",
+    "BRCA_Step3_Drug_Target_Pair_Evidence_Review.csv",
+    "BRCA_Step3_Evidence_Tier_Review_Summary.csv",
+    "BRCA_Step3_Final_Five_TierB_Source_Validation.csv"
+  ),
+  Step_4_Drug_Prioritization = c(
+    "BRCA_Step4_Final_Drug_Level_Composite_and_Coverage.csv",
+    "BRCA_Step4_Final_Target_Level_T_A_V_Evidence.csv",
+    "BRCA_Step4_Final_Weight_Sensitivity_Correlations.csv",
+    "BRCA_Step4_Final_Weight_Sensitivity_Rankings.csv",
+    "BRCA_Step4_Final_Reproducibility_Audit.csv",
+    "BRCA_Step4_Final_51_Pair_Review_Audit.csv",
+    "BRCA_Step4_Final_11_V_Status_Diagnostic.csv",
+    "BRCA_Step4_Independent_Functional_Evidence_V_Review_FINAL.csv",
+    "BRCA_Step4_Eligible_Drug_Composite_Ranking.csv",
+    "BRCA_Step4_Composite_Score_Eligibility_Audit.csv",
+    "BRCA_Step4_Corrected_Exploratory_Component_Verification.csv",
+    "BRCA_Step4_Corrected_Primary_Component_Verification.csv",
+    "BRCA_Step4_Drug_Target_Multiomics_Component_CORRECTED.csv"
+  ),
+  Step_5_Independent_Validation = c(
+    "BRCA_Step5_Final_Integrated_Evidence_Summary.csv",
+    "BRCA_Step5_Final_Coverage_and_Limitations_Audit.csv",
+    "BRCA_Step5_Final_Output_File_Audit.csv",
+    "BRCA_Step5_Final_PRISM_Compound_Findings.csv",
+    "BRCA_Step5_Final_Validation_Report.md",
+    "BRCA_Step5_DepMap_Breast_Model_Coverage.csv",
+    "BRCA_Step5_DepMap_Candidate_Gene_Mapping.csv",
+    "BRCA_Step5_DepMap_Target_Dependency_Evidence.csv",
+    "BRCA_Step5_PRISM_Breast_CellLine_Response_Evidence.csv",
+    "BRCA_Step5_PRISM_Breast_Drug_Response_Summary.csv",
+    "BRCA_Step5_GDSC2_Compound_Annotation_Audit.csv",
+    "BRCA_Step5_Original14_GDSC2_Compound_Mapping_CORRECTED.csv"
+  ),
+  Step_6_Robustness_Analysis = c(
+    "BRCA_Step6_Final_Baselines_Evaluation_Robustness_Report.md",
+    "BRCA_Step6_Broader_Missingness_Aware_All_Genes.csv",
+    "BRCA_Step6_Broader_Modality_Coverage.csv",
+    "BRCA_Step6_Broader_Omics_Coverage_Distribution.csv",
+    "BRCA_Step6_Broader_Tiered_Ranking.csv",
+    "BRCA_Step6_Broader_Tiered_Top20.csv",
+    "BRCA_Step6_Broader_vs_Common1115_Rank_Comparison.csv",
+    "BRCA_Step6_Common1115_Method_Comparison.csv",
+    "BRCA_Step6_DepMap_Continuous_Association.csv",
+    "BRCA_Step6_DepMap_Strict_Intersection_Coverage.csv",
+    "BRCA_Step6_DepMap_Strict_Intersection_Evaluation.csv",
+    "BRCA_Step6_DepMap_TopK_Evaluation.csv",
+    "BRCA_Step6_Weighting_Rank_Correlations.csv",
+    "BRCA_Step6_Weighting_Top50_Overlap.csv",
+    "BRCA_Step6_Expression_Only_Ranking.csv",
+    "BRCA_Step6_Methylation_Only_Ranking.csv",
+    "BRCA_Step6_Mutation_Only_Ranking.csv",
+    "BRCA_Step6_CNV_Only_Ranking.csv"
+  )
+)
+# ------------------------------------------------------------
+# 3. COPY AVAILABLE FILES AND CREATE AUDIT
+# ------------------------------------------------------------
+manifest <- data.frame(
+  Step = character(),
+  File = character(),
+  Source_Exists = logical(),
+  Copied = logical(),
+  Size_KB = numeric(),
+  stringsAsFactors = FALSE
+)
+for (step in names(step_files)) {
+  source_names <- step_files[[step]]
+  source_paths <- file.path(
+    results_dir,
+    source_names
+  )
+  destination_paths <- file.path(
+    validation_dir,
+    step,
+    source_names
+  )
+  exists_flags <- file.exists(source_paths)
+  copied_flags <- rep(FALSE, length(source_names))
+  if (any(exists_flags)) {
+    copied_flags[exists_flags] <- file.copy(
+      from = source_paths[exists_flags],
+      to = destination_paths[exists_flags],
+      overwrite = TRUE
+    )
+  }
+  file_sizes <- rep(NA_real_, length(source_names))
+  copied_existing <- copied_flags
+  if (any(copied_existing)) {
+    file_sizes[copied_existing] <- round(
+      file.info(
+        destination_paths[copied_existing]
+      )$size / 1024,
+      2
+    )
+  }
+  manifest <- rbind(
+    manifest,
+    data.frame(
+      Step = step,
+      File = source_names,
+      Source_Exists = exists_flags,
+      Copied = copied_flags,
+      Size_KB = file_sizes,
+      stringsAsFactors = FALSE
+    )
+  )
+}
+# ------------------------------------------------------------
+# 4. SAVE FINAL FILE MANIFEST
+# ------------------------------------------------------------
+write.csv(
+  manifest,
+  file.path(
+    validation_dir,
+    "Final_File_Manifest.csv"
+  ),
+  row.names = FALSE,
+  na = ""
+)
+# ------------------------------------------------------------
+# 5. VERIFY EACH STEP
+# ------------------------------------------------------------
+cat("\n========== FINAL VALIDATION SUMMARY ==========\n")
+step_summary <- aggregate(
+  cbind(Source_Exists, Copied) ~ Step,
+  data = manifest,
+  FUN = sum
+)
+print(step_summary)
+cat("\nTotal files listed:", nrow(manifest), "\n")
+cat("Files successfully copied:", sum(manifest$Copied), "\n")
+cat("Files missing from original results:", sum(!manifest$Source_Exists), "\n")
+cat("Copy failures:", sum(manifest$Source_Exists & !manifest$Copied), "\n")
+# ------------------------------------------------------------
+# 6. LIST FINAL FOLDER CONTENTS
+# ------------------------------------------------------------
+cat("\nFinal validation folders:\n")
+print(
+  list.dirs(
+    validation_dir,
+    recursive = FALSE
+  )
+)
+cat("\nFinal validation package location:\n")
+cat(validation_dir, "\n")
+cat("\nOrganisation completed. Original results preserved.\n")
+final_dir <- file.path(
+  results_dir,
+  "Final_Submission_Package",
+  "Final_Research_Outputs"
+)
+final_dir <- file.path(
+  results_dir,
+  "Final_Submission_Package",
+  "Final_Research_Outputs"
+)
+file.rename(
+  file.path(results_dir, "Final_Validation_Summary"),
+  file.path(results_dir, "Final_Research_Outputs")
+)
+file.rename(
+  file.path(results_dir, "Final_Submission_Package", "Final_Validation_Summary"),
+  file.path(results_dir, "Final_Submission_Package", "Final_Research_Outputs")
+)
+q()
+q()

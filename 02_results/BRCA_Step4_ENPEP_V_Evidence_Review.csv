@@ -1,0 +1,2 @@
+"Gene","Drug_ID","Drug_Name","A_Score","Action_Types","Mechanisms","A_Score_Interpretation","A_Specificity_Review","V_Score","V_Evidence_Status"
+"ENPEP","CHEMBL4297511","FIRIBASTAT",1,"INHIBITOR","Aminopeptidase A inhibitor","Action direction aligns with the provisional target-role hypothesis","No additional specificity flag",,"Pending independent functional evidence"

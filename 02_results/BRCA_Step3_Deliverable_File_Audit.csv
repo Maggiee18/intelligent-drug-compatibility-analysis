@@ -1,0 +1,8 @@
+"File","Exists"
+"BRCA_Step3_Primary_Network_Nodes.csv",TRUE
+"BRCA_Step3_Exploratory_Network_Nodes.csv",TRUE
+"BRCA_Step3_All_157_Gene_Coverage_Audit.csv",FALSE
+"BRCA_Step3_Coverage_By_Candidate_Set.csv",TRUE
+"BRCA_Step3_Final_Gene_Coverage_Summary.csv",TRUE
+"BRCA_Step3_Primary_Mechanism_Network.png",TRUE
+"BRCA_Step3_Exploratory_Mechanism_Assay_Network.png",TRUE

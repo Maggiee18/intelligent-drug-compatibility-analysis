@@ -1,0 +1,130 @@
+══════════════════════════════════════════════════════════════════════
+  TCGA-BRCA  Paired Sample Manifest Builder
+  src/02_group_samples.py
+══════════════════════════════════════════════════════════════════════
+  Expression matrix : BRCA.uncv2.mRNAseq_raw_counts.txt
+  Results directory : c:\Intelligent drug compatability analysis\results
+
+──────────────────────────────────────────────────────────────────────
+  STEP 1: Read barcodes from expression matrix header
+──────────────────────────────────────────────────────────────────────
+  Total columns parsed (excl. gene-ID column) : 1212
+  Valid TCGA barcodes                         : 1212
+
+──────────────────────────────────────────────────────────────────────
+  STEP 2: Parse barcodes and check for duplicate identifiers
+──────────────────────────────────────────────────────────────────────
+  Successfully parsed  : 1212 barcodes
+  Parse failures       : 0
+  Duplicate barcodes   : 0
+
+  Samples after removing duplicates : 1212
+
+──────────────────────────────────────────────────────────────────────
+  STEP 3: Classify samples by TCGA sample-type code
+──────────────────────────────────────────────────────────────────────
+
+  Sample-type code breakdown:
+    Code 01  (Primary Solid Tumor                     ) : 1093
+    Code 06  (Metastatic                              ) :    7
+    Code 11  (Solid Tissue Normal                     ) :  112
+
+  Total primary tumor samples    (-01) : 1093
+  Total solid normal samples     (-11) : 112
+  Total other-type samples             : 7
+  Unique patients with tumor(s)        : 1093
+  Unique patients with normal(s)       : 112
+
+──────────────────────────────────────────────────────────────────────
+  STEP 4: Check for patients with multiple tumor or normal samples
+──────────────────────────────────────────────────────────────────────
+  Patients with >1 primary tumor  : 0
+  Patients with >1 solid normal   : 0
+
+  ✓ No patients have multiple primary tumor or multiple normal samples.
+  ✓ Each patient contributes at most one sample of each type.
+
+──────────────────────────────────────────────────────────────────────
+  STEP 5: Build tumor-normal pairs
+──────────────────────────────────────────────────────────────────────
+
+  Valid pairs formed               : 112
+  Tumor-only patients (unmatched)  : 981
+  Normal-only patients (unexpected): 0
+  Patients excluded (ambiguous)    : 0
+
+──────────────────────────────────────────────────────────────────────
+  STEP 6: Cross-validate all pairs
+──────────────────────────────────────────────────────────────────────
+  ✓ All 112 pairs passed cross-validation.
+    Every pair has exactly one code-01 tumor and one code-11 normal
+    from the same patient.
+
+──────────────────────────────────────────────────────────────────────
+  STEP 7: Build full sample classification table
+──────────────────────────────────────────────────────────────────────
+  Total classified samples : 1212
+    tumor_only_unmatched           :   981
+    paired_normal                  :   112
+    paired_tumor                   :   112
+    excluded_other_type            :     7
+
+──────────────────────────────────────────────────────────────────────
+  STEP 8: Export results
+──────────────────────────────────────────────────────────────────────
+  ✓ Paired sample manifest     → paired_sample_manifest.csv
+    Rows: 112  (one row per tumor-normal pair)
+    Columns: pair_id, patient_id, tumor_barcode, normal_barcode,
+             tumor_code, normal_code, tumor_type, normal_type,
+             tumor_vial, normal_vial, condition_tumor, condition_normal
+  ✓ Sample classification      → sample_classification.csv
+    Rows: 1212  (one row per sample)
+
+══════════════════════════════════════════════════════════════════════
+  FINAL SUMMARY
+══════════════════════════════════════════════════════════════════════
+
+  Expression matrix         : BRCA.uncv2.mRNAseq_raw_counts.txt
+  Total sample columns      : 1212
+  Valid TCGA barcodes       : 1212
+  Parse failures            : 0
+  Duplicate barcodes        : 0
+  Clean samples (post-dedup): 1212
+
+  Code 01  (Primary Solid Tumor                     ) :  1093
+  Code 06  (Metastatic                              ) :     7
+  Code 11  (Solid Tissue Normal                     ) :   112
+
+  Unique patients (all)        : 1093
+  Patients with tumor data     : 1093
+  Patients with normal data    : 112
+
+  ┌── Pairing outcome ──────────────────────────────────────────
+  │  Valid tumor-normal pairs      : 112
+  │  Tumor-only (unmatched)        : 981
+  │  Normal-only (unexpected)      : 0
+  │  Ambiguous (excluded)          : 0
+  └─────────────────────────────────────────────────────────────
+
+  Data-quality observations:
+    • No duplicate barcodes              : True
+    • No parse failures                  : True
+    • No multi-tumor patients            : True
+    • No multi-normal patients           : True
+    • No normal-only patients            : True
+    • All pairs validated successfully   : True
+
+  Recommended next step:
+    Run src/03_preprocess.py to:
+    1. Load the paired-sample count matrix (1212 samples × 20531 genes)
+    2. Subset to the 112 pairs (224 samples) in paired_sample_manifest.csv
+    3. Filter low-expressed genes (genes unexpressed in >80% of samples)
+    4. Export the filtered count matrix as Parquet for DGE input
+
+  Design note for DGE:
+    The manifest exports both paired barcodes per row.
+    For limma-voom, you will create a design matrix with:
+      - A 'condition' factor (tumor / normal)
+      - A 'patient' blocking factor (pair_id or patient_id)
+    This is equivalent to a paired t-test at the count-model level.
+══════════════════════════════════════════════════════════════════════

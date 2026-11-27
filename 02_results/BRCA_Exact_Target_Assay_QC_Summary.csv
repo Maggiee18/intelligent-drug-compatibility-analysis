@@ -1,0 +1,6 @@
+"Gene_Symbol","Drug_ID","Drug_Name","Total_Records","Quantitative_Records","Confidence_9","Confidence_8","Potential_Duplicates","Validity_Comments","Missing_Confidence"
+"MMP9","CHEMBL279785","MARIMASTAT",12,12,12,0,5,0,0
+"MMP9","CHEMBL76222","REBIMASTAT",2,2,2,0,1,0,0
+"PRKCB","CHEMBL300138","ENZASTAURIN",10,9,10,0,1,0,0
+"PTGS2","CHEMBL118","CELECOXIB",235,174,0,0,153,2,235
+"PTGS2","CHEMBL416146","ETORICOXIB",12,12,0,0,6,0,12

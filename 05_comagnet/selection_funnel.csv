@@ -1,0 +1,14 @@
+tier,genes
+1 Initial gene universe (>=1 measured layer),31036
+2a Measured: expression (112 pairs),14073
+2b Measured: methylation (90 pairs),4290
+2c Measured: CNV (58 pairs),27882
+"2d Measured: mutation (58 patients, incl. measured zero)",18918
+3a Shared by >=2 layers,18594
+3b Shared by all 4 layers,2334
+4 Statistically significant alteration in >=1 tested layer (q<0.05 and effect threshold),11668
+4b (mutation observed in >=1 of 58 patients; no test),2084
+5 Biologically interpretable: >=1 eligible directional observation,9685
+6a Nominated by the game (T>0),9685
+6b Directionally unambiguous (C_dir>=0.2),9424
+"6c FINAL: cooperative coalition of >=2 concordant layers, unambiguous direction",503

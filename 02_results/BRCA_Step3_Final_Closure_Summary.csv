@@ -1,0 +1,7 @@
+"Requirement","Status"
+"Human target mapping","Complete - 76/157 human ChEMBL mappings; 73 single-protein mappings"
+"Drug mapping expansion","Complete - 157 genes queried; 351 combined gene-drug pairs"
+"Evidence quality and classification","Complete - 271 activity records classified; five provisional Tier B records source-linked"
+"Integrated evidence master","Complete - 765 records; five provisional annotations retained"
+"Primary and exploratory networks","Complete - 142 primary and 351 exploratory edges"
+"Coverage audit and deliverables","Complete - coverage and consistency audits saved"

@@ -1,0 +1,6 @@
+"Clinical_Stage","Stage_Category","Drug_Record_Count"
+"APPROVAL","Approval status",1
+"PHASE_2","Investigational clinical stage",2
+"PHASE_3","Investigational clinical stage",5
+"PHASE_4","Phase 4 - post-marketing stage",3
+"WITHDRAWAL","Withdrawal status",3

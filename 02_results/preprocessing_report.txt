@@ -1,0 +1,221 @@
+══════════════════════════════════════════════════════════════════════
+  TCGA-BRCA  Preprocessing: Subset Selection & Low-Expression Filtering
+  src/03_preprocess.py
+══════════════════════════════════════════════════════════════════════
+  Expression matrix  : BRCA.uncv2.mRNAseq_raw_counts.txt
+  Manifest           : paired_sample_manifest.csv
+  Results directory  : c:\Intelligent drug compatability analysis\results
+
+──────────────────────────────────────────────────────────────────────
+  STEP 1: Load and validate paired-sample manifest
+──────────────────────────────────────────────────────────────────────
+  Pairs in manifest  : 112
+  Tumor barcodes     : 112
+  Normal barcodes    : 112
+  Total samples      : 224
+  Unique barcodes    : 224
+  Duplicates in manifest : 0  ← must be 0
+
+──────────────────────────────────────────────────────────────────────
+  STEP 2: Validate manifest barcodes against expression matrix header
+──────────────────────────────────────────────────────────────────────
+  Matrix header columns (total) : 1213
+  Gene-ID column name            : 'HYBRIDIZATION R'
+  Sample barcode columns         : 1212
+
+  ✓ All 224 manifest barcodes found in the matrix header.
+
+──────────────────────────────────────────────────────────────────────
+  STEP 3: Stream expression matrix — extract 224-sample subset
+──────────────────────────────────────────────────────────────────────
+  Streaming BRCA.uncv2.mRNAseq_raw_counts.txt  (102.4 MB)...
+  Extracting columns for 224 samples (112 tumor + 112 normal)...
+
+  Gene rows read     : 20531
+  Gene IDs collected : 20531
+
+──────────────────────────────────────────────────────────────────────
+  STEP 4: Expression value format inspection
+──────────────────────────────────────────────────────────────────────
+
+  Value format audit (first 1000 genes, 10 values each = 10000 cells):
+    Fractional values     : 822  (8.2%)
+    Negative values       : 0
+
+  Whole-matrix diagnostics (20531 genes × 224 samples):
+    Genes with all-zero values    : 438
+    Genes with any fraction       : 3048
+    Genes with any negative value : 0
+    Global maximum value          : 2874920.00
+    Genes with max > 1000 counts  : 14460
+
+  ✓ No negative values — consistent with RSEM expected counts.
+  ✓ Fractional values confirmed — data are RSEM expected counts,
+    NOT integer read counts.  This distinction determines the
+    appropriate DGE method (limma-voom preferred over raw-count
+    DESeq2/edgeR without rounding).
+
+──────────────────────────────────────────────────────────────────────
+  STEP 5: Low-expression filtering
+──────────────────────────────────────────────────────────────────────
+
+  ── Filtering rule rationale ──────────────────────────────────────
+
+  Data format: RSEM expected counts (fractional, non-negative)
+
+  Study design: 112 matched tumor-normal pairs
+    n_tumor  = 112
+    n_normal = 112
+    n_small  = 112  (= smaller group; used as threshold)
+
+  Filtering rule applied:
+    Keep a gene if, in AT LEAST ONE of the two groups (tumor or
+    normal), at least 112 samples have a value >= 5.
+
+  Why this rule:
+    1. SOURCE: This mirrors the edgeR filterByExpr() criterion
+       (Chen et al. 2016, F1000Research), which is the
+       consensus standard for bulk RNA-seq pre-filtering.
+
+    2. MIN_COUNT = 5 (not 1 or 0):
+       RSEM expected counts are fractional because multi-mapping
+       reads are probabilistically distributed across isoforms.
+       A value of 0.5 can arise from ambiguous alignment and does
+       not indicate reliable expression.  A threshold of 5 expected
+       counts corresponds approximately to CPM = 0.1–0.3 in a
+       typical TCGA library (30–50 M aligned reads), which is
+       below the conventional CPM = 0.5 edgeR default, giving a
+       slightly more inclusive filter appropriate for RSEM data.
+
+    3. MIN_SAMPLES = 112 (= smaller group size):
+       Requiring expression in at least the full smaller group
+       ensures the gene has sufficient non-zero observations in
+       that group to estimate a mean and variance.  Using the
+       smaller group (112) rather than total samples (224)
+       avoids filtering out genes that are exclusively expressed
+       in tumors (a class of biologically important genes).
+
+    4. 'AT LEAST ONE GROUP' logic:
+       A gene expressed in all 112 tumors but none of the normals
+       is kept — it is highly relevant for DGE.  A gene expressed
+       in 50 tumors and 50 normals (below threshold in both groups)
+       is dropped, because there is insufficient power to test it
+       reliably in a paired model.
+
+    5. NO normalization before filtering:
+       Filtering on raw RSEM expected counts avoids introducing
+       normalization-dependent artifacts at the selection stage.
+       Normalization (TMM or similar) happens inside the DGE
+       model (limma-voom computes library-size weights internally).
+
+  ─────────────────────────────────────────────────────────────────
+
+  Genes before filtering  : 20531
+  Genes kept              : 14080  (68.6%)
+  Genes removed           : 6451  (31.4%)
+
+  Reason breakdown:
+    tumor_pass+normal_pass         :  12756
+    filtered_out                   :   6451
+    normal_pass                    :    911
+    tumor_pass                     :    413
+
+──────────────────────────────────────────────────────────────────────
+  STEP 6: Duplicate gene-identifier check
+──────────────────────────────────────────────────────────────────────
+  Unique gene identifiers : 20531
+  Duplicate identifiers   : 0
+  ✓ No duplicate gene identifiers.
+
+──────────────────────────────────────────────────────────────────────
+  STEP 7: Gene identifier format audit
+──────────────────────────────────────────────────────────────────────
+  Gene ID format (all 20531 genes):
+    Symbol|EntrezID (known symbol) : 20502
+    ?|EntrezID (unknown symbol)    : 29
+    No pipe separator              : 0
+
+  After filtering (14080 genes):
+    Known symbol   : 14074
+    Unknown symbol : 6
+  NOTE: '?|EntrezID' genes have no HGNC gene symbol. They will
+  remain in the matrix but should be excluded from pathway
+  enrichment analysis and results tables.
+
+──────────────────────────────────────────────────────────────────────
+  STEP 8: Build filtered matrix and export
+──────────────────────────────────────────────────────────────────────
+  Building 14080 × 224 filtered count matrix...
+  Using float32 (halves RAM vs float64)...
+  Matrix shape   : (14080, 224)  (genes × samples)
+  Memory usage   : 13.5 MB
+  Build time     : 0.2s
+
+  NaN values in filtered matrix : 0  ← must be 0
+  Saving to counts_filtered_224.pkl.gz  (gzip-compressed pickle)...
+  Saved.  File size: 8.1 MB
+  Save time: 3.4s
+
+  To load in subsequent scripts:
+    import pandas as pd
+    counts = pd.read_pickle('results/counts_filtered_224.pkl.gz')
+    # shape: (14080, 224)
+
+──────────────────────────────────────────────────────────────────────
+  STEP 9: Export per-gene preprocessing summary
+──────────────────────────────────────────────────────────────────────
+  ✓ Per-gene summary  → preprocessing_summary.csv
+    Rows: 20531  (one per original gene)
+
+══════════════════════════════════════════════════════════════════════
+  FINAL SUMMARY
+══════════════════════════════════════════════════════════════════════
+
+  Input file          : BRCA.uncv2.mRNAseq_raw_counts.txt
+  Input dimensions    : 20531 genes × 1212 samples
+  Paired manifest     : 112 pairs  (224 samples)
+
+  ┌── Sample subset ───────────────────────────────────────────────
+  │   Barcodes validated in matrix  : 224 / 224
+  │   Barcodes missing              : 0
+  │   Subset dimensions (pre-filter): 20531 genes × 224 samples
+  └────────────────────────────────────────────────────────────────
+
+  ┌── Filtering results ───────────────────────────────────────────
+  │   Rule: count >= 5 in >= 112 samples in at least 1 group
+  │   Genes before filtering  :  20531
+  │   Genes after filtering   :  14080  (68.6%)
+  │   Genes removed           :   6451  (31.4%)
+  │     All-zero in all 224   :     438
+  │     Below threshold       :   6013
+  └────────────────────────────────────────────────────────────────
+
+  ┌── Output matrix ───────────────────────────────────────────────
+  │   File     : counts_filtered_224.pkl.gz
+  │   Shape    : 14080 genes × 224 samples
+  │   Dtype    : float32
+  │   NaN vals : 0
+  │   Size     : 8.1 MB  (compressed)
+  │   Format   : gzip-compressed pandas pickle
+  └────────────────────────────────────────────────────────────────
+
+  ┌── Data-quality observations ───────────────────────────────────
+  │   No duplicate barcodes in manifest  : True
+  │   All 224 barcodes found in matrix   : True
+  │   No duplicate gene IDs              : True
+  │   No negative values in matrix       : True
+  │   RSEM expected counts confirmed     : True
+  │   No NaN in output matrix            : True
+  └────────────────────────────────────────────────────────────────
+
+  Recommended next step:
+    Run src/04_dge_analysis.py to perform differential expression
+    testing using:
+      Input   : results/counts_filtered_224.pkl.gz
+      Method  : limma-voom with paired design
+      Design  : ~ patient + condition  (blocks on patient ID,
+                 tests the condition effect: tumor vs normal)
+      Requires: rpy2 (for R's limma) or PyDESeq2 (pure Python)
+
+  Total elapsed time : 7.1s
+══════════════════════════════════════════════════════════════════════

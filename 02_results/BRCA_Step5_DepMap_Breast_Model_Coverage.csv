@@ -1,0 +1,68 @@
+ModelID,StrippedCellLineName,OncotreeLineage,OncotreePrimaryDisease,OncotreeSubtype
+ACH-000017,SKBR3,Breast,Invasive Breast Carcinoma,Invasive Breast Carcinoma
+ACH-000019,MCF7,Breast,Invasive Breast Carcinoma,Invasive Breast Carcinoma
+ACH-000028,KPL1,Breast,Invasive Breast Carcinoma,Invasive Breast Carcinoma
+ACH-000097,ZR751,Breast,Invasive Breast Carcinoma,Breast Invasive Ductal Carcinoma
+ACH-000111,HCC1187,Breast,Invasive Breast Carcinoma,Breast Invasive Ductal Carcinoma
+ACH-000147,T47D,Breast,Invasive Breast Carcinoma,Breast Invasive Ductal Carcinoma
+ACH-000148,HS578T,Breast,Invasive Breast Carcinoma,"Breast Invasive Carcinoma, NOS"
+ACH-000212,CAL120,Breast,Invasive Breast Carcinoma,Invasive Breast Carcinoma
+ACH-000223,HCC1937,Breast,Invasive Breast Carcinoma,Breast Invasive Ductal Carcinoma
+ACH-000248,AU565,Breast,Invasive Breast Carcinoma,Invasive Breast Carcinoma
+ACH-000258,DU4475,Breast,Invasive Breast Carcinoma,Invasive Breast Carcinoma
+ACH-000276,HCC38,Breast,Invasive Breast Carcinoma,Breast Invasive Ductal Carcinoma
+ACH-000277,HCC1419,Breast,Invasive Breast Carcinoma,Breast Invasive Ductal Carcinoma
+ACH-000288,BT549,Breast,Invasive Breast Carcinoma,"Breast Invasive Carcinoma, NOS"
+ACH-000330,EFM19,Breast,Invasive Breast Carcinoma,Breast Invasive Ductal Carcinoma
+ACH-000352,HCC1428,Breast,Invasive Breast Carcinoma,Invasive Breast Carcinoma
+ACH-000374,HCC1143,Breast,Invasive Breast Carcinoma,Breast Invasive Ductal Carcinoma
+ACH-000554,UACC893,Breast,Invasive Breast Carcinoma,Breast Invasive Lobular Carcinoma
+ACH-000573,MDAMB436,Breast,Invasive Breast Carcinoma,"Breast Invasive Carcinoma, NOS"
+ACH-000621,MDAMB157,Breast,Invasive Breast Carcinoma,Breast Invasive Ductal Carcinoma
+ACH-000624,HCC1806,Breast,Breast Ductal Carcinoma In Situ,Breast Ductal Carcinoma In Situ
+ACH-000668,HCC70,Breast,Invasive Breast Carcinoma,Breast Invasive Ductal Carcinoma
+ACH-000699,HCC1395,Breast,Invasive Breast Carcinoma,Breast Invasive Ductal Carcinoma
+ACH-000711,JIMT1,Breast,Invasive Breast Carcinoma,Breast Invasive Ductal Carcinoma
+ACH-000721,HMC18,Breast,Invasive Breast Carcinoma,Breast Invasive Ductal Carcinoma
+ACH-000725,HCC202,Breast,Breast Ductal Carcinoma In Situ,Breast Ductal Carcinoma In Situ
+ACH-000768,MDAMB231,Breast,Invasive Breast Carcinoma,Invasive Breast Carcinoma
+ACH-000783,CAMA1,Breast,Invasive Breast Carcinoma,Breast Invasive Lobular Carcinoma
+ACH-000849,MDAMB468,Breast,Invasive Breast Carcinoma,Invasive Breast Carcinoma
+ACH-000856,CAL51,Breast,Invasive Breast Carcinoma,Invasive Breast Carcinoma
+ACH-000859,HCC1954,Breast,Invasive Breast Carcinoma,Breast Invasive Ductal Carcinoma
+ACH-000876,MDAMB415,Breast,Invasive Breast Carcinoma,Invasive Breast Carcinoma
+ACH-000910,MDAMB453,Breast,Invasive Breast Carcinoma,Invasive Breast Carcinoma
+ACH-000934,MDAMB361,Breast,Invasive Breast Carcinoma,Invasive Breast Carcinoma
+ACH-001065,EVSAT,Breast,Invasive Breast Carcinoma,Breast Invasive Lobular Carcinoma
+ACH-001388,SUM102PT,Breast,Invasive Breast Carcinoma,Breast Invasive Ductal Carcinoma
+ACH-001389,SUM1315MO2,Breast,Invasive Breast Carcinoma,Breast Invasive Ductal Carcinoma
+ACH-001390,SUM149PT,Breast,Invasive Breast Carcinoma,Breast Invasive Ductal Carcinoma
+ACH-001391,SUM159PT,Breast,Invasive Breast Carcinoma,Invasive Breast Carcinoma
+ACH-001392,SUM185PE,Breast,Invasive Breast Carcinoma,Invasive Breast Carcinoma
+ACH-001393,SUM190PT,Breast,Invasive Breast Carcinoma,Invasive Breast Carcinoma
+ACH-001394,SUM229PE,Breast,Invasive Breast Carcinoma,Invasive Breast Carcinoma
+ACH-001396,SUM52PE,Breast,Invasive Breast Carcinoma,Invasive Breast Carcinoma
+ACH-001419,VP229,Breast,Invasive Breast Carcinoma,Breast Invasive Ductal Carcinoma
+ACH-001662,SNU2372,Breast,Invasive Breast Carcinoma,"Breast Invasive Cancer, NOS"
+ACH-001683,UACC3133,Breast,Invasive Breast Carcinoma,Breast Invasive Lobular Carcinoma
+ACH-001819,MFM223,Breast,Invasive Breast Carcinoma,Breast Invasive Ductal Carcinoma
+ACH-001820,COLO824,Breast,"Breast Neoplasm, NOS","Breast Neoplasm, NOS"
+ACH-002179,OCUBM,Breast,Invasive Breast Carcinoma,Invasive Breast Carcinoma
+ACH-002399,21NT,Breast,Invasive Breast Carcinoma,Breast Invasive Ductal Carcinoma
+ACH-002400,21MT1,Breast,Invasive Breast Carcinoma,Breast Invasive Ductal Carcinoma
+ACH-002401,21MT2,Breast,Invasive Breast Carcinoma,Breast Invasive Ductal Carcinoma
+ACH-002499,UACC3199,Breast,Invasive Breast Carcinoma,Breast Invasive Ductal Carcinoma
+ACH-002883,IPMBO053L,Breast,Invasive Breast Carcinoma,Breast Invasive Lobular Carcinoma
+ACH-002884,IPMBO053R,Breast,Invasive Breast Carcinoma,Breast Invasive Lobular Carcinoma
+ACH-002885,IPMBO056,Breast,Invasive Breast Carcinoma,Breast Invasive Ductal Carcinoma
+ACH-002947,NH85TSC,Breast,Invasive Breast Carcinoma,Invasive Breast Carcinoma
+ACH-002948,NH95T,Breast,Invasive Breast Carcinoma,Invasive Breast Carcinoma
+ACH-002950,NH93T,Breast,Invasive Breast Carcinoma,Invasive Breast Carcinoma
+ACH-002951,NH84T,Breast,Invasive Breast Carcinoma,Invasive Breast Carcinoma
+ACH-003030,IPMBO139,Breast,Invasive Breast Carcinoma,Invasive Breast Carcinoma
+ACH-003130,DS115T,Breast,Invasive Breast Carcinoma,Invasive Breast Carcinoma
+ACH-003216,IPMBO129,Breast,Invasive Breast Carcinoma,Breast Invasive Ductal Carcinoma
+ACH-003359,HCMCSHL0366C50,Breast,Invasive Breast Carcinoma,Breast Invasive Ductal Carcinoma
+ACH-003360,HCMCSHL0155C50,Breast,Invasive Breast Carcinoma,Invasive Breast Carcinoma
+ACH-003374,HCMCSHL0261C50,Breast,Invasive Breast Carcinoma,Invasive Breast Carcinoma
+ACH-003704,HCMCSHL0655C50,Breast,Invasive Breast Carcinoma,Invasive Breast Carcinoma

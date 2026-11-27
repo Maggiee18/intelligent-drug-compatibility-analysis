@@ -1,0 +1,598 @@
+\documentclass[journal]{IEEEtran}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{cite}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\graphicspath{{figs/}}
+
+\begin{document}
+
+\title{Intelligent Drug Compatibility Analysis: A Four Omics Gene Prioritisation and Evidence Graded Drug Ranking Framework for Breast Cancer}
+
+\author{Sai~Meghana~Annepu, Devi~Harshitha~Penugonda, and~Lakshmi~Maheswari~Yedumbakula%
+\thanks{S. M. Annepu, D. H. Penugonda and L. M. Yedumbakula are with the Department of Computer Science and Engineering, SRM University AP, Andhra Pradesh, India. This work was carried out as an Undergraduate Research Opportunities Programme (UROP) project.}}
+
+\markboth{UROP Research Report, SRM University AP, November~2026}%
+{Annepu \MakeLowercase{\textit{et al.}}: Intelligent Drug Compatibility Analysis for Breast Cancer}
+
+\maketitle
+
+\begin{abstract}
+Selecting drugs for repurposing in breast cancer requires evidence that a drug acts on a gene that is genuinely altered in tumours, that its mechanism points in a useful direction, and that it shows functional activity in cancer cells. Most computational pipelines use only one of these evidence types. This work presents a six stage framework that combines four molecular layers of TCGA BRCA data (gene expression, DNA methylation, copy number and somatic mutation) to rank 157 candidate genes, links them to 324 drugs through Open Targets and ChEMBL, and scores each drug with an evidence graded composite $D = 0.50T + 0.25A + 0.25V$, where missing evidence is never imputed as zero. The strict four omics ranking of 91 genes is led by RYR3, NR5A2 and MMP9, and is stable under alternative weightings (Spearman $\rho$ 0.930 to 0.936) and a wider 30{,}788 gene universe ($\rho = 0.998$). We extend the original analysis in three ways. First, matching all 324 drugs to the PRISM 24Q2 repurposing screen supplies functional evidence for 118 drugs and raises the number of fully scored drugs from 49 to 60. Second, permutation tests show that the magnitude based integrated score does not track CRISPR dependency in breast cell lines ($\rho = -0.104$, $p = 0.196$). Third, a direction aware analysis finds that genes with concordant copy number gain and overexpression are significantly more essential (Mann Whitney $p = 0.0019$), and a signed concordance score correlates with dependency ($\rho = 0.220$, $p = 0.037$). Finally, treating each omics layer as an autonomous agent shows that the four layers barely agree ($|\rho| \le 0.07$); consensus protocols reproduce the core shortlist, and agents that exchange explanatory messages recover known silenced tumour suppressors such as CDKN2A, SFRP2 and SLIT2. The framework yields an auditable, reproducible shortlist of genes and drugs, and the direction aware finding indicates how molecular prioritisation can be made functionally predictive.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Breast cancer, TCGA BRCA, multi omics integration, gene prioritisation, drug repurposing, drug target evidence, DepMap, PRISM.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\IEEEPARstart{B}{reast} cancer remains the most commonly diagnosed cancer in women, and resistance to existing therapies continues to motivate the search for new treatment options. Drug repurposing, the use of approved or clinically tested compounds for new indications, offers a faster and cheaper route than de novo development because safety and pharmacology are already characterised. The difficulty lies in choosing which drugs to test.
+
+Public resources now make a systematic choice possible. The Cancer Genome Atlas (TCGA) profiles breast tumours and matched normal tissue across several molecular layers \cite{tcga2012,firehose}. Open Targets \cite{ochoa2023} and ChEMBL \cite{zdrazil2024} link genes to drugs, mechanisms and bioactivity measurements. DepMap \cite{tsherniak2017,dempster2021} and the PRISM repurposing screen \cite{corsello2020} measure, respectively, how essential each gene is for cancer cell survival and how cancer cell lines respond to thousands of compounds.
+
+Two problems remain. First, a gene altered in only one molecular layer may reflect noise or a passenger event, while a gene altered consistently across expression, methylation, copy number and mutation is a stronger candidate. Second, a drug ranking should state which evidence it rests on, rather than silently filling gaps with zeros. This project addresses both problems with an evidence graded design.
+
+The contributions of this work are:
+\begin{itemize}
+\item A reproducible six stage pipeline that integrates four TCGA BRCA omics layers into a strict and a missingness aware gene ranking, with paired tumour normal statistics and numerical verification at every step.
+\item A drug target evidence layer of 765 records covering 351 gene drug pairs and 324 drugs, scored with an advisor prescribed composite that only ranks drugs with complete evidence.
+\item An extension of functional evidence through PRISM, which raises composite coverage from 49 to 60 drugs.
+\item Held out evaluation against DepMap with permutation tests, and a direction aware analysis showing that concordant gain and overexpression identifies more essential genes.
+\item A multi agent formulation in which each omics layer is an autonomous agent, compared under seven consensus protocols, including communicating agents whose messages explain expression changes.
+\end{itemize}
+
+\section{Related Work}
+Multi omics drug repurposing in breast cancer has followed three main lines. Network based methods map disease genes onto interaction or functional networks and rank drugs by proximity. Turanli et al. \cite{turanli2019} combined transcriptome and interactome data to find active protein interaction modules in triple negative breast cancer and proposed subtype specific non cancer drugs. Firoozbakht et al. \cite{firoozbakht2022} used copy number aberrations and expression from METABRIC to build a drug disease network for ten breast cancer subtypes. Mej\'ia Pedroza et al. \cite{mejia2018} repositioned drugs at the level of deregulated pathways for each molecular subtype.
+
+Data integration and prioritisation frameworks are closer to this work. GOPredict \cite{louhimo2016} integrated TCGA expression and copy number results with curated knowledge to prioritise drugs in breast and ovarian cancer, and highlighted FGFR, CDK and HER2 inhibitors. Unsupervised factor models such as MOFA \cite{argelaguet2018} learn shared axes of variation across omics layers but do not by themselves link genes to drugs. Learning based approaches such as GraphRepur \cite{cui2021} combine drug exposure expression signatures with drug drug links in a graph neural network. Heterogeneous graph traversal has also been used to classify the therapeutic effect of drugs as symptomatic or disease modifying \cite{chanda2026}.
+
+Compared with these studies, the present framework emphasises transparency rather than model complexity: every gene score is a percentile of a paired statistical test, every drug score lists which evidence components are present, and the ranking is evaluated against functional data that played no part in building it.
+
+\section{Problem Formulation}
+Let $\mathcal{G}$ be the set of genes measured in TCGA BRCA and $\mathcal{L} = \{\text{exp}, \text{meth}, \text{cnv}, \text{mut}\}$ the four molecular layers. For each gene $g$ and layer $\ell$, a paired tumour normal test yields an effect size $\beta_{g\ell}$ and an adjusted significance $q_{g\ell}$, from which a layer score $s_{g\ell} \in [0,1]$ is derived by percentile ranking. Some layers are unobserved for some genes; we write $\mathcal{L}_g \subseteq \mathcal{L}$ for the layers available for $g$.
+
+The first goal is a gene ranking. The strict score is defined only when $\mathcal{L}_g = \mathcal{L}$,
+\begin{equation}
+S^{\text{strict}}(g) = \frac{1}{4}\sum_{\ell \in \mathcal{L}} s_{g\ell},
+\end{equation}
+and the missingness aware score uses the available layers,
+\begin{equation}
+S^{\text{MA}}(g) = \frac{1}{|\mathcal{L}_g|}\sum_{\ell \in \mathcal{L}_g} s_{g\ell}.
+\end{equation}
+
+The second goal is a drug ranking. Let $\mathcal{D}$ be the set of drugs linked to candidate genes and $\tau(d) \subseteq \mathcal{G}$ the candidate targets of drug $d$. Each drug carries three evidence components, target support $T(d)$, action compatibility $A(d)$ and functional evidence $V(d)$, each in $[0,1]$ or undefined. The composite score (\ref{eq:D}) is defined only on $\mathcal{D}^{\ast} = \{d : T, A, V \text{ all defined}\}$. The design principle is that an undefined component means ``not assessed'' and never ``zero''.
+
+The third goal is validation. Given an independent dependency score $\delta(g)$ from CRISPR screens (the negative median Chronos effect in breast models), we ask whether $S(g)$ and $\delta(g)$ are associated, and whether this association depends on the direction of $\beta_{g\ell}$ rather than its magnitude.
+
+\section{Materials}
+\subsection{Molecular data}
+All tumour data come from the Broad GDAC Firehose 2016\_01\_28 release of TCGA BRCA \cite{firehose} (Table~\ref{tab:data}). Tumour samples (barcode type 01) were paired with matched solid normal tissue (type 11) from the same patient. Pairing yielded 112 expression pairs, 90 methylation pairs and 58 copy number pairs; mutation frequency used the same 58 patients as denominator.
+
+\begin{table}[!t]
+\caption{TCGA BRCA molecular data and preprocessing}
+\label{tab:data}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccccl@{}}
+\toprule
+Modality & Pairs & Samples & Initial & Retained & Result\\
+\midrule
+Expression & 112 & 224 & 20{,}531 & 14{,}080 & 39 sig.\ of 96\\
+Methylation & 90 & 180 & 4{,}394 & 4{,}290 & paired limma\\
+Copy number & 58 & 116 & 157 & 151 & 111 sig.\\
+Mutation & 58 pts & 58 & 157 & 157 & 20 mutated\\
+Integrated & -- & -- & 157 & 91 complete & 157 scored\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Drug and functional resources}
+Gene drug associations were taken from Open Targets \cite{ochoa2023}. Targets, mechanisms of action, maximum clinical phase and bioactivity records were retrieved from the ChEMBL REST API (release ChEMBL\_37) \cite{zdrazil2024}, with gene to protein mapping through UniProt \cite{uniprot2023}. Functional evidence came from DepMap Public 26Q3 CRISPR gene effects (Chronos) \cite{tsherniak2017,dempster2021}, the PRISM 24Q2 primary screen \cite{corsello2020} and GDSC2 \cite{yang2013}.
+
+\section{Methodology}
+The workflow (Fig.~\ref{fig:workflow}) follows six stages, preceded by an audit of every input file.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.88\textwidth]{fig1.png}
+\caption{Computational workflow of the Intelligent Drug Compatibility Analysis framework, from TCGA BRCA four omics data to composite drug prioritisation and independent validation.}
+\label{fig:workflow}
+\end{figure*}
+
+\subsection{Stage 1: Four omics differential analysis}
+\textit{Candidate set.} The four data sets were harmonised to gene symbols. A full outer join gave 30{,}788 genes, of which 1{,}115 were measured in all four layers. Genes significant in expression, methylation and copy number with an observed mutation formed 157 candidates.
+
+\textit{Expression.} Low expression genes were removed when fewer than 112 samples (the smaller group size) reached 5 RSEM expected counts, leaving 14{,}080 genes. Differential expression used limma \cite{ritchie2015} on log2 normalised values with the paired design $\sim\text{patient} + \text{condition}$ and empirical Bayes moderation. Significance required Benjamini Hochberg \cite{bh1995} adjusted $q < 0.05$ and $|\log FC| \ge 1$. The continuous expression score is
+\begin{equation}
+E(g) = \tfrac{1}{2}\left[ R\left(|\log FC_g|\right) + R\left(-\log_{10} q_g\right) \right],
+\end{equation}
+where $R(\cdot)$ is the percentile rank among candidates.
+
+\textit{Methylation.} Gene level beta values were analysed with the same paired limma model across 90 pairs. Significance required adjusted $p < 0.05$ and $|\Delta\beta| \ge 0.1$. Model coefficients matched direct paired differences to within $7.8\times10^{-16}$.
+
+\textit{Copy number.} Segment means were mapped to genes by overlap weighting,
+\begin{equation}
+\text{CNV}(g,s) = \frac{\sum_i \text{SegMean}_i \cdot \text{Overlap}_i}{\sum_i \text{Overlap}_i},
+\end{equation}
+over 64{,}626 segments. Thirty randomly chosen gene sample values were reconstructed by hand and matched exactly. A paired limma model tested 151 candidates.
+
+\textit{Mutation.} Mutation frequency was the number of mutated patients divided by 58. The mutation score is its percentile across all 157 genes, including genes with no mutation.
+
+\textit{Integration.} Each layer score lies in $[0,1]$. The strict score is the equal weight mean over the 91 genes with all four layers. The missingness aware score averages the available layers for all 157 genes, never treating a missing layer as zero. Weight sensitivity raised one layer to 40\% and set the others to 20\%.
+
+\textit{Verification.} Every stage was closed only after numerical checks: limma coefficients were compared with direct paired differences (maximum deviation $7.8\times10^{-16}$ for methylation and $5.6\times10^{-16}$ for copy number), mutation frequencies were recomputed from the 58 patient denominator, and the gene level copy number matrix (3{,}315{,}832 gene sample overlaps) was spot checked against raw segments. Output files were inventoried with existence and size checks before packaging.
+
+\subsection{Stage 2: Enrichment}
+Over representation analysis used clusterProfiler \cite{wu2021} for GO Biological Process \cite{ashburner2000} and KEGG \cite{kanehisa2000}, and ReactomePA \cite{yu2016} for Reactome \cite{gillespie2022}. The 91 strict genes were tested against the 1{,}115 gene background with gene set sizes from 10 to 500 and BH adjusted $p < 0.05$.
+
+\subsection{Stage 3: Drug target evidence integration}
+Candidate genes were mapped to UniProt accessions and ChEMBL targets; 76 of 157 genes had a confirmed human target (73 single protein). ChEMBL activity records were retrieved with paginated API calls and audited for assay type, confidence and endpoint, then graded into evidence tiers. Combining 344 Open Targets records, 143 mechanism annotations and 271 classified activity records produced 765 evidence records over 351 gene drug pairs and 324 drugs. Disagreements between sources (for example, rebimastat is phase 3 in Open Targets but maximum phase 2 in ChEMBL) were recorded rather than resolved silently, and family level mechanisms were not treated as selective action on a candidate gene.
+
+\subsection{Stage 4: Composite drug prioritisation}
+Each drug $d$ receives
+\begin{equation}
+D(d) = 0.50\,T(d) + 0.25\,A(d) + 0.25\,V(d),
+\label{eq:D}
+\end{equation}
+where $T$ is the integrated multi omics score of the drug's candidate target, $A$ is action compatibility (whether the mechanism direction suits the alteration) and $V$ is independent functional evidence assigned after manual review. $D$ is computed only when all three components exist. The weights give molecular target support half of the score because it is the only component available for every drug, while mechanism and functional evidence share the other half. Algorithm~\ref{alg:D} summarises the procedure including the PRISM extension described below.
+
+\begin{algorithm}[!t]
+\caption{Evidence graded drug prioritisation with PRISM extension}
+\label{alg:D}
+\begin{algorithmic}[1]
+\Require Drugs $\mathcal{D}$; pair level scores $T, A, V_{\text{rev}}$; PRISM breast log fold changes $\text{LFC}_{c,x}$
+\For{each PRISM compound $c$ measured in $\ge 10$ breast lines}
+  \State $m_c \gets \text{median}_x\, \text{LFC}_{c,x}$
+\EndFor
+\State $V_{\text{PRISM}}(c) \gets \text{percentile rank of } -m_c$ over all $c$
+\For{each drug $d \in \mathcal{D}$}
+  \State $T(d) \gets \max_{g \in \tau(d)} T(g,d)$; aggregate $A(d)$, $V_{\text{rev}}(d)$ likewise
+  \If{$V_{\text{rev}}(d)$ defined} \State $V(d) \gets V_{\text{rev}}(d)$
+  \ElsIf{$A(d)$ defined \textbf{and} $d$ matched to PRISM} \State $V(d) \gets V_{\text{PRISM}}(d)$
+  \Else \State $V(d) \gets$ undefined
+  \EndIf
+  \If{$T(d), A(d), V(d)$ all defined}
+    \State $D(d) \gets 0.50\,T(d) + 0.25\,A(d) + 0.25\,V(d)$
+  \Else \State record evidence status of $d$; leave $D(d)$ undefined
+  \EndIf
+\EndFor
+\State \Return drugs with defined $D$, ranked in decreasing order
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Stage 5: Independent functional evaluation}
+DepMap breast lineage models were selected and the median Chronos gene effect was summarised per candidate gene; a median of $-0.5$ or lower marks moderate and $-1$ or lower strong dependency. PRISM log fold changes at 2.5\,$\mu$M were extracted for project compounds in breast cell lines, and GDSC2 was audited for fitted dose response coverage.
+
+\subsection{Stage 6: Baselines and robustness}
+Within the 1{,}115 gene universe, single layer rankings, an unranked strict selection and the integrated ranking were compared. Held out evaluation correlated each score with DepMap dependency strength ($-$median Chronos), and a broader missingness aware ranking over 30{,}788 genes was compared with the common universe ranking.
+
+\subsection{Extensions introduced in this report}
+\textit{PRISM based functional evidence.} Drug names were normalised (upper case, alphanumeric only) and matched to all 4{,}686 PRISM treatments. For each compound the median log fold change across the 26 breast cell lines was converted into a percentile of breast depletion among all PRISM compounds with at least 10 measured lines:
+\begin{equation}
+V_{\text{PRISM}}(d) = \text{Pct}\left(-\text{median}_{c \in \text{breast}} \text{LFC}_{d,c}\right).
+\end{equation}
+Reviewed $V$ values were kept; $V_{\text{PRISM}}$ filled $V$ only where $T$ and $A$ existed and reviewed $V$ was missing.
+
+\textit{Permutation tests.} For each association, the score vector was shuffled 10{,}000 times to obtain an empirical two sided $p$ value.
+
+\textit{Direction aware analysis.} Genes were classed as concordant gain (copy number and expression both higher in tumour), concordant loss (both lower) or discordant. A signed concordance score averages the percentiles of expression $\log FC$, copy number $\log FC$ and negative methylation $\Delta\beta$, so that amplified, overexpressed and hypomethylated genes score highest.
+
+
+\subsection{Multi agent consensus prioritisation}
+Each omics layer was recast as an autonomous agent $a \in \{\text{exp}, \text{meth}, \text{cnv}, \text{mut}\}$ over the 1{,}115 gene universe. An agent sees only its own layer. It scores each gene as
+\begin{equation}
+s_a(g) = \tfrac{1}{2}\left[R(|\beta_{ga}|) + R(-\log_{10} q_{ga})\right]\cdot\left(1 - \tfrac{1}{2}\mathbb{1}[\text{not significant}]\right),
+\end{equation}
+(the mutation agent uses the percentile of mutation frequency), votes for its top 150 genes, and declares a direction: overexpression, copy gain and hypomethylation are oncogene like, the reverse suppressor like; the mutation agent is neutral. Seven protocols combine the agents:
+\begin{itemize}
+\item \textbf{P1 Majority vote}: genes ranked by the number of agents voting for them.
+\item \textbf{P2 Borda count}: sum of rank points across agents.
+\item \textbf{P3 Robust rank aggregation} \cite{kolde2012}: genes ranked consistently high by several agents beyond chance.
+\item \textbf{P4 Trust weighted consensus}: each agent's weight is updated from its Spearman agreement with the weighted consensus of the other agents, with damping, until the weights settle.
+\item \textbf{P5 Direction coalitions}: agents that agree on direction pool their scores into an oncogenic and a suppressor coalition.
+\item \textbf{P6 Oncogenic coalition}: only the gain and overexpression coalition counts.
+\item \textbf{P7 Communicating agents}: the expression agent reports the phenotype and the other agents send messages stating whether they can explain it, by dosage (copy number and expression moving together) or by silencing (methylation and expression moving apart):
+\begin{equation}
+s_{\text{P7}}(g) = \tfrac{1}{3}s_{\text{exp}}(g)\left[1 + m_{\text{cnv}}(g) + m_{\text{meth}}(g)\right] + 0.1\,s_{\text{mut}}(g),
+\end{equation}
+where $m_{\text{cnv}} = s_{\text{cnv}}$ if the signs of copy number and expression agree and 0 otherwise, and $m_{\text{meth}} = s_{\text{meth}}$ if the signs of methylation and expression differ.
+\end{itemize}
+A meta consensus orders genes by how many of P1 to P5 place them in their top 50. DepMap dependency was held out from every protocol and used only for evaluation, with one sided permutation tests (5{,}000 shuffles).
+\section{Results}
+\subsection{Candidate gene ranking}
+Table~\ref{tab:top10} lists the ten highest scoring genes in the strict four omics ranking. The ranking is led by RYR3, NR5A2 and MMP9, and includes the angiogenesis regulator ANGPT1 and the prostaglandin synthase PTGS2, both of which have known inhibitors. Raising any single layer to 40\% kept the ranking close to the equal weight version (Spearman 0.944 to 0.989; top 20 overlap 14 to 19 genes). Fig.~\ref{fig:heatmap} shows the four layer evidence across the candidates, and Fig.~\ref{fig:cnv} the copy number test that contributes one of the four layers. In the larger 1{,}115 gene universe the ranking is also stable (Table~\ref{tab:weights}): at least 41 of the top 50 genes are retained under every alternative weighting.
+
+Several top genes have established roles in breast tumour biology. MMP9 is a matrix metalloproteinase linked to invasion and metastasis; ANGPT1 regulates vascular remodelling; PTGS2 (COX 2) drives prostaglandin signalling associated with inflammation and tumour progression; NR5A2 is a nuclear receptor reported to promote oestrogen dependent growth; and LEPR, the leptin receptor, links adiposity to tumour signalling. RYR3, a calcium release channel, ranks first because it is consistently altered across all four layers, a result that motivates further study rather than implying a known driver role.
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.78\columnwidth]{CNV_Volcano_Plot.png}
+\caption{Paired tumour normal copy number analysis of the 151 analysed candidate genes. 111 genes pass BH adjusted $p < 0.05$.}
+\label{fig:cnv}
+\end{figure}
+
+\begin{table}[!t]
+\caption{Weight sensitivity of the integrated ranking in the 1{,}115 gene universe}
+\label{tab:weights}
+\centering
+\footnotesize
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Scheme (40\% on one layer) & Spearman vs equal & Top 50 overlap & Jaccard\\
+\midrule
+Expression emphasis & 0.936 & 42 & 0.724\\
+Methylation emphasis & 0.933 & 43 & 0.754\\
+Copy number emphasis & 0.936 & 44 & 0.786\\
+Mutation emphasis & 0.930 & 41 & 0.695\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\begin{table}[!t]
+\caption{Top ten genes in the strict four omics ranking}
+\label{tab:top10}
+\centering
+\footnotesize
+\begin{tabular}{@{}clc|clc@{}}
+\toprule
+Rank & Gene & Score & Rank & Gene & Score\\
+\midrule
+1 & RYR3 & 0.796 & 6 & CLDN11 & 0.592\\
+2 & NR5A2 & 0.660 & 7 & ALPL & 0.583\\
+3 & MMP9 & 0.644 & 8 & MEIS2 & 0.572\\
+4 & HOXA4 & 0.641 & 9 & LEPR & 0.558\\
+5 & ANGPT1 & 0.602 & 10 & PTGS2 & 0.554\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[height=0.5\textheight]{fig2.png}
+\caption{Four omics evidence heatmap across the TCGA BRCA candidate genes. Columns are the expression, methylation, copy number and mutation scores.}
+\label{fig:heatmap}
+\end{figure}
+
+\subsection{Functional enrichment}
+The 91 strict genes were enriched for eight GO Biological Process terms (Fig.~\ref{fig:enrich}a), all at adjusted $p < 0.047$. Four concern negative regulation of signalling and cell communication (25 to 29 genes, including MMP9, ANGPT1, PTGS2, MYC and PRKCB); the others are hemopoiesis, tube morphogenesis and forebrain neuron differentiation. Reactome returned two pathways, ubiquitin specific processing proteases and deubiquitination (both adjusted $p = 0.024$; MYC, USP4, SMAD7, ATXN7, BIRC2 and KAT2A; Fig.~\ref{fig:enrich}b). KEGG and the secondary 157 gene analysis returned no significant terms. Table~\ref{tab:enrich} lists all significant terms. The repeated appearance of negative regulation of signalling reflects the presence of pathway antagonists such as SFRP1, SFRP2 and SMAD7 alongside signalling enzymes such as PRKCB and PRKCZ, while the deubiquitination pathways are driven by MYC, USP4 and BIRC2, which are themselves regulated by ubiquitin dependent turnover.
+\begin{table}[!t]
+\caption{Significant enrichment terms for the 91 strict genes}
+\label{tab:enrich}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{5.1cm}cc@{}}
+\toprule
+Term & Genes & Adj.\ $p$\\
+\midrule
+\multicolumn{3}{@{}l}{\textit{GO Biological Process}}\\
+Negative regulation of signal transduction & 25 & 0.046\\
+Negative regulation of response to stimulus & 29 & 0.046\\
+Forebrain generation of neurons & 6 & 0.047\\
+Forebrain neuron differentiation & 6 & 0.047\\
+Negative regulation of signalling & 26 & 0.047\\
+Hemopoiesis & 19 & 0.047\\
+Negative regulation of cell communication & 26 & 0.047\\
+Tube morphogenesis & 21 & 0.047\\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Reactome}}\\
+Ub specific processing proteases & 6 & 0.024\\
+Deubiquitination & 6 & 0.024\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{go.png}\\[2pt]
+{\footnotesize (a)}\\[4pt]
+\includegraphics[width=\columnwidth]{reactome.png}\\[2pt]
+{\footnotesize (b)}
+\caption{Enrichment of the 91 strict four omics genes against the 1{,}115 gene background. (a) GO Biological Process. (b) Reactome.}
+\label{fig:enrich}
+\end{figure}
+
+\subsection{Drug target evidence and prioritisation}
+Table~\ref{tab:drug} summarises the evidence layer and Fig.~\ref{fig:network} shows the integrated gene drug network. Of the 324 drugs, 49 had complete $T$, $A$ and $V$ evidence, 45 lacked only $V$ and 230 had target evidence alone. At the pair level, $A$ was scored for 94 of 351 pairs and $V$ for 49. All 51 priority pairs were reviewed by hand and a 12 point reproducibility audit passed in full. Under alternative weights the composite ranking was nearly unchanged (Spearman 0.988 to 0.996).
+
+\begin{table}[!t]
+\caption{Drug target evidence and composite eligibility}
+\label{tab:drug}
+\centering
+\footnotesize
+\begin{tabular}{@{}lr@{}}
+\toprule
+Evidence category & Count\\
+\midrule
+Confirmed human ChEMBL targets (of 157 genes) & 76\\
+Open Targets source records & 344\\
+ChEMBL mechanism annotations & 143\\
+ChEMBL activity records classified & 271\\
+Integrated evidence records & 765\\
+Unique gene drug pairs / drugs & 351 / 324\\
+Primary / exploratory network edges & 142 / 351\\
+\midrule
+Drugs with full $T+A+V$ (original) & 49\\
+Drugs with $T+A$, $V$ missing (original) & 45\\
+Drugs with $T$ only or incomplete & 230\\
+\midrule
+Drugs with full $T+A+V$ after PRISM extension & 60\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{network.png}
+\caption{Integrated gene drug network built from Open Targets and ChEMBL evidence for the prioritised candidate genes.}
+\label{fig:network}
+\end{figure}
+
+\subsection{Extension 1: PRISM expands functional evidence}
+Name matching linked 118 of the 324 drugs to PRISM, compared with 10 in the original analysis, which matched only the initial 14 compounds. Eleven of the 45 drugs that lacked $V$ gained it, raising the number of fully scored drugs from 49 to 60 (Fig.~\ref{fig:aug}). Seven of the new drugs have compatible mechanisms ($A > 0$). The highest placed are the MMP inhibitor CTS 1027 (rank 5, $D = 0.734$) and the COX inhibitors parecoxib (rank 6, $D = 0.733$), nabumetone (rank 11) and carprofen (rank 14). The four drugs with incompatible action ($A = 0$: latanoprost, mirabegron, bimatoprost, travoprost) fall to the bottom of the list, as intended. Andecaliximab remains first ($D = 0.822$). Table~\ref{tab:topD} lists the top 15 drugs; three target families dominate: MMP9 inhibitors, COX 2 inhibitors acting on PTGS2 and focal adhesion kinase inhibitors acting on PTK2.
+\begin{table}[!t]
+\caption{Top 15 drugs by composite $D$ after PRISM extension}
+\label{tab:topD}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}clccccc@{}}
+\toprule
+Rank & Drug & Target & $T$ & $A$ & $V$ (source) & $D$\\
+\midrule
+1 & Andecaliximab & MMP9 & 0.644 & 1.0 & 1.00 (R) & 0.822\\
+2 & Celecoxib & PTGS2 & 0.554 & 1.0 & 1.00 (R) & 0.777\\
+3 & Etoricoxib & PTGS2 & 0.554 & 1.0 & 1.00 (R) & 0.777\\
+4 & Valdecoxib & PTGS2 & 0.554 & 1.0 & 1.00 (R) & 0.777\\
+5 & CTS-1027 & MMP9 & 0.644 & 1.0 & 0.65 (P) & 0.734\\
+6 & Parecoxib & PTGS2 & 0.554 & 1.0 & 0.82 (P) & 0.733\\
+7 & CEP-37440 & PTK2 & 0.434 & 1.0 & 1.00 (R) & 0.717\\
+8 & Ifebemtinib & PTK2 & 0.434 & 1.0 & 1.00 (R) & 0.717\\
+9 & VS-4718 & PTK2 & 0.434 & 1.0 & 1.00 (R) & 0.717\\
+10 & Defactinib & PTK2 & 0.434 & 1.0 & 1.00 (R) & 0.717\\
+11 & Nabumetone & PTGS2 & 0.554 & 1.0 & 0.71 (P) & 0.704\\
+12 & Marimastat & MMP9 & 0.644 & 1.0 & 0.50 (R) & 0.697\\
+13 & Rebimastat & MMP9 & 0.644 & 1.0 & 0.50 (R) & 0.697\\
+14 & Carprofen & PTGS2 & 0.554 & 1.0 & 0.57 (P) & 0.670\\
+15 & Apricoxib & PTGS2 & 0.554 & 1.0 & 0.50 (R) & 0.652\\
+\bottomrule
+\multicolumn{7}{@{}l}{\scriptsize R: reviewed functional evidence; P: PRISM derived.}
+\end{tabular}
+\end{table}
+
+
+Two checks qualify this extension. Among the 15 drugs with both a reviewed $V$ and a PRISM value, the two disagree (Spearman $\rho = -0.46$, $p = 0.08$): drugs reviewed as functionally supported, such as celecoxib, show little depletion of breast cells at 2.5\,$\mu$M. In addition, target level evidence $T$ did not predict PRISM activity across the 118 matched drugs ($\rho = 0.031$, permutation $p = 0.73$). PRISM based $V$ therefore measures general cytotoxicity in breast lines and should be read alongside, not instead of, reviewed target specific evidence.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.82\columnwidth]{Fig_Augmented_Composite.png}
+\caption{Top 20 drugs by composite $D$ after PRISM extension. Red bars mark drugs whose functional evidence $V$ comes from PRISM; blue bars use reviewed $V$.}
+\label{fig:aug}
+\end{figure}
+
+\subsection{Independent evaluation}
+DepMap covered 156 of 157 candidates in 67 breast models with CRISPR data. MYC showed strong median dependency, and MRPL28 and HSF1 moderate dependency. PRISM measured 10 originally matched compounds in 26 breast cell lines (260 observations; Fig.~\ref{fig:prism}), and GDSC2 held no fitted response for any of the original 14 drugs. Table~\ref{tab:prism} gives the per compound medians and Fig.~\ref{fig:dep20} the most dependent genes. Only UCN 01, a broad kinase inhibitor, caused strong depletion; most COX inhibitors had no effect at this dose.
+\begin{table}[!t]
+\caption{PRISM response of the originally matched compounds in breast cell lines (2.5\,$\mu$M)}
+\label{tab:prism}
+\centering
+\footnotesize
+\begin{tabular}{@{}lccl@{}}
+\toprule
+Compound & Lines & Median LFC & Mechanism\\
+\midrule
+UCN-01$^\ast$ & 24 & $-3.50$ & CDK, CHK, PKC inhibitor\\
+Aspirin & 26 & $-0.70$ & COX inhibitor\\
+Marimastat & 26 & $-0.29$ & MMP inhibitor\\
+Enzastaurin & 26 & $-0.06$ & PKC inhibitor\\
+Pentoxifylline & 26 & $-0.02$ & PDE inhibitor\\
+Acetaminophen & 24 & $0.10$ & COX inhibitor\\
+Ketorolac & 24 & $0.17$ & COX inhibitor\\
+Etoricoxib & 24 & $0.22$ & COX inhibitor\\
+Sulindac & 25 & $0.24$ & COX inhibitor\\
+Celecoxib & 26 & $0.25$ & COX inhibitor\\
+\bottomrule
+\multicolumn{4}{@{}l}{\scriptsize $^\ast$Matched through the synonym 7 hydroxystaurosporine.}
+\end{tabular}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.78\columnwidth]{BRCA_Step5_DepMap_Target_Dependency_Top20.png}
+\caption{Top 20 candidate genes by median DepMap Chronos gene effect in breast lineage models.}
+\label{fig:dep20}
+\end{figure}
+
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.85\textwidth]{prism.png}
+\caption{PRISM 24Q2 response of the originally matched candidate compounds across 26 breast cancer cell lines at 2.5\,$\mu$M. More negative values indicate stronger depletion.}
+\label{fig:prism}
+\end{figure*}
+
+\subsection{Baselines, robustness and held out evaluation}
+Alternative weightings within the common universe correlated with the equal weight ranking at 0.930 to 0.936, and the broader 30{,}788 gene ranking agreed with the common universe ranking ($\rho = 0.998$; 49 of the top 50 shared, Jaccard 0.961). Robustness, however, is not predictive validity. The integrated score did not correlate with DepMap dependency in the original evaluation ($\rho = -0.085$, $p = 0.289$; Fig.~\ref{fig:step6}), and permutation testing confirmed this for both the missingness aware score (156 genes, $\rho = -0.104$, $p = 0.196$) and the strict score (91 genes, $\rho = -0.063$, $p = 0.553$; Fig.~\ref{fig:perm}a). The 20 highest ranked strict genes were not more dependent than random sets of 20 ($p = 0.155$). Table~\ref{tab:base} compares all methods: no single layer and no magnitude based combination recovers the three dependent genes, and only copy number places any of them in its top 50.
+\begin{table}[!t]
+\caption{Held out DepMap evaluation of baseline and integrated rankings (156 genes)}
+\label{tab:base}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Method & Spearman $\rho$ & $p$ & Hits@20 & Hits@50\\
+\midrule
+Expression only & $-0.056$ & 0.489 & 1 & 1\\
+Methylation only & $-0.143$ & 0.074 & 0 & 0\\
+Copy number only & $0.037$ & 0.646 & 1 & 2\\
+Mutation only & $-0.005$ & 0.950 & 0 & 0\\
+Integrated (equal) & $-0.085$ & 0.289 & 0 & 0\\
+\midrule
+Signed concordance$^\dagger$ & $0.220$ & 0.037 & -- & --\\
+\bottomrule
+\multicolumn{5}{@{}l}{\scriptsize Hits: genes with median Chronos $\le -0.5$ (3 in total) among the top $K$.}\\
+\multicolumn{5}{@{}l}{\scriptsize $^\dagger$This report, 91 strict genes, permutation $p$.}
+\end{tabular}
+\end{table}
+
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{step6.png}
+\caption{Ranking comparisons and held out DepMap evaluation across baseline methods in the 1{,}115 gene universe.}
+\label{fig:step6}
+\end{figure}
+
+\subsection{Extension 2: Direction aware analysis}
+The integrated score measures how strongly a gene changes, not in which direction. Splitting genes by direction changes the picture (Fig.~\ref{fig:dir}). The 17 genes with concordant copy number gain and overexpression had a median Chronos of $-0.087$, against about 0 for concordant loss (30 genes) and discordant genes (109 genes). They were significantly more essential than the remaining 139 genes (one sided Mann Whitney $p = 0.0019$), a result that holds without MYC. The group contains MRPL28 and HSF1, the two moderately dependent genes, as well as ARFRP1 and the focal adhesion kinase PTK2, the target of defactinib and VS 4718 in the composite ranking (Fig.~\ref{fig:aug}). The signed concordance score correlated positively with dependency across the 91 strict genes ($\rho = 0.220$, permutation $p = 0.037$; Fig.~\ref{fig:perm}b), the reverse of the magnitude based score. Table~\ref{tab:dir} summarises the three classes. The highest signed scores belong to ST3GAL1, POU2F1, OSGIN2, CD22 and PPFIA4, and HSF1 enters the top ten.
+\begin{table}[!t]
+\caption{DepMap dependency by alteration direction}
+\label{tab:dir}
+\centering
+\footnotesize
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Class & Genes & Median Chronos & Mean Chronos\\
+\midrule
+Gain and overexpressed & 17 & $-0.087$ & $-0.153$\\
+Loss and underexpressed & 30 & $0.001$ & $-0.011$\\
+Discordant or incomplete & 109 & $0.003$ & $-0.020$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.78\columnwidth]{Fig_Direction.png}
+\caption{DepMap dependency of candidate genes by alteration direction. The dashed line marks moderate dependency (median Chronos $\le -0.5$).}
+\label{fig:dir}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{Fig_Permutation.png}
+\caption{Permutation null distributions (10{,}000 shuffles) for the association with DepMap dependency. (a) Magnitude based integrated score. (b) Direction aware signed concordance score. Red lines mark observed values.}
+\label{fig:perm}
+\end{figure}
+
+
+\subsection{Extension 3: Multi agent consensus}
+The four agents are almost independent: pairwise Spearman agreement between their gene scores ranges from $-0.01$ to $0.07$ (Fig.~\ref{fig:agents}a). Under trust weighting the weights settle within ten rounds at 0.44 for copy number, 0.40 for expression, 0.10 for methylation and 0.07 for mutation (Fig.~\ref{fig:agents}b), so the agents learn to rely on the two layers that agree most with each other. Most genes win no vote: 628 receive none, 392 one, 79 two, 14 three and only 2 (TG and SPTA1) all four.
+
+All five of P1 to P5 place seven genes in their top 50: TG, SPTA1, GRM1, NR5A2, SALL1, PRKCB and RGS7 (Table~\ref{tab:agents}). The consensus top 50 shares 37 genes with the original integrated top 50, so the shortlist is robust to how the layers are combined. Communicating agents (P7) change the list most, sharing 22 of 50 genes with the meta consensus. Their top genes are those whose expression change is explained by two other layers, and they include well known silenced tumour suppressors in breast cancer, CDKN2A, SFRP2, SLIT2 and NRG1, while the oncogenic side ranks ST3GAL1, POU2F1, PTGS2, PTK2 and MYC highly.
+
+\begin{table}[!t]
+\caption{Top genes under multi agent consensus and communicating agents}
+\label{tab:agents}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}clccl@{}}
+\toprule
+& \multicolumn{2}{c}{Meta consensus (P1 to P5)} & & Communicating agents (P7)\\
+Rank & Gene & Protocols in top 50 & & Gene (layers explaining expression)\\
+\midrule
+1 & TG & 5 & & GRM1 (2)\\
+2 & SPTA1 & 5 & & ST3GAL1 (2)\\
+3 & GRM1 & 5 & & GUCY2D (2)\\
+4 & NR5A2 & 5 & & PIP4K2A (2)\\
+5 & SALL1 & 5 & & POU2F1 (2)\\
+6 & PRKCB & 5 & & MEIS2 (2)\\
+7 & RGS7 & 5 & & CDKN2A (2)\\
+8 & CRP & 4 & & NRG1 (2)\\
+9 & TSC2 & 4 & & PDE1C (2)\\
+10 & WWP2 & 4 & & USP4 (2)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!t]
+\caption{Held out DepMap evaluation of the consensus protocols (156 genes)}
+\label{tab:proto}
+\centering
+\footnotesize
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Protocol & Spearman $\rho$ & One sided $p$\\
+\midrule
+P1 Majority vote & $-0.099$ & 0.90\\
+P2 Borda count & $-0.084$ & 0.86\\
+P3 Robust rank aggregation & $-0.100$ & 0.88\\
+P4 Trust weighted consensus & $-0.033$ & 0.66\\
+P5 Direction coalitions & $-0.019$ & 0.58\\
+P6 Oncogenic coalition & $-0.063$ & 0.77\\
+P7 Communicating agents & $0.035$ & 0.33\\
+Original integrated score & $-0.085$ & 0.85\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{Fig_Agents_Agreement_Trust.png}
+\caption{Multi agent view of the four omics layers. (a) Spearman agreement between agent scores over 1{,}115 genes. (b) Trust weights during the consensus rounds.}
+\label{fig:agents}
+\end{figure}
+
+No protocol predicted DepMap dependency (Table~\ref{tab:proto}); communicating agents came closest ($\rho = 0.035$, $p = 0.33$). Two observations explain why. First, DepMap measures whether knocking a gene out kills cells, which by design cannot reward silenced tumour suppressors, and these dominate the agent lists (28 of the meta consensus top 50 are suppressor like). Second, the oncogenic coalition in this setting ($\rho = -0.063$) did not reproduce the signed concordance result of the previous section, which used signed effect percentiles within the candidate set; that finding should therefore be treated as setting dependent until replicated.
+
+
+\section{Discussion}
+Combining four molecular layers gives a candidate list that does not hinge on any one data type, and the ranking barely moves when weights or the gene universe change. Several top genes are pharmacologically tractable: MMP9 (andecaliximab, marimastat), ANGPT1 (trebananib) and PTGS2 (COX inhibitors), and the evidence graded composite makes clear which of their drugs rest on complete evidence.
+
+The held out evaluation is the most informative result. A magnitude based score answers the question ``how differently does this gene behave in tumours?'', which is not the same as ``do tumour cells need it?''. Large changes include losses of tumour suppressors and passenger changes, which are not dependencies. The direction aware extension shows that once direction is used, specifically concordant gain with overexpression, molecular evidence does align with CRISPR essentiality. This is consistent with oncogene addiction, where amplified and overexpressed genes become dependencies, and suggests a concrete revision of the integrated score. The multi agent analysis adds a caution: the layers carry nearly independent signals, so any single integration rule is a modelling choice, and agents that explain each other's changes produce the most biologically coherent list even though cell line essentiality is the wrong yardstick for the suppressors among them.
+
+The PRISM extension broadens drug coverage, but its disagreement with reviewed evidence is a reminder that single dose viability in cell lines captures general cytotoxicity rather than on target activity. Many matched drugs are anti inflammatory agents for which 2.5\,$\mu$M is below any cytotoxic range.
+
+\subsection{Threats to validity}
+Three choices could bias the conclusions. First, the 157 candidates were selected by significance in the same data used to score them, so their scores are not independent of selection; the 1{,}115 gene universe analysis partly addresses this. Second, the direction aware result rests on 17 genes, and although it survives the removal of MYC and a permutation test, it should be confirmed in an independent cohort before the score is adopted. Third, PRISM matching by name may mis assign salts or stereoisomers, which is why the identity of each PRISM match is recorded alongside its score.
+
+\section{Limitations}
+Paired designs limited sample sizes to 58 to 112 pairs. Mutation evidence was sparse (137 of 157 genes unmutated among 58 patients). The methylation file is gene level, so promoter silencing cannot be inferred. Eighty one candidates had no confirmed ChEMBL target, and five provisional Tier B activity records await publication level verification. PRISM matching used normalised names only, so salts or synonyms may be missed, and PRISM measures one dose. DepMap contains cell lines rather than patient tumours, and alteration stratified evaluation was not possible without matched alteration data. The composite $D$ is an exploratory ranking and not a measure of clinical efficacy, safety or a treatment recommendation.
+
+\section{Conclusion and Future Work}
+This project delivers an audited pipeline from TCGA BRCA four omics data to an evidence graded list of genes and drugs. Its main outputs are a strict 91 gene ranking led by RYR3, NR5A2 and MMP9, a 765 record gene drug evidence layer, and a composite ranking that now covers 60 fully evidenced drugs. Its main scientific finding is that molecular prioritisation predicts functional dependency only when the direction of change is taken into account.
+
+Future work will (i) extend communicating agents with patient level coupling and protein interaction networks, and evaluate suppressor like genes against an independent benchmark such as curated cancer gene lists, (ii) replace the magnitude based gene score with the signed concordance score and test it in a second cohort such as METABRIC or CPTAC, (iii) obtain target specific $V$ from PRISM secondary dose response curves and newer GDSC releases, (iv) verify the five Tier B records, and (v) add drug drug interaction evidence to extend gene drug compatibility to drug combinations.
+
+\section*{Data and Code Availability}
+All analyses were run in R (limma, clusterProfiler, ReactomePA, data.table, ggplot2) and Python (pandas, SciPy). Result tables and figures are in the project's \texttt{results/} and \texttt{Final\_Submission\_Package/} folders; the extension analyses are in \texttt{improve/analysis.py}, \texttt{multi\_agent\_prioritisation.py} and \texttt{communicating\_agents.py}.
+
+\begin{thebibliography}{99}
+\bibitem{tcga2012} Cancer Genome Atlas Network, ``Comprehensive molecular portraits of human breast tumours,'' \emph{Nature}, vol.~490, pp.~61--70, 2012.
+\bibitem{firehose} Broad Institute TCGA Genome Data Analysis Center, ``Analysis-ready standardized TCGA data from Broad GDAC Firehose 2016\_01\_28 run,'' Broad Institute of MIT and Harvard, 2016, doi: 10.7908/C11G0KM9.
+\bibitem{ochoa2023} D. Ochoa \emph{et al.}, ``The next-generation Open Targets Platform: reimagined, redesigned, rebuilt,'' \emph{Nucleic Acids Res.}, vol.~51, no.~D1, pp.~D1353--D1359, 2023.
+\bibitem{zdrazil2024} B. Zdrazil \emph{et al.}, ``The ChEMBL Database in 2023: a drug discovery platform spanning multiple bioactivity data types and time periods,'' \emph{Nucleic Acids Res.}, vol.~52, no.~D1, pp.~D1180--D1192, 2024.
+\bibitem{tsherniak2017} A. Tsherniak \emph{et al.}, ``Defining a cancer dependency map,'' \emph{Cell}, vol.~170, no.~3, pp.~564--576, 2017.
+\bibitem{dempster2021} J. M. Dempster \emph{et al.}, ``Chronos: a cell population dynamics model of CRISPR experiments that improves inference of gene fitness effects,'' \emph{Genome Biol.}, vol.~22, art.~343, 2021.
+\bibitem{corsello2020} S. M. Corsello \emph{et al.}, ``Discovering the anticancer potential of non-oncology drugs by systematic viability profiling,'' \emph{Nature Cancer}, vol.~1, pp.~235--248, 2020.
+\bibitem{turanli2019} B. Turanli \emph{et al.}, ``Multi-omic data interpretation to repurpose subtype specific drug candidates for breast cancer,'' \emph{Front. Genet.}, vol.~10, art.~420, 2019, doi: 10.3389/fgene.2019.00420.
+\bibitem{firoozbakht2022} F. Firoozbakht, I. Rezaeian, L. Rueda, and A. Ngom, ``Computationally repurposing drugs for breast cancer subtypes using a network-based approach,'' \emph{BMC Bioinformatics}, vol.~23, 2022, doi: 10.1186/s12859-022-04662-6.
+\bibitem{mejia2018} R. A. Mej\'ia-Pedroza, J. Espinal-Enr\'iquez, and E. Hern\'andez-Lemus, ``Pathway-based drug repositioning for breast cancer molecular subtypes,'' \emph{Front. Pharmacol.}, vol.~9, art.~905, 2018, doi: 10.3389/fphar.2018.00905.
+\bibitem{louhimo2016} R. Louhimo \emph{et al.}, ``Data integration to prioritize drugs using genomics and curated data,'' \emph{BioData Mining}, vol.~9, art.~21, 2016, doi: 10.1186/s13040-016-0097-1.
+\bibitem{argelaguet2018} R. Argelaguet \emph{et al.}, ``Multi-Omics Factor Analysis: a framework for unsupervised integration of multi-omics data sets,'' \emph{Mol. Syst. Biol.}, vol.~14, no.~6, art.~e8124, 2018.
+\bibitem{cui2021} C. Cui \emph{et al.}, ``Drug repurposing against breast cancer by integrating drug-exposure expression profiles and drug--drug links based on graph neural network,'' \emph{Bioinformatics}, vol.~37, no.~18, pp.~2930--2937, 2021, doi: 10.1093/bioinformatics/btab191.
+\bibitem{chanda2026} A. Chanda, A. Dey, M. Chakraborty, U. B. Maulik, and S. Bandyopadhyay, ``Drug effect classification using frequency-based graph traversal approach,'' manuscript, 2026.
+\bibitem{ritchie2015} M. E. Ritchie \emph{et al.}, ``limma powers differential expression analyses for RNA-sequencing and microarray studies,'' \emph{Nucleic Acids Res.}, vol.~43, no.~7, art.~e47, 2015.
+\bibitem{bh1995} Y. Benjamini and Y. Hochberg, ``Controlling the false discovery rate: a practical and powerful approach to multiple testing,'' \emph{J. R. Stat. Soc. B}, vol.~57, no.~1, pp.~289--300, 1995.
+\bibitem{wu2021} T. Wu \emph{et al.}, ``clusterProfiler 4.0: a universal enrichment tool for interpreting omics data,'' \emph{The Innovation}, vol.~2, no.~3, art.~100141, 2021.
+\bibitem{yu2016} G. Yu and Q.-Y. He, ``ReactomePA: an R/Bioconductor package for reactome pathway analysis and visualization,'' \emph{Mol. BioSyst.}, vol.~12, pp.~477--479, 2016.
+\bibitem{ashburner2000} M. Ashburner \emph{et al.}, ``Gene Ontology: tool for the unification of biology,'' \emph{Nature Genet.}, vol.~25, pp.~25--29, 2000.
+\bibitem{kanehisa2000} M. Kanehisa and S. Goto, ``KEGG: Kyoto Encyclopedia of Genes and Genomes,'' \emph{Nucleic Acids Res.}, vol.~28, no.~1, pp.~27--30, 2000.
+\bibitem{gillespie2022} M. Gillespie \emph{et al.}, ``The reactome pathway knowledgebase 2022,'' \emph{Nucleic Acids Res.}, vol.~50, no.~D1, pp.~D687--D692, 2022.
+\bibitem{uniprot2023} UniProt Consortium, ``UniProt: the Universal Protein Knowledgebase in 2023,'' \emph{Nucleic Acids Res.}, vol.~51, no.~D1, pp.~D523--D531, 2023.
+\bibitem{yang2013} W. Yang \emph{et al.}, ``Genomics of Drug Sensitivity in Cancer (GDSC): a resource for therapeutic biomarker discovery in cancer cells,'' \emph{Nucleic Acids Res.}, vol.~41, no.~D1, pp.~D955--D961, 2013.
+\bibitem{kolde2012} R. Kolde, S. Laur, P. Adler, and J. Vilo, ``Robust rank aggregation for gene list integration and meta-analysis,'' \emph{Bioinformatics}, vol.~28, no.~4, pp.~573--580, 2012.
+\end{thebibliography}
+
+\end{document}

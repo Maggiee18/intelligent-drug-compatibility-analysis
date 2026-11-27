@@ -1,0 +1,2 @@
+"Gene","Drug_ID","Drug_Name","A_Score","Action_Types","Mechanisms","A_Score_Interpretation","A_Specificity_Review","V_Score","V_Evidence_Status"
+"NRP1","CHEMBL1743089","VESENCUMAB",1,"INHIBITOR","Neuropilin-1 inhibitor","Action direction aligns with the provisional target-role hypothesis","No additional specificity flag",,"Pending independent functional evidence"

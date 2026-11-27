@@ -1,0 +1,5 @@
+"Gene","Target_ID","Retrieved_Records","Retrieval_Status"
+"ABCB1","CHEMBL4302",15774,"Retrieved"
+"MMP9","CHEMBL321",7141,"Retrieved"
+"PRKCB","CHEMBL3045",4542,"Retrieved"
+"PTGS2","CHEMBL230",11500,"Partial - API failure"

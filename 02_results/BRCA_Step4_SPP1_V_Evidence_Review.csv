@@ -1,0 +1,2 @@
+"Gene","Drug_ID","Drug_Name","A_Score","Action_Types","Mechanisms","A_Score_Interpretation","A_Specificity_Review","V_Score","V_Evidence_Status"
+"SPP1","CHEMBL2109530","ASK-8007",1,"INHIBITOR","Osteopontin inhibitor","Action direction aligns with the provisional target-role hypothesis","No additional specificity flag",,"Pending independent functional evidence"

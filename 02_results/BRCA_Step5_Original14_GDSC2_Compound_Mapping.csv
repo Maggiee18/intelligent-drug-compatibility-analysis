@@ -1,0 +1,258 @@
+Project_Compound,GDSC_DRUG_ID,GDSC_DRUG_NAME,GDSC_CHEMBL_ID,GDSC_TARGET,Match_Status
+Trebananib,1,Erlotinib,CHEMBL553,EGFR,Name/synonym match
+Trebananib,1168,Erlotinib,CHEMBL553,EGFR,Name/synonym match
+Trebananib,3,Rapamycin,CHEMBL413,MTORC1,Name/synonym match
+Trebananib,1084,Rapamycin,CHEMBL413,MTORC1,Name/synonym match
+Trebananib,11,Paclitaxel,CHEMBL428647,Microtubule stabiliser,Name/synonym match
+Trebananib,1080,Paclitaxel,CHEMBL428647,Microtubule stabiliser,Name/synonym match
+Trebananib,32,Tozasertib,CHEMBL572878,"AURKA, AURKB, AURKC, others",Name/synonym match
+Trebananib,1096,Tozasertib,CHEMBL572878,"AURKA, AURKB, AURKC, others",Name/synonym match
+Trebananib,41,S-Trityl-L-cysteine,CHEMBL392695,KIF11,Name/synonym match
+Trebananib,119,Lapatinib,CHEMBL554,"EGFR, ERBB2",Name/synonym match
+Trebananib,1558,Lapatinib,CHEMBL554,"EGFR, ERBB2",Name/synonym match
+Trebananib,180,Thapsigargin,CHEMBL96926,SERCA,Name/synonym match
+Trebananib,186,Bexarotene,CHEMBL1023,Retinioic X receptor (RXR) agonist,Name/synonym match
+Trebananib,204,Tipifarnib,CHEMBL289228,Farnesyl-transferase (FNTA),Name/synonym match
+Trebananib,312,Tivozanib,CHEMBL1289494,"VEGFR1, VEGFR2, VEGFR3, PDGFR, KIT",Name/synonym match
+Trebananib,1007,Docetaxel,CHEMBL92,Microtubule stabiliser,Name/synonym match
+Trebananib,1819,Docetaxel,CHEMBL92,Microtubule stabiliser,Name/synonym match
+Trebananib,1008,Methotrexate,CHEMBL34259,Antimetabolite,Name/synonym match
+Trebananib,1009,Tretinoin,CHEMBL38,Retinoic acid,Name/synonym match
+Trebananib,1013,Nilotinib,CHEMBL255863,ABL,Name/synonym match
+Trebananib,1016,Temsirolimus,CHEMBL1201182,MTOR,Name/synonym match
+Trebananib,1026,Tanespimycin,CHEMBL109480,HSP90,Name/synonym match
+Trebananib,1032,Afatinib,CHEMBL1173655,"EGFR, ERBB2",Name/synonym match
+Trebananib,1377,Afatinib,CHEMBL1173655,"EGFR, ERBB2",Name/synonym match
+Trebananib,1199,Tamoxifen,CHEMBL83,ESR1,Name/synonym match
+Trebananib,1259,Talazoparib,CHEMBL3137320,"PARP1, PARP2",Name/synonym match
+Trebananib,1372,Trametinib,CHEMBL2103875,"MEK1, MEK2",Name/synonym match
+Trebananib,1373,Dabrafenib,CHEMBL2028663,BRAF,Name/synonym match
+Trebananib,1375,Temozolomide,CHEMBL810,DNA alkylating agent,Name/synonym match
+Trebananib,1561,Taselisib,CHEMBL2387080,PI3K (beta sparing),Name/synonym match
+Trebananib,1808,Topotecan,"",TOP1,Name/synonym match
+Trebananib,1809,Teniposide,"","",Name/synonym match
+Trebananib,1919,Osimertinib,CHEMBL3353410,EGFR,Name/synonym match
+Andecaliximab,11,Paclitaxel,CHEMBL428647,Microtubule stabiliser,Name/synonym match
+Andecaliximab,1080,Paclitaxel,CHEMBL428647,Microtubule stabiliser,Name/synonym match
+Andecaliximab,133,Doxorubicin,CHEMBL53463,Anthracycline,Name/synonym match
+Andecaliximab,170,Shikonin,CHEMBL9470,not defined,Name/synonym match
+Andecaliximab,205,Avagacestat,CHEMBL1090771,"Amyloid beta20, Amyloid beta40",Name/synonym match
+Andecaliximab,1072,Avagacestat,CHEMBL1090771,"Amyloid beta20, Amyloid beta40",Name/synonym match
+Andecaliximab,281,Alectinib,CHEMBL1738797,ALK,Name/synonym match
+Andecaliximab,293,Amuvatinib,CHEMBL2103851,"KIT, PDGFRA, FLT3",Name/synonym match
+Andecaliximab,382,Apitolisib,"","mTOR, PI3K",Name/synonym match
+Andecaliximab,431,Alisertib,CHEMBL483158,AURKA,Name/synonym match
+Andecaliximab,1051,Alisertib,CHEMBL483158,AURKA,Name/synonym match
+Andecaliximab,1008,Methotrexate,CHEMBL34259,Antimetabolite,Name/synonym match
+Andecaliximab,1009,Tretinoin,CHEMBL38,Retinoic acid,Name/synonym match
+Andecaliximab,1021,Axitinib,CHEMBL1289926,"PDGFR, KIT, VEGFR",Name/synonym match
+Andecaliximab,1032,Afatinib,CHEMBL1173655,"EGFR, ERBB2",Name/synonym match
+Andecaliximab,1377,Afatinib,CHEMBL1173655,"EGFR, ERBB2",Name/synonym match
+Andecaliximab,1179,MK-1775,CHEMBL1976040,"WEE1, PLK1",Name/synonym match
+Andecaliximab,1560,Alpelisib,CHEMBL2396661,PI3Kalpha,Name/synonym match
+Andecaliximab,1578,Leflunomide,CHEMBL960,Pyrimidine synthesis inhibitor,Name/synonym match
+Andecaliximab,1625,RVX-208,CHEMBL2393130,BRD4,Name/synonym match
+Andecaliximab,1803,Acetalax,"","",Name/synonym match
+Andecaliximab,1804,Acetalax,"","",Name/synonym match
+Andecaliximab,1814,Nelarabine,"","",Name/synonym match
+Andecaliximab,1912,Afuresertib,CHEMBL2219422,"AKT1, AKT2, AKT3",Name/synonym match
+Marimastat,136,Mitomycin-C,CHEMBL105,DNA crosslinker,Name/synonym match
+Marimastat,153,Midostaurin,CHEMBL608533,"PKC, PPK, FLT1, c-FGR, others",Name/synonym match
+Marimastat,292,Masitinib,CHEMBL1908391,"KIT, PDGFRA, PDGFRB",Name/synonym match
+Marimastat,1008,Methotrexate,CHEMBL34259,Antimetabolite,Name/synonym match
+Marimastat,1029,Motesanib,CHEMBL572881,"VEGFR, RET, KIT, PDGFR",Name/synonym match
+Marimastat,1048,Mirin,CHEMBL570841,MRE11,Name/synonym match
+Marimastat,1372,Trametinib,CHEMBL2103875,"MEK1, MEK2",Name/synonym match
+Marimastat,1810,Mitoxantrone,"",TOP2,Name/synonym match
+Marimastat,1911,Dactinomycin,CHEMBL1554,RNA polymerase,Name/synonym match
+Marimastat,1919,Osimertinib,CHEMBL3353410,EGFR,Name/synonym match
+Marimastat,2055,Mycophenolic acid,"","",Name/synonym match
+Rebimastat,3,Rapamycin,CHEMBL413,MTORC1,Name/synonym match
+Rebimastat,1084,Rapamycin,CHEMBL413,MTORC1,Name/synonym match
+Rebimastat,110,Seliciclib,CHEMBL14762,"CDK2, CDK7, CDK9",Name/synonym match
+Rebimastat,133,Doxorubicin,CHEMBL53463,Anthracycline,Name/synonym match
+Rebimastat,206,Ruxolitinib,CHEMBL1789941,"JAK1, JAK2",Name/synonym match
+Rebimastat,1507,Ruxolitinib,CHEMBL1789941,"JAK1, JAK2",Name/synonym match
+Rebimastat,1008,Methotrexate,CHEMBL34259,Antimetabolite,Name/synonym match
+Rebimastat,1009,Tretinoin,CHEMBL38,Retinoic acid,Name/synonym match
+Rebimastat,1014,Refametinib,CHEMBL2138601,"MEK1, MEK2",Name/synonym match
+Rebimastat,1526,Refametinib,CHEMBL2138601,"MEK1, MEK2",Name/synonym match
+Rebimastat,1020,Lenalidomide,CHEMBL848,CRBN,Name/synonym match
+Rebimastat,1175,Rucaparib,CHEMBL1173055,"PARP1, PARP2",Name/synonym match
+Rebimastat,1632,Ribociclib,CHEMBL3545110,"CDK4, CDK6",Name/synonym match
+Rebimastat,1802,Zoledronate,"","",Name/synonym match
+Rebimastat,1817,Romidepsin,"","HDAC1, HDAC2, HDAC3, HDAC8",Name/synonym match
+Rebimastat,1922,Cediranib,CHEMBL491473,"VEGFR, FLT1, FLT2, FLT3, FLT4, KIT, PDGFRB",Name/synonym match
+Rebimastat,2057,Remodelin,"","",Name/synonym match
+Pentoxifylline,11,Paclitaxel,CHEMBL428647,Microtubule stabiliser,Name/synonym match
+Pentoxifylline,1080,Paclitaxel,CHEMBL428647,Microtubule stabiliser,Name/synonym match
+Pentoxifylline,71,Pyrimethamine,CHEMBL36,Dihydrofolate reductase (DHFR),Name/synonym match
+Pentoxifylline,89,Parthenolide,CHEMBL465158,HDAC1,Name/synonym match
+Pentoxifylline,155,Ponatinib,CHEMBL1171837,"ABL, PDGFRA, VEGFR2, FGFR1, SRC, TIE2, FLT3",Name/synonym match
+Pentoxifylline,196,Phenformin,CHEMBL170988,Biguanide agent,Name/synonym match
+Pentoxifylline,199,Pazopanib,CHEMBL477772,"CSF1R, KIT,  PDGFRA, PDGFRB",Name/synonym match
+Pentoxifylline,201,Epothilone B,CHEMBL94657,Microtubule stabiliser,Name/synonym match
+Pentoxifylline,282,Pelitinib,CHEMBL607707,EGFR,Name/synonym match
+Pentoxifylline,372,Pilaralisib,"",PI3K,Name/synonym match
+Pentoxifylline,428,Pemetrexed,"",TYMS,Name/synonym match
+Pentoxifylline,438,Panobinostat,"",HDAC,Name/synonym match
+Pentoxifylline,1005,Cisplatin,CHEMBL11359,DNA crosslinker,Name/synonym match
+Pentoxifylline,1054,Palbociclib,CHEMBL189963,"CDK4, CDK6",Name/synonym match
+Pentoxifylline,1058,Pictilisib,CHEMBL521851,PI3K (class 1),Name/synonym match
+Pentoxifylline,1527,Pictilisib,CHEMBL521851,PI3K (class 1),Name/synonym match
+Pentoxifylline,1243,Piperlongumine,CHEMBL465843,Induces reactive oxygen species,Name/synonym match
+Pentoxifylline,1512,Cyclophosphamide,CHEMBL888,Alkylating agent,Name/synonym match
+Pentoxifylline,1529,Pevonedistat,CHEMBL1231160,NAE,Name/synonym match
+Pentoxifylline,1563,EPZ5676,CHEMBL3087499,DOT1L,Name/synonym match
+Pentoxifylline,1635,Picolinici-acid,CHEMBL72628,Inflammatory related,Name/synonym match
+Pentoxifylline,1825,Podophyllotoxin bromide,"","",Name/synonym match
+Pentoxifylline,2044,Pyridostatin,CHEMBL2349416,G-quadruplex stabiliser,Name/synonym match
+UCN-01,,,,,No exact name/synonym match
+Enzastaurin,1,Erlotinib,CHEMBL553,EGFR,Name/synonym match
+Enzastaurin,1168,Erlotinib,CHEMBL553,EGFR,Name/synonym match
+Enzastaurin,88,Entinostat,CHEMBL27759,"HDAC1, HDAC3",Name/synonym match
+Enzastaurin,1593,Entinostat,CHEMBL27759,"HDAC1, HDAC3",Name/synonym match
+Enzastaurin,134,Etoposide,CHEMBL44657,TOP2,Name/synonym match
+Enzastaurin,140,Vinorelbine,CHEMBL553025,Microtubule destabiliser,Name/synonym match
+Enzastaurin,2048,Vinorelbine,CHEMBL553025,Microtubule destabiliser,Name/synonym match
+Enzastaurin,172,Embelin,CHEMBL221137,XIAP,Name/synonym match
+Enzastaurin,229,Enzastaurin,CHEMBL300138,PKCB,Name/synonym match
+Enzastaurin,1031,Elesclomol,CHEMBL1972860,HSP90,Name/synonym match
+Enzastaurin,1033,Vismodegib,CHEMBL473417,SMO,Name/synonym match
+Enzastaurin,1089,Oxaliplatin,CHEMBL414804,DNA alkylating agent,Name/synonym match
+Enzastaurin,1114,Cetuximab,CHEMBL1201577,EGFR,Name/synonym match
+Enzastaurin,1511,Epirubicin,CHEMBL417,Anthracycline,Name/synonym match
+Enzastaurin,1630,Entospletinib,CHEMBL3265032,SYK,Name/synonym match
+Enzastaurin,1835,Elephantin,"","",Name/synonym match
+Sulindac,3,Rapamycin,CHEMBL413,MTORC1,Name/synonym match
+Sulindac,1084,Rapamycin,CHEMBL413,MTORC1,Name/synonym match
+Sulindac,5,Sunitinib,CHEMBL535,"PDGFR, KIT, VEGFR, FLT3, RET, CSF1R",Name/synonym match
+Sulindac,30,Sorafenib,CHEMBL1336,"PDGFR, KIT, VEGFR, RAF",Name/synonym match
+Sulindac,1085,Sorafenib,CHEMBL1336,"PDGFR, KIT, VEGFR, RAF",Name/synonym match
+Sulindac,38,Saracatinib,CHEMBL217092,"ABL, SRC",Name/synonym match
+Sulindac,51,Dasatinib,CHEMBL1421,"ABL, SRC, Ephrins, PDGFR, KIT",Name/synonym match
+Sulindac,1079,Dasatinib,CHEMBL1421,"ABL, SRC, Ephrins, PDGFR, KIT",Name/synonym match
+Sulindac,110,Seliciclib,CHEMBL14762,"CDK2, CDK7, CDK9",Name/synonym match
+Sulindac,111,Salubrinal,CHEMBL180127,EIF2A,Name/synonym match
+Sulindac,170,Shikonin,CHEMBL9470,not defined,Name/synonym match
+Sulindac,268,Sepantronium bromide,CHEMBL2110734,BIRC5,Name/synonym match
+Sulindac,1941,Sepantronium bromide,CHEMBL2110734,BIRC5,Name/synonym match
+Sulindac,341,Selisistat,CHEMBL420311,SIRT1,Name/synonym match
+Sulindac,1034,Staurosporine,several,Broad spectrum kinase inhibitor,Name/synonym match
+Sulindac,1062,Selumetinib,CHEMBL1614701,"MEK1, MEK2",Name/synonym match
+Sulindac,1498,Selumetinib,CHEMBL1614701,"MEK1, MEK2",Name/synonym match
+Sulindac,1736,Selumetinib,CHEMBL1614701,"MEK1, MEK2",Name/synonym match
+Sulindac,1133,Serdemetan,CHEMBL2137530,MDM2,Name/synonym match
+Sulindac,1199,Tamoxifen,CHEMBL83,ESR1,Name/synonym match
+Sulindac,1549,Sapitinib,CHEMBL2408045,"EGFR, ERBB2, ERBB3",Name/synonym match
+Sulindac,1578,Leflunomide,CHEMBL960,Pyrimidine synthesis inhibitor,Name/synonym match
+Sulindac,1838,Sinularin,"","",Name/synonym match
+Sulindac,1849,Sabutoclax,CHEMBL1094250,"BCL2,  BCL-XL,  BFL1, MCL1",Name/synonym match
+Sulindac,1936,Savolitinib,CHEMBL3334567,MET,Name/synonym match
+Apricoxib,11,Paclitaxel,CHEMBL428647,Microtubule stabiliser,Name/synonym match
+Apricoxib,1080,Paclitaxel,CHEMBL428647,Microtubule stabiliser,Name/synonym match
+Apricoxib,133,Doxorubicin,CHEMBL53463,Anthracycline,Name/synonym match
+Apricoxib,170,Shikonin,CHEMBL9470,not defined,Name/synonym match
+Apricoxib,205,Avagacestat,CHEMBL1090771,"Amyloid beta20, Amyloid beta40",Name/synonym match
+Apricoxib,1072,Avagacestat,CHEMBL1090771,"Amyloid beta20, Amyloid beta40",Name/synonym match
+Apricoxib,281,Alectinib,CHEMBL1738797,ALK,Name/synonym match
+Apricoxib,293,Amuvatinib,CHEMBL2103851,"KIT, PDGFRA, FLT3",Name/synonym match
+Apricoxib,382,Apitolisib,"","mTOR, PI3K",Name/synonym match
+Apricoxib,431,Alisertib,CHEMBL483158,AURKA,Name/synonym match
+Apricoxib,1051,Alisertib,CHEMBL483158,AURKA,Name/synonym match
+Apricoxib,1008,Methotrexate,CHEMBL34259,Antimetabolite,Name/synonym match
+Apricoxib,1009,Tretinoin,CHEMBL38,Retinoic acid,Name/synonym match
+Apricoxib,1021,Axitinib,CHEMBL1289926,"PDGFR, KIT, VEGFR",Name/synonym match
+Apricoxib,1032,Afatinib,CHEMBL1173655,"EGFR, ERBB2",Name/synonym match
+Apricoxib,1377,Afatinib,CHEMBL1173655,"EGFR, ERBB2",Name/synonym match
+Apricoxib,1179,MK-1775,CHEMBL1976040,"WEE1, PLK1",Name/synonym match
+Apricoxib,1560,Alpelisib,CHEMBL2396661,PI3Kalpha,Name/synonym match
+Apricoxib,1578,Leflunomide,CHEMBL960,Pyrimidine synthesis inhibitor,Name/synonym match
+Apricoxib,1625,RVX-208,CHEMBL2393130,BRD4,Name/synonym match
+Apricoxib,1803,Acetalax,"","",Name/synonym match
+Apricoxib,1804,Acetalax,"","",Name/synonym match
+Apricoxib,1814,Nelarabine,"","",Name/synonym match
+Apricoxib,1912,Afuresertib,CHEMBL2219422,"AKT1, AKT2, AKT3",Name/synonym match
+Acetaminophen,11,Paclitaxel,CHEMBL428647,Microtubule stabiliser,Name/synonym match
+Acetaminophen,1080,Paclitaxel,CHEMBL428647,Microtubule stabiliser,Name/synonym match
+Acetaminophen,133,Doxorubicin,CHEMBL53463,Anthracycline,Name/synonym match
+Acetaminophen,170,Shikonin,CHEMBL9470,not defined,Name/synonym match
+Acetaminophen,205,Avagacestat,CHEMBL1090771,"Amyloid beta20, Amyloid beta40",Name/synonym match
+Acetaminophen,1072,Avagacestat,CHEMBL1090771,"Amyloid beta20, Amyloid beta40",Name/synonym match
+Acetaminophen,281,Alectinib,CHEMBL1738797,ALK,Name/synonym match
+Acetaminophen,293,Amuvatinib,CHEMBL2103851,"KIT, PDGFRA, FLT3",Name/synonym match
+Acetaminophen,382,Apitolisib,"","mTOR, PI3K",Name/synonym match
+Acetaminophen,431,Alisertib,CHEMBL483158,AURKA,Name/synonym match
+Acetaminophen,1051,Alisertib,CHEMBL483158,AURKA,Name/synonym match
+Acetaminophen,1008,Methotrexate,CHEMBL34259,Antimetabolite,Name/synonym match
+Acetaminophen,1009,Tretinoin,CHEMBL38,Retinoic acid,Name/synonym match
+Acetaminophen,1021,Axitinib,CHEMBL1289926,"PDGFR, KIT, VEGFR",Name/synonym match
+Acetaminophen,1032,Afatinib,CHEMBL1173655,"EGFR, ERBB2",Name/synonym match
+Acetaminophen,1377,Afatinib,CHEMBL1173655,"EGFR, ERBB2",Name/synonym match
+Acetaminophen,1179,MK-1775,CHEMBL1976040,"WEE1, PLK1",Name/synonym match
+Acetaminophen,1560,Alpelisib,CHEMBL2396661,PI3Kalpha,Name/synonym match
+Acetaminophen,1578,Leflunomide,CHEMBL960,Pyrimidine synthesis inhibitor,Name/synonym match
+Acetaminophen,1625,RVX-208,CHEMBL2393130,BRD4,Name/synonym match
+Acetaminophen,1803,Acetalax,"","",Name/synonym match
+Acetaminophen,1804,Acetalax,"","",Name/synonym match
+Acetaminophen,1814,Nelarabine,"","",Name/synonym match
+Acetaminophen,1912,Afuresertib,CHEMBL2219422,"AKT1, AKT2, AKT3",Name/synonym match
+Etoricoxib,1,Erlotinib,CHEMBL553,EGFR,Name/synonym match
+Etoricoxib,1168,Erlotinib,CHEMBL553,EGFR,Name/synonym match
+Etoricoxib,88,Entinostat,CHEMBL27759,"HDAC1, HDAC3",Name/synonym match
+Etoricoxib,1593,Entinostat,CHEMBL27759,"HDAC1, HDAC3",Name/synonym match
+Etoricoxib,134,Etoposide,CHEMBL44657,TOP2,Name/synonym match
+Etoricoxib,140,Vinorelbine,CHEMBL553025,Microtubule destabiliser,Name/synonym match
+Etoricoxib,2048,Vinorelbine,CHEMBL553025,Microtubule destabiliser,Name/synonym match
+Etoricoxib,172,Embelin,CHEMBL221137,XIAP,Name/synonym match
+Etoricoxib,229,Enzastaurin,CHEMBL300138,PKCB,Name/synonym match
+Etoricoxib,1031,Elesclomol,CHEMBL1972860,HSP90,Name/synonym match
+Etoricoxib,1033,Vismodegib,CHEMBL473417,SMO,Name/synonym match
+Etoricoxib,1089,Oxaliplatin,CHEMBL414804,DNA alkylating agent,Name/synonym match
+Etoricoxib,1114,Cetuximab,CHEMBL1201577,EGFR,Name/synonym match
+Etoricoxib,1511,Epirubicin,CHEMBL417,Anthracycline,Name/synonym match
+Etoricoxib,1630,Entospletinib,CHEMBL3265032,SYK,Name/synonym match
+Etoricoxib,1835,Elephantin,"","",Name/synonym match
+Aspirin,11,Paclitaxel,CHEMBL428647,Microtubule stabiliser,Name/synonym match
+Aspirin,1080,Paclitaxel,CHEMBL428647,Microtubule stabiliser,Name/synonym match
+Aspirin,133,Doxorubicin,CHEMBL53463,Anthracycline,Name/synonym match
+Aspirin,170,Shikonin,CHEMBL9470,not defined,Name/synonym match
+Aspirin,205,Avagacestat,CHEMBL1090771,"Amyloid beta20, Amyloid beta40",Name/synonym match
+Aspirin,1072,Avagacestat,CHEMBL1090771,"Amyloid beta20, Amyloid beta40",Name/synonym match
+Aspirin,281,Alectinib,CHEMBL1738797,ALK,Name/synonym match
+Aspirin,293,Amuvatinib,CHEMBL2103851,"KIT, PDGFRA, FLT3",Name/synonym match
+Aspirin,382,Apitolisib,"","mTOR, PI3K",Name/synonym match
+Aspirin,431,Alisertib,CHEMBL483158,AURKA,Name/synonym match
+Aspirin,1051,Alisertib,CHEMBL483158,AURKA,Name/synonym match
+Aspirin,1008,Methotrexate,CHEMBL34259,Antimetabolite,Name/synonym match
+Aspirin,1009,Tretinoin,CHEMBL38,Retinoic acid,Name/synonym match
+Aspirin,1021,Axitinib,CHEMBL1289926,"PDGFR, KIT, VEGFR",Name/synonym match
+Aspirin,1032,Afatinib,CHEMBL1173655,"EGFR, ERBB2",Name/synonym match
+Aspirin,1377,Afatinib,CHEMBL1173655,"EGFR, ERBB2",Name/synonym match
+Aspirin,1179,MK-1775,CHEMBL1976040,"WEE1, PLK1",Name/synonym match
+Aspirin,1560,Alpelisib,CHEMBL2396661,PI3Kalpha,Name/synonym match
+Aspirin,1578,Leflunomide,CHEMBL960,Pyrimidine synthesis inhibitor,Name/synonym match
+Aspirin,1625,RVX-208,CHEMBL2393130,BRD4,Name/synonym match
+Aspirin,1803,Acetalax,"","",Name/synonym match
+Aspirin,1804,Acetalax,"","",Name/synonym match
+Aspirin,1814,Nelarabine,"","",Name/synonym match
+Aspirin,1912,Afuresertib,CHEMBL2219422,"AKT1, AKT2, AKT3",Name/synonym match
+Celecoxib,17,Cyclopamine,several,SMO,Name/synonym match
+Celecoxib,37,Crizotinib,CHEMBL601719,"MET, ALK, ROS1",Name/synonym match
+Celecoxib,1083,Crizotinib,CHEMBL601719,"MET, ALK, ROS1",Name/synonym match
+Celecoxib,71,Pyrimethamine,CHEMBL36,Dihydrofolate reductase (DHFR),Name/synonym match
+Celecoxib,150,Bicalutamide,CHEMBL409,AR,Name/synonym match
+Celecoxib,1502,Bicalutamide,CHEMBL409,AR,Name/synonym match
+Celecoxib,249,Cabozantinib,CHEMBL2105717,"VEGFR, MET, RET, KIT, FLT1, FLT3, FLT4, TIE2,AXL",Name/synonym match
+Celecoxib,1003,Camptothecin,CHEMBL65,TOP1,Name/synonym match
+Celecoxib,1005,Cisplatin,CHEMBL11359,DNA crosslinker,Name/synonym match
+Celecoxib,1496,Cisplatin,CHEMBL11359,DNA crosslinker,Name/synonym match
+Celecoxib,1006,Cytarabine,CHEMBL803,Antimetabolite,Name/synonym match
+Celecoxib,1088,Irinotecan,CHEMBL481,TOP1,Name/synonym match
+Celecoxib,1114,Cetuximab,CHEMBL1201577,EGFR,Name/synonym match
+Celecoxib,1136,Capivasertib,"",AKT,Name/synonym match
+Celecoxib,1512,Cyclophosphamide,CHEMBL888,Alkylating agent,Name/synonym match
+Celecoxib,1911,Dactinomycin,CHEMBL1554,RNA polymerase,Name/synonym match
+Celecoxib,1922,Cediranib,CHEMBL491473,"VEGFR, FLT1, FLT2, FLT3, FLT4, KIT, PDGFRB",Name/synonym match
+Celecoxib,2438,ascorbate (vitamin C),"",anti-oxidant proteins,Name/synonym match
+Ketorolac,1199,Tamoxifen,CHEMBL83,ESR1,Name/synonym match

@@ -1,0 +1,52 @@
+"Gene_Symbol","Drug_ChEMBL_ID","V_Evidence_Status","Reviewed"
+"ABCB1","CHEMBL350775","Reviewed - compound-specific breast cancer functional evidence insufficient",TRUE
+"ADORA3","CHEMBL3545204","Reviewed - compound-specific breast cancer functional evidence insufficient",TRUE
+"ADRB3","CHEMBL2012520","Reviewed - adverse-direction target-level evidence; compound-specific functional validation unavailable",TRUE
+"ADRB3","CHEMBL2095212","Reviewed - adverse-direction target-level evidence; compound-specific functional validation unavailable",TRUE
+"ADRB3","CHEMBL279260","Reviewed - adverse-direction target-level evidence; compound-specific functional validation unavailable",TRUE
+"ADRB3","CHEMBL2107773","Reviewed - adverse-direction target-level evidence; compound-specific functional validation unavailable",TRUE
+"ADRB3","CHEMBL208427","Reviewed - adverse-direction target-level evidence; compound-specific functional validation unavailable",TRUE
+"ADRB3","CHEMBL2107826","Reviewed - adverse-direction target-level evidence; compound-specific functional validation unavailable",TRUE
+"ADRB3","CHEMBL545437","Reviewed - adverse-direction target-level evidence; compound-specific functional validation unavailable",TRUE
+"ANGPT1","CHEMBL2109586","Reviewed - compound-specific breast cancer functional evidence insufficient",TRUE
+"CHRNA7","CHEMBL3545013","Reviewed - context-dependent target-level evidence; candidate-specific breast cancer validation unavailable",TRUE
+"CHRNA7","CHEMBL3545232","Reviewed - context-dependent target-level evidence; candidate-specific breast cancer validation unavailable",TRUE
+"CHRNA7","CHEMBL2151572","Reviewed - context-dependent target-level evidence; candidate-specific breast cancer validation unavailable",TRUE
+"CHRNA7","CHEMBL5095032","Reviewed - context-dependent target-level evidence; candidate-specific breast cancer validation unavailable",TRUE
+"CHRNA7","CHEMBL559478","Reviewed - context-dependent target-level evidence; candidate-specific breast cancer validation unavailable",TRUE
+"MMP9","CHEMBL4297352","Reviewed - no direct compound-specific breast cancer functional evidence",TRUE
+"MMP9","CHEMBL440498","Reviewed - no direct compound-specific breast cancer functional evidence",TRUE
+"OPRK1","CHEMBL1921847","Reviewed - conflicting target-level evidence; compound-specific breast cancer evidence insufficient",TRUE
+"OPRK1","CHEMBL299400","Reviewed - conflicting target-level evidence; compound-specific breast cancer evidence insufficient",TRUE
+"OPRK1","CHEMBL1685","Reviewed - conflicting target-level evidence; compound-specific breast cancer evidence insufficient",TRUE
+"OPRK1","CHEMBL5315055","Reviewed - conflicting target-level evidence; compound-specific breast cancer evidence insufficient",TRUE
+"OPRK1","CHEMBL4592045","Reviewed - conflicting target-level evidence; compound-specific breast cancer evidence insufficient",TRUE
+"OPRK1","CHEMBL4594402","Reviewed - conflicting target-level evidence; compound-specific breast cancer evidence insufficient",TRUE
+"OPRK1","CHEMBL2105749","Reviewed - conflicting target-level evidence; compound-specific breast cancer evidence insufficient",TRUE
+"OPRK1","CHEMBL2062276","Reviewed - conflicting target-level evidence; compound-specific breast cancer evidence insufficient",TRUE
+"PTGFR","CHEMBL184999","Reviewed - insufficient compound-specific breast cancer functional evidence",TRUE
+"PTGFR","CHEMBL1200963","Reviewed - insufficient compound-specific breast cancer functional evidence",TRUE
+"PTGFR","CHEMBL1237105","Reviewed - insufficient compound-specific breast cancer functional evidence",TRUE
+"PTGFR","CHEMBL1200896","Reviewed - insufficient compound-specific breast cancer functional evidence",TRUE
+"PTGFR","CHEMBL1051","Reviewed - insufficient compound-specific breast cancer functional evidence",TRUE
+"PTGFR","CHEMBL2364612","Reviewed - insufficient compound-specific breast cancer functional evidence",TRUE
+"PTGFR","CHEMBL4297633","Reviewed - insufficient compound-specific breast cancer functional evidence",TRUE
+"PTGFR","CHEMBL1963683","Reviewed - insufficient compound-specific breast cancer functional evidence",TRUE
+"PTGFR","CHEMBL1200799","Reviewed - insufficient compound-specific breast cancer functional evidence",TRUE
+"PTGS2","CHEMBL93645","Reviewed - no qualifying PTGS2 breast cancer functional evidence",TRUE
+"PTGS2","CHEMBL1835207","Reviewed - compound-specific breast cancer pathway evidence",TRUE
+"PTGS2","CHEMBL1316","Reviewed - insufficient independent breast cancer functional evidence",TRUE
+"PTGS2","CHEMBL435381","Reviewed - insufficient independent breast cancer functional evidence",TRUE
+"PTGS2","CHEMBL416146","Provisional - compound-specific breast cancer functional evidence",TRUE
+"PTGS2","CHEMBL364804","Reviewed - insufficient independent breast cancer functional evidence",TRUE
+"PTGS2","CHEMBL2107455","Reviewed - compound-specific breast cancer functional evidence",TRUE
+"PTGS2","CHEMBL404108","Reviewed - insufficient independent breast cancer functional evidence",TRUE
+"PTGS2","CHEMBL599","Provisional - cross-species mammary carcinoma functional evidence",TRUE
+"PTGS2","CHEMBL1070","Reviewed - parent compound evidence insufficient",TRUE
+"PTGS2","CHEMBL1206690","Reviewed - combination effect not independently attributable",TRUE
+"PTGS2","CHEMBL296913","Reviewed - combination effect not independently attributable",TRUE
+"PTGS2","CHEMBL166863","Reviewed - insufficient independent breast cancer functional evidence",TRUE
+"PTGS2","CHEMBL122","Provisional - limited compound-specific breast cancer cell evidence",TRUE
+"PTGS2","CHEMBL865","Provisional - compound-specific breast cancer functional evidence",TRUE
+"PTK2","CHEMBL3899477","Reviewed - compound-specific breast cancer functional evidence insufficient",TRUE
+"RYR3","CHEMBL928","Reviewed - compound-specific breast cancer functional evidence insufficient",TRUE

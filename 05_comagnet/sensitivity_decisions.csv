@@ -1,0 +1,6 @@
+run,final_size,shared_with_primary,jaccard,spearman_T,top100_overlap
+primary,503,503,1.0,1.0,100
+CNV |log2 ratio| >= 0.05,944,503,0.533,0.856,89
+CNV |log2 ratio| >= 0.2,224,224,0.445,0.781,86
+"methylation hyper=loss, hypo=gain (gene level)",1343,501,0.372,0.936,44
+mutation frequency from 977 patients,503,503,1.0,0.998,91

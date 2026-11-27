@@ -1,0 +1,385 @@
+install.packages("BiocManager")
+library(BiocManager)
+BiocManager::install(c("limma", "edgeR"))
+library(limma)
+library(edgeR)
+packageVersion("limma")
+packageVersion("edgeR")
+ library(limma)
+BiocManager::repositories()
+options(repos = BiocManager::repositories())
+getOption("repos")
+setwd("C:/Intelligent drug compatability analysis")
+getwd()
+list.files()
+list.files("results")
+file.show("results/preprocessing_report.txt")
+manifest <- read.csv("results/paired_sample_manifest.csv")
+names(manifest)
+head(manifest)
+counts <- readRDS("results/counts_filtered_224.rds")
+counts <- read.csv(
+  "results/counts_filtered_224.csv",
+  row.names = 1,
+  check.names = FALSE
+)
+dim(counts)
+head(colnames(counts))
+tail(colnames(counts))
+all(colnames(counts)[1:112] == manifest$tumor_barcode)
+all(colnames(counts)[113:224] == manifest$normal_barcode)
+summary(as.matrix(counts)[1:5, 1:6])
+head(counts[, 1:3])
+sum(counts != floor(as.matrix(counts)))
+list.files("mRNAseq")
+list.files("mRNAseq/gdac.broadinstitute.org_BRCA.mRNAseq_Preprocess.Level_3.2016012800.0.0", recursive = TRUE)
+file.info(
+  "mRNAseq/gdac.broadinstitute.org_BRCA.mRNAseq_Preprocess.Level_3.2016012800.0.0/BRCA.uncv2.mRNAseq_RSEM_normalized_log2.txt"
+)$size
+con <- file(
+  "mRNAseq/gdac.broadinstitute.org_BRCA.mRNAseq_Preprocess.Level_3.2016012800.0.0/BRCA.uncv2.mRNAseq_RSEM_normalized_log2.txt",
+  open = "r"
+)
+header <- readLines(con, n = 1)
+close(con)
+length(strsplit(header, "\t", fixed = TRUE)[[1]])
+sample_names <- strsplit(header, "\t", fixed = TRUE)[[1]][-1]
+head(sample_names)
+sum(colnames(counts) %in% sample_names)
+con <- file(
+  "mRNAseq/gdac.broadinstitute.org_BRCA.mRNAseq_Preprocess.Level_3.2016012800.0.0/BRCA.uncv2.mRNAseq_RSEM_normalized_log2.txt",
+  open = "r"
+)
+preview <- readLines(con, n = 3)
+close(con)
+cat(preview, sep = "\n")
+log2_path <- file.path(
+  "mRNAseq",
+  "gdac.broadinstitute.org_BRCA.mRNAseq_Preprocess.Level_3.2016012800.0.0",
+  "BRCA.uncv2.mRNAseq_RSEM_normalized_log2.txt"
+)
+header_fields <- strsplit(header, "\t", fixed = TRUE)[[1]]
+col_classes <- rep("NULL", length(header_fields))
+col_classes[1] <- "character"
+col_classes[match(colnames(counts), header_fields)] <- "numeric"
+expr_log2 <- read.delim(
+  log2_path,
+  header = TRUE,
+  sep = "\t",
+  check.names = FALSE,
+  colClasses = col_classes,
+  na.strings = "NA"
+)
+dim(expr_log2)
+sum(is.na(expr_log2))
+sum(rowSums(is.na(expr_log2[, -1])) > 0)
+na_per_sample <- colSums(is.na(expr_log2[, -1]))
+head(na_per_sample)
+sort(na_per_sample, decreasing = TRUE)[1:10]
+sort(na_per_sample, decreasing = TRUE)[1:10]
+na_per_gene <- rowSums(is.na(expr_log2[, -1]))
+summary(na_per_gene)
+table(cut(
+  na_per_gene,
+  breaks = c(-1, 0, 10, 50, 100, 224),
+  labels = c("0 missing", "1-10", "11-50", "51-100", "101-224")
+))
+con <- file(
+  log2_path,
+  open = "r"
+)
+lines <- readLines(con, n = 3)
+close(con)
+cat(lines[2], sep = "\n")
+head(expr_log2[, 1:6])
+sum(colSums(!is.na(expr_log2[, -1])) == 0)
+tumor_cols <- which(grepl("-01$", colnames(expr_log2)[-1]))
+normal_cols <- which(grepl("-11$", colnames(expr_log2)[-1]))
+c(
+  Tumor_missing = sum(is.na(expr_log2[, tumor_cols + 1])),
+  Normal_missing = sum(is.na(expr_log2[, normal_cols + 1]))
+)
+expr_values <- expr_log2[, -1]
+missing_per_gene <- rowSums(is.na(expr_values))
+summary(missing_per_gene)
+c(
+  No_missing = sum(missing_per_gene == 0),
+  Missing_over_25_percent = sum(missing_per_gene > 56),
+  Missing_over_50_percent = sum(missing_per_gene > 112),
+  Missing_over_75_percent = sum(missing_per_gene > 168)
+)
+expr_values <- expr_log2[, -1]
+tumor_cols <- grepl("-01$", colnames(expr_values))
+normal_cols <- grepl("-11$", colnames(expr_values))
+tumor_missing_per_gene <- rowSums(is.na(expr_values[, tumor_cols, drop = FALSE]))
+normal_missing_per_gene <- rowSums(is.na(expr_values[, normal_cols, drop = FALSE]))
+summary(tumor_missing_per_gene)
+summary(normal_missing_per_gene)
+table(ifelse(
+  grepl("-01$", colnames(expr_values)), "Tumor",
+  ifelse(grepl("-11$", colnames(expr_values)), "Normal", "Other")
+))
+# Put normal samples first, followed by tumour samples
+normal_samples <- colnames(expr_values)[grepl("-11$", colnames(expr_values))]
+tumor_samples <- colnames(expr_values)[grepl("-01$", colnames(expr_values))]
+expr_values <- expr_values[, c(normal_samples, tumor_samples), drop = FALSE]
+# Verify the dimensions and ordering
+dim(expr_values)
+head(colnames(expr_values))
+tail(colnames(expr_values))
+normal_patients <- substr(normal_samples, 1, 12)
+tumor_patients <- substr(tumor_samples, 1, 12)
+c(
+  Normal_unique_patients = length(unique(normal_patients)),
+  Tumor_unique_patients = length(unique(tumor_patients)),
+  Matched_patients = sum(normal_patients %in% tumor_patients),
+  Unmatched_normal = sum(!normal_patients %in% tumor_patients),
+  Unmatched_tumor = sum(!tumor_patients %in% normal_patients)
+)
+# Create sample information from the expression matrix
+sample_info <- data.frame(
+  sample = colnames(expr_values),
+  patient_id = substr(colnames(expr_values), 1, 12),
+  condition = ifelse(
+    grepl("-01$", colnames(expr_values)),
+    "Tumor",
+    "Normal"
+  )
+)
+# Set the reference condition
+sample_info$condition <- factor(
+  sample_info$condition,
+  levels = c("Normal", "Tumor")
+)
+sample_info$patient_id <- factor(sample_info$patient_id)
+# Inspect the sample information
+head(sample_info)
+table(sample_info$condition)
+length(unique(sample_info$patient_id))
+```r
+# Create a design matrix that accounts for patient and tissue condition
+design <- model.matrix(~ patient_id + condition, data = sample_info)
+# Inspect the design matrix
+dim(design)
+head(design)
+tail(colnames(design))
+```
+```r
+# Check whether the design matrix has full rank
+qr(design)$rank
+ncol(design)
+# Check the condition coefficient
+tail(colnames(design), 1)
+# Check that all samples have valid expression data for at least some genes
+dim(expr_values)
+```
+```r
+# Count valid expression observations per gene
+valid_per_gene <- rowSums(!is.na(expr_values))
+# Summarize the number of valid observations
+summary(valid_per_gene)
+# Count genes with at least 100 valid observations
+sum(valid_per_gene >= 100)
+# Count genes with at least 200 valid observations
+sum(valid_per_gene >= 200)
+```
+```r
+# Retain genes with at least 200 non-missing observations
+keep_genes <- valid_per_gene >= 200
+expr_filtered <- expr_values[keep_genes, , drop = FALSE]
+# Verify the filtered matrix
+dim(expr_filtered)
+# Check remaining missing values
+sum(is.na(expr_filtered))
+```
+```r
+# Identify tumour and normal columns
+tumor_cols <- grepl("-01$", colnames(expr_filtered))
+normal_cols <- grepl("-11$", colnames(expr_filtered))
+# Count valid observations per gene in each group
+valid_tumor <- rowSums(!is.na(expr_filtered[, tumor_cols, drop = FALSE]))
+valid_normal <- rowSums(!is.na(expr_filtered[, normal_cols, drop = FALSE]))
+# Summarize valid observations
+summary(valid_tumor)
+summary(valid_normal)
+# Count genes with at least 90 valid observations in each group
+sum(valid_tumor >= 90 & valid_normal >= 90)
+```
+library(limma)
+packageVersion("limma")
+```r
+# Identify sample columns
+tumor_cols <- grepl("-01$", colnames(expr_filtered))
+normal_cols <- grepl("-11$", colnames(expr_filtered))
+# Match samples by patient ID
+tumor_ids <- substr(colnames(expr_filtered)[tumor_cols], 1, 12)
+normal_ids <- substr(colnames(expr_filtered)[normal_cols], 1, 12)
+# Align both groups by patient
+tumor_expr <- expr_filtered[, tumor_cols, drop = FALSE]
+normal_expr <- expr_filtered[, normal_cols, drop = FALSE]
+tumor_expr <- tumor_expr[, match(normal_ids, tumor_ids), drop = FALSE]
+# Count complete pairs for each gene
+complete_pairs <- rowSums(
+  !is.na(tumor_expr) & !is.na(normal_expr)
+)
+summary(complete_pairs)
+sum(complete_pairs == 112)
+sum(complete_pairs >= 100)
+```
+```r
+# Retain genes with complete expression values in all samples
+complete_gene_rows <- rowSums(is.na(expr_filtered)) == 0
+expr_complete <- expr_filtered[complete_gene_rows, , drop = FALSE]
+# Verify dimensions and missing values
+dim(expr_complete)
+sum(is.na(expr_complete))
+# Confirm sample counts
+table(ifelse(
+  grepl("-01$", colnames(expr_complete)),
+  "Tumor",
+  "Normal"
+))
+```
+# Build the expression matrix and sample information
+stopifnot(identical(colnames(expr_complete), sample_info$sample))
+# Create the paired design matrix
+design_complete <- model.matrix(
+  ~ patient_id + condition,
+  data = sample_info
+)
+# Fit the linear model
+fit <- lmFit(expr_complete, design_complete)
+# Apply empirical Bayes moderation
+fit <- eBayes(fit)
+# Extract tumour-versus-normal differential expression results
+de_results <- topTable(
+  fit,
+  coef = "conditionTumor",
+  number = Inf,
+  adjust.method = "BH",
+  sort.by = "P"
+)
+# Inspect the results
+head(de_results)
+dim(de_results)
+# Get the gene identifiers for the top six results
+top_gene_ids <- rownames(head(de_results, 6))
+top_gene_ids
+# Check the gene identifiers in the original log2 expression file
+head(expr_log2$gene)
+# Get the original row positions of the top six results
+top_positions <- as.integer(rownames(head(de_results, 6)))
+# Map those positions to the original gene identifiers
+top_gene_mapping <- data.frame(
+  Original_Row = top_positions,
+  Gene_ID = expr_log2$gene[top_positions],
+  logFC = head(de_results, 6)$logFC,
+  P_Value = head(de_results, 6)$P.Value,
+  Adjusted_P_Value = head(de_results, 6)$adj.P.Val
+)
+print(top_gene_mapping)
+```r id="w8f4x2"
+# Define significance criteria
+significant_genes <- de_results[
+  de_results$adj.P.Val < 0.05 &
+    abs(de_results$logFC) >= 1,
+]
+# Count upregulated and downregulated genes
+upregulated <- sum(significant_genes$logFC > 0)
+downregulated <- sum(significant_genes$logFC < 0)
+c(
+  Total_DEGs = nrow(significant_genes),
+  Upregulated = upregulated,
+  Downregulated = downregulated
+)
+```
+```r id="k2v8sn"
+# Save all differential expression results
+write.csv(
+  de_results,
+  "results/BRCA_differential_expression_all_genes.csv",
+  row.names = TRUE
+)
+# Save only significant genes
+write.csv(
+  significant_genes,
+  "results/BRCA_significant_DEGs.csv",
+  row.names = TRUE
+)
+# Confirm the files were created
+file.exists("results/BRCA_differential_expression_all_genes.csv")
+file.exists("results/BRCA_significant_DEGs.csv")
+```
+head(significant_genes)
+```r
+# Get the original row positions
+gene_positions <- as.integer(rownames(significant_genes))
+# Add the corresponding gene identifiers
+significant_genes_annotated <- data.frame(
+  Gene_ID = expr_log2$gene[gene_positions],
+  significant_genes,
+  row.names = NULL
+)
+# Inspect the annotated results
+head(significant_genes_annotated)
+```
+```r
+write.csv(
+  significant_genes_annotated,
+  "results/BRCA_significant_DEGs_annotated.csv",
+  row.names = FALSE
+)
+file.exists("results/BRCA_significant_DEGs_annotated.csv")
+```
+# Load the saved annotated gene file
+annotated_genes <- read.csv(
+  "results/BRCA_significant_DEGs_annotated.csv"
+)
+# Check the number of rows and columns
+dim(annotated_genes)
+# Check the column names
+colnames(annotated_genes)
+# Display the first few genes
+head(annotated_genes[, c("Gene_ID", "logFC", "adj.P.Val")])
+```r
+# Split the combined gene identifiers
+gene_parts <- strsplit(
+  annotated_genes$Gene_ID,
+  "|",
+  fixed = TRUE
+)
+# Create separate gene symbol and Entrez ID columns
+annotated_genes$Gene_Symbol <- vapply(
+  gene_parts,
+  function(x) x[1],
+  character(1)
+)
+annotated_genes$Entrez_ID <- vapply(
+  gene_parts,
+  function(x) if (length(x) >= 2) x[2] else NA_character_,
+  character(1)
+)
+# Inspect the new columns
+head(
+  annotated_genes[, c(
+    "Gene_ID",
+    "Gene_Symbol",
+    "Entrez_ID",
+    "logFC",
+    "adj.P.Val"
+  )]
+)
+```
+```r
+# Save the prepared gene table
+write.csv(
+  annotated_genes,
+  "results/BRCA_significant_DEGs_gene_identifiers.csv",
+  row.names = FALSE
+)
+# Verify that the file exists
+file.exists("results/BRCA_significant_DEGs_gene_identifiers.csv")
+```
+q()
+q()
+q()

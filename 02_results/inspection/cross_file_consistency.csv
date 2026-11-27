@@ -1,0 +1,7 @@
+file_a,file_b,samples_in_a,samples_in_b,shared,only_in_a,only_in_b
+BRCA.uncv2.mRNAseq_raw_counts.txt,BRCA.mRNAseq_raw_counts.txt,1212,878,878,334,0
+BRCA.uncv2.mRNAseq_raw_counts.txt,BRCA.uncv2.mRNAseq_RSEM_normalized_log2.txt,1212,1212,1212,0,0
+BRCA.uncv2.mRNAseq_raw_counts.txt,BRCA.mRNAseq_RPKM_log2.txt,1212,878,878,334,0
+BRCA.mRNAseq_raw_counts.txt,BRCA.uncv2.mRNAseq_RSEM_normalized_log2.txt,878,1212,878,0,334
+BRCA.mRNAseq_raw_counts.txt,BRCA.mRNAseq_RPKM_log2.txt,878,878,878,0,0
+BRCA.uncv2.mRNAseq_RSEM_normalized_log2.txt,BRCA.mRNAseq_RPKM_log2.txt,1212,878,878,334,0

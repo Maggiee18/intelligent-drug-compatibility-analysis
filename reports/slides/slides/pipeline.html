@@ -1,0 +1,18 @@
+<section id="pipeline" class="alt">
+<p class="eyebrow">Method overview</p>
+<h2>Six stages from patient data to a drug shortlist</h2>
+<div class="row" style="gap:12px;align-items:stretch">
+<div class="card r" style="--i:0;padding:28px;gap:10px;flex:1"><p class="tag">STAGE 1</p><h3 style="font-size:30px">Four omics analysis</h3><p class="body" style="font-size:24px">Paired tests rank 157 genes</p></div><x-connector head="end" style="width:40px;height:0px;align-self:center;color:#2E6E6B;border-width:3px;flex:none"></x-connector>
+<div class="card r" style="--i:1;padding:28px;gap:10px;flex:1"><p class="tag">STAGE 2</p><h3 style="font-size:30px">Pathway enrichment</h3><p class="body" style="font-size:24px">GO, Reactome, KEGG</p></div><x-connector head="end" style="width:40px;height:0px;align-self:center;color:#2E6E6B;border-width:3px;flex:none"></x-connector>
+<div class="card r" style="--i:2;padding:28px;gap:10px;flex:1"><p class="tag">STAGE 3</p><h3 style="font-size:30px">Drug target evidence</h3><p class="body" style="font-size:24px">Open Targets and ChEMBL</p></div><x-connector head="end" style="width:40px;height:0px;align-self:center;color:#2E6E6B;border-width:3px;flex:none"></x-connector>
+<div class="card r" style="--i:3;padding:28px;gap:10px;flex:1"><p class="tag">STAGE 4</p><h3 style="font-size:30px">Drug scoring</h3><p class="body" style="font-size:24px">D = 0.5T + 0.25A + 0.25V</p></div><x-connector head="end" style="width:40px;height:0px;align-self:center;color:#2E6E6B;border-width:3px;flex:none"></x-connector>
+<div class="card r" style="--i:4;padding:28px;gap:10px;flex:1"><p class="tag">STAGE 5</p><h3 style="font-size:30px">Lab validation</h3><p class="body" style="font-size:24px">DepMap, PRISM, GDSC2</p></div><x-connector head="end" style="width:40px;height:0px;align-self:center;color:#2E6E6B;border-width:3px;flex:none"></x-connector>
+<div class="card r" style="--i:5;padding:28px;gap:10px;flex:1"><p class="tag">STAGE 6</p><h3 style="font-size:30px">Robustness</h3><p class="body" style="font-size:24px">Baselines, weights, permutations</p></div>
+</div>
+<div style="height:4px;background:linear-gradient(90deg,#F7A8C4,#C2185B);border-radius:2px"></div>
+<div class="row" style="gap:20px">
+<div class="stat" style="flex:1"><p class="big" style="font-size:52px">30,788</p><p class="lbl" style="font-size:24px">genes measured</p></div><div class="stat" style="flex:1"><p class="big" style="font-size:52px">1,115</p><p class="lbl" style="font-size:24px">in all four layers</p></div><div class="stat" style="flex:1"><p class="big" style="font-size:52px">157</p><p class="lbl" style="font-size:24px">candidate genes</p></div><div class="stat" style="flex:1"><p class="big" style="font-size:52px">91</p><p class="lbl" style="font-size:24px">complete evidence</p></div><div class="stat" style="flex:1"><p class="big" style="font-size:52px">324</p><p class="lbl" style="font-size:24px">linked drugs</p></div><div class="stat" style="flex:1"><p class="big" style="font-size:52px">60</p><p class="lbl" style="font-size:24px">fully scored drugs</p></div>
+</div>
+<div class="foot"><p style="font-size:24px">Intelligent Drug Compatibility Analysis · SRM University AP</p><div class="pg"></div></div>
+<aside>Top row is the method; bottom row is the funnel each stage narrows. Stage 0, not shown, audited every input file. 60 includes 11 drugs added by the PRISM extension.</aside>
+</section>

@@ -1,0 +1,17 @@
+<section id="agents" class="alt">
+<p class="eyebrow">Multi agent prioritisation</p>
+<h2>Four omics agents vote, negotiate and explain each other</h2>
+<div class="row" style="gap:48px;align-items:center">
+<div class="col" style="flex:1;gap:20px">
+<div class="row" style="gap:12px"><p class="pill-a">Expression</p><p class="pill-a">Methylation</p><p class="pill-a">CNV</p><p class="pill-a">Mutation</p></div>
+<p class="body">Each agent scores genes from its own data only, votes for its top 150 and states a direction. Seven protocols combine them: majority vote, Borda, rank aggregation, trust weighting, two coalitions and communicating agents.</p>
+<p class="body"><b>Agents barely agree</b> (ρ ≤ 0.07); trust settles on CNV 0.44 and expression 0.40.</p>
+</div>
+<img class="fig" src="/_blob/0dc5ec2f8a3d74a3a378e4a8b9214b3f" alt="Agreement between agents and learned trust weights" style="width:860px;height:358px;object-fit:contain">
+</div>
+<div class="row" style="gap:24px">
+<div class="card"><h3>All five protocols agree</h3><p class="body">TG, SPTA1, GRM1, NR5A2, SALL1, PRKCB, RGS7 · 37 of top 50 shared with the original ranking</p></div>
+<div class="card"><h3>Communicating agents find</h3><p class="body">Silenced suppressors CDKN2A, SFRP2, SLIT2, NRG1 and oncogenic MYC, PTK2, PTGS2</p></div>
+</div>
+<aside>Communicating agents: CNV and methylation tell the expression agent whether they explain its change (dosage or silencing). No protocol predicted DepMap dependency; best was communicating agents, rho 0.035, p 0.33. DepMap cannot reward tumour suppressors, which dominate these lists.</aside>
+</section>

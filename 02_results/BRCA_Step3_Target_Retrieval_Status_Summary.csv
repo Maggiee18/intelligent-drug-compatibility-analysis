@@ -1,0 +1,6 @@
+"Activity_Retrieval_Status","Target_Count"
+"Not yet verified / retrieve if missing",69
+"Partially retrieved: 11,500 of 15,314 activities; remaining retrieval blocked by ChEMBL API failure",1
+"Retrieved: 15,774 activities; preliminary classification and assay-level review completed",1
+"Retrieved: 4,542 activities; assay-level review completed",1
+"Retrieved: 7,141 activities; assay metadata retrieved",1

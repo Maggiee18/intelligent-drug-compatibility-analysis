@@ -1,0 +1,6 @@
+Weighting_Scheme,Top50_Overlap,Top50_Jaccard
+Equal,50,1
+Expression_Emphasis,42,0.724137931034483
+Methylation_Emphasis,43,0.754385964912281
+CNV_Emphasis,44,0.785714285714286
+Mutation_Emphasis,41,0.694915254237288

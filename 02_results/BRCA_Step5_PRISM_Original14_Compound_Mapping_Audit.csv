@@ -1,0 +1,15 @@
+Project_Compound,Project_ChEMBL_ID,Exact_Name_Matches,Candidate_PRISM_Names,Candidate_BROAD_IDs,Candidate_MOAs
+ACETAMINOPHEN,CHEMBL112,0,paracetamol,BRD-K41524689-001-23-5,cyclooxygenase inhibitor
+CELECOXIB,CHEMBL118,1,celecoxib,BRD-K02637541-001-18-0,cyclooxygenase inhibitor
+SULINDAC,CHEMBL15770,1,sulindac,BRD-A13946108-001-17-1,cyclooxygenase inhibitor
+APRICOXIB,CHEMBL1835207,0,"","",""
+TREBANANIB,CHEMBL2108568,0,"","",""
+ASPIRIN,CHEMBL25,1,aspirin,BRD-K11433652-001-17-0,cyclooxygenase inhibitor
+MARIMASTAT,CHEMBL279785,1,marimastat,BRD-K21396683-001-04-8,matrix metalloprotease inhibitor
+ENZASTAURIN,CHEMBL300138,1,enzastaurin,BRD-K79404599-001-09-3,PKC inhibitor
+ANDECALIXIMAB,CHEMBL3833374,0,"","",""
+ETORICOXIB,CHEMBL416146,1,etoricoxib,BRD-K54770957-001-04-3,cyclooxygenase inhibitor
+KETOROLAC,CHEMBL469,1,ketorolac,BRD-A40639672-234-18-0,cyclooxygenase inhibitor
+UCN-01,CHEMBL574737,0,7-hydroxystaurosporine,BRD-K45293975-001-02-0,"CDK inhibitor, CHK inhibitor, PKC inhibitor"
+PENTOXIFYLLINE,CHEMBL628,1,pentoxifylline,BRD-K57569181-001-27-5,phosphodiesterase inhibitor
+REBIMASTAT,CHEMBL76222,0,"","",""

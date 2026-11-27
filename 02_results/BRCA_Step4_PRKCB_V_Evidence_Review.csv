@@ -1,0 +1,3 @@
+"Gene","Drug_ID","Drug_Name","A_Score","Action_Types","Mechanisms","A_Score_Interpretation","A_Specificity_Review","V_Score","V_Evidence_Status"
+"PRKCB","CHEMBL300138","ENZASTAURIN",0.5,"INHIBITOR","Protein kinase C beta inhibitor","Action has a context-dependent or provisional rationale","No additional specificity flag",,"Pending independent functional evidence"
+"PRKCB","CHEMBL91829","RUBOXISTAURIN",0.5,"INHIBITOR","Protein kinase C beta inhibitor","Action has a context-dependent or provisional rationale","No additional specificity flag",,"Pending independent functional evidence"

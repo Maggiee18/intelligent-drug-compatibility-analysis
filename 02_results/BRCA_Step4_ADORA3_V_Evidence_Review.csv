@@ -1,0 +1,4 @@
+"Gene","Drug_ID","Drug_Name","A_Score","Action_Types","Mechanisms","A_Score_Interpretation","A_Specificity_Review","V_Score","V_Evidence_Status"
+"ADORA3","CHEMBL3545204","",0.5,"ANTAGONIST","Adenosine A3 receptor antagonist","Action has a context-dependent or provisional rationale","No additional specificity flag",,"Pending independent functional evidence"
+"ADORA3","CHEMBL431733","NAMODENOSON",0.5,"AGONIST","Adenosine A3 receptor agonist","Action has a context-dependent or provisional rationale","No additional specificity flag",,"Pending independent functional evidence"
+"ADORA3","CHEMBL3989873","PICLIDENOSON",0.5,"AGONIST","Adenosine A3 receptor agonist","Action has a context-dependent or provisional rationale","No additional specificity flag",,"Pending independent functional evidence"

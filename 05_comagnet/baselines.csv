@@ -1,0 +1,10 @@
+method,DepMap_n,spearman_vs_neg_chronos,p,top100_shared_with_CoMAG,top100_in_previous_157,spearman_with_CoMAG_T
+CoMAG-Net (T),156,0.01,0.899,100,2,1.0
+Expression only,156,0.048,0.553,5,7,0.267
+Methylation only,156,-0.148,0.066,0,7,0.104
+CNV only,156,0.038,0.639,1,3,0.59
+Mutation only,156,0.041,0.615,1,1,0.126
+Draft mean of available scores,156,-0.041,0.611,0,0,0.542
+Direction-aware sum,156,0.014,0.857,40,4,0.996
+Direction-aware sum + H,156,0.014,0.863,63,4,0.999
+Static full coalition,156,0.01,0.899,100,2,1.0

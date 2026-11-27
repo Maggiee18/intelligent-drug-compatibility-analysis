@@ -1,0 +1,6 @@
+"Gene","Drug_ID","Drug_Name","A_Score","Action_Types","Mechanisms","A_Score_Interpretation","A_Specificity_Review","V_Score","V_Evidence_Status"
+"ABCB1","CHEMBL350775","BIRICODAR",0.5,"INHIBITOR","P-glycoprotein 1 inhibitor","Action has a context-dependent or provisional rationale","No additional specificity flag",,"Pending independent functional evidence"
+"ABCB1","CHEMBL4594298","ENCEQUIDAR",0.5,"INHIBITOR","P-glycoprotein 1 inhibitor","Action has a context-dependent or provisional rationale","No additional specificity flag",,"Pending independent functional evidence"
+"ABCB1","CHEMBL348475","TARIQUIDAR",0.5,"INHIBITOR","P-glycoprotein 1 inhibitor","Action has a context-dependent or provisional rationale","No additional specificity flag",,"Pending independent functional evidence"
+"ABCB1","CHEMBL1086218","VALSPODAR",0.5,"INHIBITOR","P-glycoprotein 1 inhibitor","Action has a context-dependent or provisional rationale","No additional specificity flag",,"Pending independent functional evidence"
+"ABCB1","CHEMBL444172","ZOSUQUIDAR",0.5,"INHIBITOR","P-glycoprotein 1 inhibitor","Action has a context-dependent or provisional rationale","No additional specificity flag",,"Pending independent functional evidence"

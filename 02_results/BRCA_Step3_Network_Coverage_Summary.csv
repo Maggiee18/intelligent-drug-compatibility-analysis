@@ -1,0 +1,10 @@
+"Metric","Value"
+"Primary exact-target edges",8
+"Unique genes in primary network",4
+"Unique drugs in primary network",8
+"Exploratory network edges",8
+"Edges with Tier B assay support",2
+"Unique genes with Tier B assay support",2
+"Unique Tier B-supported drug-target pairs",2
+"Genes in 91-gene subset represented",4
+"Genes in 157-gene set represented",4

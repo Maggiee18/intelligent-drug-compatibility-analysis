@@ -1,0 +1,506 @@
+════════════════════════════════════════════════════════════════════════
+  TCGA-BRCA mRNAseq Dataset Inspection Report
+  UROP: Intelligent Drug Compatibility Analysis System
+════════════════════════════════════════════════════════════════════════
+  Data directory : c:\Intelligent drug compatability analysis\mRNAseq\gdac.broadinstitute.org_BRCA.mRNAseq_Preprocess.Level_3.2016012800.0.0
+  Results saved  : c:\Intelligent drug compatability analysis\results\inspection
+
+────────────────────────────────────────────────────────────────────────
+  SECTION 1: File Inventory
+────────────────────────────────────────────────────────────────────────
+
+  ┌─ BRCA.mRNAseq_raw_counts.txt
+  │   Pipeline    : v1
+  │   Data type   : raw_counts
+  │   Size        : 71.17 MB  (74,627,484 bytes)
+  │   Dimensions  : 20532 genes  ×  878 samples
+  │   Valid TCGA barcodes in header : 878
+  │   Duplicate gene IDs : 0
+  │   Values
+  │     Has negative values  : False
+  │     Has fractional values: False
+  │     All values integer   : True
+  │     Has NA / missing     : False
+  │     Full-file NA count   : 0
+  │     Min value (sample)   : 0.0
+  │     Max value (sample)   : 15721.0
+  │   Suitable for DGE : DESeq2 / edgeR / limma-voom (integer counts)
+  │   Note             : Older pipeline; fewer samples than UNCv2
+  │   Gene ID format (first 3 rows):
+  │     ?|100130426
+  │     ?|100133144
+  │     ?|100134869
+  └────────────────────────────────────────────────────────────
+
+  ┌─ BRCA.mRNAseq_RPKM.txt
+  │   Pipeline    : v1
+  │   Data type   : RPKM
+  │   Size        : 273.27 MB  (286,545,827 bytes)
+  │   Dimensions  : 20532 genes  ×  878 samples
+  │   Valid TCGA barcodes in header : 878
+  │   Duplicate gene IDs : 0
+  │   Values
+  │     Has negative values  : False
+  │     Has fractional values: True
+  │     All values integer   : False
+  │     Has NA / missing     : False
+  │     Full-file NA count   : 0
+  │     Min value (sample)   : 0.0
+  │     Max value (sample)   : 154.886304
+  │   Suitable for DGE : NOT directly suitable (pre-normalised)
+  │   Note             : Use only for exploratory visualisation
+  │   Gene ID format (first 3 rows):
+  │     ?|100130426
+  │     ?|100133144
+  │     ?|100134869
+  └────────────────────────────────────────────────────────────
+
+  ┌─ BRCA.mRNAseq_RPKM_log2.txt
+  │   Scanning full file for NA values (streaming)…
+  │   Pipeline    : v1
+  │   Data type   : log2_RPKM
+  │   Size        : 269.70 MB  (282,799,911 bytes)
+  │   Dimensions  : 19197 genes  ×  878 samples
+  │   Valid TCGA barcodes in header : 878
+  │   Duplicate gene IDs : 0
+  │   Values
+  │     Has negative values  : True
+  │     Has fractional values: True
+  │     All values integer   : False
+  │     Has NA / missing     : False
+  │     Full-file NA count   : 679081
+  │     Min value (sample)   : -5.654938
+  │     Max value (sample)   : 7.275066
+  │   Suitable for DGE : limma-trend (pre-log data)
+  │   Note             : Contains negative values for low-expressed genes
+  │   Gene ID format (first 3 rows):
+  │     ?|100133144
+  │     ?|100134869
+  │     ?|10357
+  └────────────────────────────────────────────────────────────
+
+  ┌─ BRCA.mRNAseq_RPKM_Z_Score.txt
+  │   Scanning full file for NA values (streaming)…
+  │   Pipeline    : v1
+  │   Data type   : Z_score
+  │   Size        : 318.98 MB  (334,470,895 bytes)
+  │   Dimensions  : 20532 genes  ×  878 samples
+  │   Valid TCGA barcodes in header : 878
+  │   Duplicate gene IDs : 0
+  │   Values
+  │     Has negative values  : True
+  │     Has fractional values: True
+  │     All values integer   : False
+  │     Has NA / missing     : False
+  │     Full-file NA count   : 7024
+  │     Min value (sample)   : -1.8859
+  │     Max value (sample)   : 20.881515
+  │   Suitable for DGE : NOT suitable (standardised; no mean/variance info)
+  │   Note             : For clustering only
+  │   Gene ID format (first 3 rows):
+  │     ?|100130426
+  │     ?|100133144
+  │     ?|100134869
+  └────────────────────────────────────────────────────────────
+
+  ┌─ BRCA.mRNAseq_RPKM_log2_PARADIGM.txt
+  │   Pipeline    : v1
+  │   Data type   : log2_RPKM_PARADIGM
+  │   Size        : 275.10 MB  (288,467,132 bytes)
+  │   Dimensions  : 20532 genes  ×  878 samples
+  │   Valid TCGA barcodes in header : 878
+  │   Duplicate gene IDs : 0
+  │   Values
+  │     Has negative values  : True
+  │     Has fractional values: True
+  │     All values integer   : False
+  │     Has NA / missing     : True
+  │     Full-file NA count   : see sample rows
+  │     Min value (sample)   : -6.415355
+  │     Max value (sample)   : 7.275066
+  │   Suitable for DGE : NOT suitable (subset; pathway use only)
+  │   Note             : Subset of RPKM_log2
+  │   Gene ID format (first 3 rows):
+  │     ?|100130426
+  │     ?|100133144
+  │     ?|100134869
+  └────────────────────────────────────────────────────────────
+
+  ┌─ BRCA.mRNAseq_median_length_normalized.txt
+  │   Pipeline    : v1
+  │   Data type   : median_length_normalized
+  │   Size        : 268.15 MB  (281,176,279 bytes)
+  │   Dimensions  : 20532 genes  ×  878 samples
+  │   Valid TCGA barcodes in header : 878
+  │   Duplicate gene IDs : 0
+  │   Values
+  │     Has negative values  : False
+  │     Has fractional values: True
+  │     All values integer   : False
+  │     Has NA / missing     : False
+  │     Full-file NA count   : 0
+  │     Min value (sample)   : 0.0
+  │     Max value (sample)   : 702.878354
+  │   Suitable for DGE : NOT directly suitable (intermediate normalisation)
+  │   Note             : Do not use as raw counts for count-based methods
+  │   Gene ID format (first 3 rows):
+  │     ?|100130426
+  │     ?|100133144
+  │     ?|100134869
+  └────────────────────────────────────────────────────────────
+
+  ┌─ BRCA.uncv2.mRNAseq_raw_counts.txt
+  │   Pipeline    : UNCv2
+  │   Data type   : RSEM_expected_counts
+  │   Size        : 97.63 MB  (102,376,358 bytes)
+  │   Dimensions  : 20531 genes  ×  1212 samples
+  │   Valid TCGA barcodes in header : 1212
+  │   Duplicate gene IDs : 0
+  │   Values
+  │     Has negative values  : False
+  │     Has fractional values: True
+  │     All values integer   : False
+  │     Has NA / missing     : False
+  │     Full-file NA count   : 0
+  │     Min value (sample)   : 0.0
+  │     Max value (sample)   : 15255.0
+  │   Suitable for DGE : limma-voom (preferred); DESeq2 after rounding
+  │   Note             : Largest sample set; best for DGE. Fractional due to RSEM multi-mapping
+  │   Gene ID format (first 3 rows):
+  │     ?|100130426
+  │     ?|100133144
+  │     ?|100134869
+  └────────────────────────────────────────────────────────────
+
+  ┌─ BRCA.uncv2.mRNAseq_RSEM_all.txt
+  │   Pipeline    : UNCv2
+  │   Data type   : RSEM_all
+  │   Size        : 182.83 MB  (191,714,706 bytes)
+  │   Dimensions  : 20531 genes  ×  1212 samples
+  │   Valid TCGA barcodes in header : 1212
+  │   Duplicate gene IDs : 0
+  │   Values
+  │     Has negative values  : False
+  │     Has fractional values: True
+  │     All values integer   : False
+  │     Has NA / missing     : False
+  │     Full-file NA count   : 0
+  │     Min value (sample)   : 0.0
+  │     Max value (sample)   : 5009.5147
+  │   Suitable for DGE : Use TPM column only for exploratory analysis
+  │   Note             : Contains multiple value types; requires column parsing
+  │   Gene ID format (first 3 rows):
+  │     ?|100130426
+  │     ?|100133144
+  │     ?|100134869
+  └────────────────────────────────────────────────────────────
+
+  ┌─ BRCA.uncv2.mRNAseq_RSEM_normalized_log2.txt
+  │   Scanning full file for NA values (streaming)…
+  │   Pipeline    : UNCv2
+  │   Data type   : RSEM_normalized_log2
+  │   Size        : 345.34 MB  (362,112,260 bytes)
+  │   Dimensions  : 18321 genes  ×  1212 samples
+  │   Valid TCGA barcodes in header : 1212
+  │   Duplicate gene IDs : 0
+  │   Values
+  │     Has negative values  : True
+  │     Has fractional values: True
+  │     All values integer   : False
+  │     Has NA / missing     : True
+  │     Full-file NA count   : 1099808
+  │     Min value (sample)   : -3.544561
+  │     Max value (sample)   : 12.290455
+  │   Suitable for DGE : limma-trend; heatmaps; PCA
+  │   Note             : NA values represent unexpressed genes; replace with 0 before analysis
+  │   Gene ID format (first 3 rows):
+  │     ?|100133144
+  │     ?|100134869
+  │     ?|10357
+  └────────────────────────────────────────────────────────────
+
+  ┌─ BRCA.uncv2.mRNAseq_RSEM_normalized_log2_PARADIGM.txt
+  │   Scanning full file for NA values (streaming)…
+  │   Pipeline    : UNCv2
+  │   Data type   : RSEM_normalized_log2_PARADIGM
+  │   Size        : 356.27 MB  (373,573,250 bytes)
+  │   Dimensions  : 20531 genes  ×  1212 samples
+  │   Valid TCGA barcodes in header : 1212
+  │   Duplicate gene IDs : 0
+  │   Values
+  │     Has negative values  : True
+  │     Has fractional values: True
+  │     All values integer   : False
+  │     Has NA / missing     : True
+  │     Full-file NA count   : 3552191
+  │     Min value (sample)   : -3.544561
+  │     Max value (sample)   : 12.290455
+  │   Suitable for DGE : NOT suitable (subset; pathway use only)
+  │   Note             : Subset of RSEM_normalized_log2
+  │   Gene ID format (first 3 rows):
+  │     ?|100130426
+  │     ?|100133144
+  │     ?|100134869
+  └────────────────────────────────────────────────────────────
+
+  ┌─ BRCA.uncv2.mRNAseq_RSEM_Z_Score.txt
+  │   Scanning full file for NA values (streaming)…
+  │   Pipeline    : UNCv2
+  │   Data type   : Z_score
+  │   Size        : 436.92 MB  (458,146,464 bytes)
+  │   Dimensions  : 20531 genes  ×  1212 samples
+  │   Valid TCGA barcodes in header : 1212
+  │   Duplicate gene IDs : 0
+  │   Values
+  │     Has negative values  : True
+  │     Has fractional values: True
+  │     All values integer   : False
+  │     Has NA / missing     : False
+  │     Full-file NA count   : 336936
+  │     Min value (sample)   : -1.548034
+  │     Max value (sample)   : 20.330357
+  │   Suitable for DGE : NOT suitable (standardised)
+  │   Note             : For clustering and visualisation only
+  │   Gene ID format (first 3 rows):
+  │     ?|100130426
+  │     ?|100133144
+  │     ?|100134869
+  └────────────────────────────────────────────────────────────
+
+  ┌─ BRCA.uncv2.mRNAseq_scaled_estimate.txt
+  │   Pipeline    : UNCv2
+  │   Data type   : RSEM_scaled_estimate
+  │   Size        : 432.02 MB  (453,002,374 bytes)
+  │   Dimensions  : 20531 genes  ×  1212 samples
+  │   Valid TCGA barcodes in header : 1212
+  │   Duplicate gene IDs : 0
+  │   Values
+  │     Has negative values  : False
+  │     Has fractional values: True
+  │     All values integer   : False
+  │     Has NA / missing     : False
+  │     Full-file NA count   : 0
+  │     Min value (sample)   : 0.0
+  │     Max value (sample)   : 0.000354
+  │   Suitable for DGE : NOT suitable (proportional; not counts)
+  │   Note             : Can be multiplied by 1e6 to approximate TPM
+  │   Gene ID format (first 3 rows):
+  │     ?|100130426
+  │     ?|100133144
+  │     ?|100134869
+  └────────────────────────────────────────────────────────────
+
+  ┌─ BRCA.uncv2.mRNAseq_geneid_transcriptid_mapping.txt
+  │   Type        : annotation
+  │   Size        : 0.96 MB
+  │   Rows        : 20531 gene entries (excl. header)
+  │   Columns     : 2
+  │   Note        : Use for gene-level annotation lookup
+  └────────────────────────────────────────────────────────────
+
+  → Saved: results/inspection/file_inventory.csv
+
+────────────────────────────────────────────────────────────────────────
+  SECTION 2: Sample Group Classification
+  (Using BRCA.uncv2.mRNAseq_raw_counts.txt — largest sample set)
+────────────────────────────────────────────────────────────────────────
+
+  File: BRCA.uncv2.mRNAseq_raw_counts.txt
+  Total sample columns : 1212
+  Primary tumor  (-01) : 1093
+  Solid normal   (-11) : 112
+  Metastatic     (-06) : 7
+  Other                : 0
+  Unique patients      : 1093
+
+  File: BRCA.mRNAseq_raw_counts.txt  (older pipeline, for comparison)
+  Total sample columns : 878
+  Primary tumor  (-01) : 775
+  Solid normal   (-11) : 100
+  Unique patients      : 779
+
+  → Saved: results/inspection/sample_groups.csv
+
+────────────────────────────────────────────────────────────────────────
+  SECTION 3: Paired Patient Identification
+  (Patients with both primary tumor -01 and solid tissue normal -11)
+────────────────────────────────────────────────────────────────────────
+
+  Patients with tumor + normal (paired) : 112
+  Patients with tumor only              : 981
+  Patients with normal only             : 0
+  Patients with >1 tumor sample         : 0
+
+  Sample of paired patients (first 10):
+  Patient ID            Tumors  Normals
+  --------------------  ------  -------
+  TCGA-A7-A0CE               1        1
+  TCGA-A7-A0CH               1        1
+  TCGA-A7-A0D9               1        1
+  TCGA-A7-A0DB               1        1
+  TCGA-A7-A13E               1        1
+  TCGA-A7-A13F               1        1
+  TCGA-A7-A13G               1        1
+  TCGA-AC-A23H               1        1
+  TCGA-AC-A2FB               1        1
+  TCGA-AC-A2FF               1        1
+
+  → Saved: results/inspection/paired_patients.csv
+
+────────────────────────────────────────────────────────────────────────
+  SECTION 4: Cross-File Sample Consistency
+  (Checking 4 primary candidate files)
+────────────────────────────────────────────────────────────────────────
+  BRCA.uncv2.mRNAseq_raw_counts.txt
+    Samples: 1212
+  BRCA.mRNAseq_raw_counts.txt
+    Samples: 878
+  BRCA.uncv2.mRNAseq_RSEM_normalized_log2.txt
+    Samples: 1212
+  BRCA.mRNAseq_RPKM_log2.txt
+    Samples: 878
+
+  Pairwise sample overlap between primary files:
+  File A                                              File B                                              Shared  Only A  Only B
+  --------------------------------------------------  --------------------------------------------------  ------  ------  ------
+  BRCA.uncv2.mRNAseq_raw_counts.txt                   BRCA.mRNAseq_raw_counts.txt                            878     334       0
+  BRCA.uncv2.mRNAseq_raw_counts.txt                   BRCA.uncv2.mRNAseq_RSEM_normalized_log2.txt           1212       0       0
+  BRCA.uncv2.mRNAseq_raw_counts.txt                   BRCA.mRNAseq_RPKM_log2.txt                             878     334       0
+  BRCA.mRNAseq_raw_counts.txt                         BRCA.uncv2.mRNAseq_RSEM_normalized_log2.txt            878       0     334
+  BRCA.mRNAseq_raw_counts.txt                         BRCA.mRNAseq_RPKM_log2.txt                             878       0       0
+  BRCA.uncv2.mRNAseq_RSEM_normalized_log2.txt         BRCA.mRNAseq_RPKM_log2.txt                             878     334       0
+
+  → Saved: results/inspection/cross_file_consistency.csv
+
+────────────────────────────────────────────────────────────────────────
+  SECTION 5: Gene Identifier Format Analysis
+  (Using BRCA.uncv2.mRNAseq_raw_counts.txt)
+────────────────────────────────────────────────────────────────────────
+
+  Gene ID samples (first 20):
+    ?|100130426                          →  Symbol='?'  EntrezID='100130426'
+    ?|100133144                          →  Symbol='?'  EntrezID='100133144'
+    ?|100134869                          →  Symbol='?'  EntrezID='100134869'
+    ?|10357                              →  Symbol='?'  EntrezID='10357'
+    ?|10431                              →  Symbol='?'  EntrezID='10431'
+    ?|136542                             →  Symbol='?'  EntrezID='136542'
+    ?|155060                             →  Symbol='?'  EntrezID='155060'
+    ?|26823                              →  Symbol='?'  EntrezID='26823'
+    ?|280660                             →  Symbol='?'  EntrezID='280660'
+    ?|317712                             →  Symbol='?'  EntrezID='317712'
+    ?|340602                             →  Symbol='?'  EntrezID='340602'
+    ?|388795                             →  Symbol='?'  EntrezID='388795'
+    ?|390284                             →  Symbol='?'  EntrezID='390284'
+    ?|391343                             →  Symbol='?'  EntrezID='391343'
+    ?|391714                             →  Symbol='?'  EntrezID='391714'
+    ?|404770                             →  Symbol='?'  EntrezID='404770'
+    ?|441362                             →  Symbol='?'  EntrezID='441362'
+    ?|442388                             →  Symbol='?'  EntrezID='442388'
+    ?|553137                             →  Symbol='?'  EntrezID='553137'
+    ?|57714                              →  Symbol='?'  EntrezID='57714'
+
+  Gene ID format summary (sample of 20 rows):
+    Symbol|EntrezID format : 0
+    Unknown (?|ID) format  : 20
+    Plain symbol           : 0
+
+  NOTE: Genes with '?' as symbol (e.g. '?|100130426') have no
+  assigned gene symbol and should be filtered before DGE analysis.
+
+────────────────────────────────────────────────────────────────────────
+  SECTION 6: Representative Data Value Samples
+────────────────────────────────────────────────────────────────────────
+
+  BRCA.uncv2.mRNAseq_raw_counts.txt  [RSEM expected counts]
+  Gene ID                         AAAU-01       AALI-01       AALJ-01       AALK-01       AAAK-01     
+  ------------------------------  ------------  ------------  ------------  ------------  ------------
+  ?|100130426                     0             0             1             0             0           
+  ?|100133144                     47.48         17.04         12.82         29.22         16.09       
+  ?|100134869                     37.52         31.96         10.18         26.78         33.91       
+
+  BRCA.mRNAseq_raw_counts.txt  [Integer raw counts]
+  Gene ID                         A0SB-01       A0SD-01       A0SE-01       A0SF-01       A0SG-01     
+  ------------------------------  ------------  ------------  ------------  ------------  ------------
+  ?|100130426                     0             0             0             0             0           
+  ?|100133144                     115           134           119           67            69          
+  ?|100134869                     59            73            72            50            47          
+
+  BRCA.uncv2.mRNAseq_RSEM_normalized_log2.txt  [RSEM log2 normalised]
+  Gene ID                         AAAU-01       AALI-01       AALJ-01       AALK-01       AAAK-01     
+  ------------------------------  ------------  ------------  ------------  ------------  ------------
+  ?|100133144                     4.03248880189007  3.21193111251552  3.53888575911176  3.59567073992894  2.77542987087574
+  ?|100134869                     3.69282888273918  4.11927316573088  3.20623686182981  3.46987295550234  3.85097939880464
+  ?|10357                         5.70460364690886  6.12423093180378  7.26956994164637  7.16856482074918  6.39596762857139
+
+  BRCA.mRNAseq_RPKM_log2.txt  [RPKM log2]
+  Gene ID                         A0SB-01       A0SD-01       A0SE-01       A0SF-01       A0SG-01     
+  ------------------------------  ------------  ------------  ------------  ------------  ------------
+  ?|100133144                     0.252738884092521  0.115393167593918  -0.624143678039574  -0.45910644261477  -0.547727065248114
+  ?|100134869                     -1.1101392921554  -1.16090263864923  -1.7490676145706  -1.28137061796321  -1.50169384501404
+  ?|10357                         2.4042329797455  1.42603687300919  2.02127018680841  2.21410734218522  1.77706490221314
+
+════════════════════════════════════════════════════════════════════════
+  SECTION 7: Summary and Recommendations
+════════════════════════════════════════════════════════════════════════
+
+  ┌─ Dataset Summary (BRCA.uncv2.mRNAseq_raw_counts.txt)
+  │   Total samples     : 1212
+  │   Primary tumors    : 1093  (-01)
+  │   Solid normals     : 112  (-11)
+  │   Metastatic        : 7  (-06)
+  │   Unique patients   : 1093
+  │   Paired patients   : 112  (both tumor + normal)
+  └────────────────────────────────────────────────────────────
+
+  ┌─ Available Analysis Designs
+  │   A. Unpaired  — all 1093 tumors vs all 112 normals
+  │      Pros: maximum sample size; highest statistical power for
+  │            detecting population-level differences
+  │      Cons: inter-patient heterogeneity is a confounder
+  │
+  │   B. Paired  — 112 matched tumor-normal pairs
+  │      Pros: within-patient pairing removes inter-patient
+  │            variability; stronger per-gene estimates
+  │      Cons: smaller N; some normal tissue bias
+  └────────────────────────────────────────────────────────────
+
+  ┌─ Recommended Statistical Method
+  │
+  │   PRIMARY RECOMMENDATION: limma-voom (Python via rpy2 or R)
+  │   ─────────────────────────────────────────────────────────
+  │   Input file  : BRCA.uncv2.mRNAseq_raw_counts.txt
+  │   Why voom?   :
+  │     • RSEM expected counts are fractional; voom handles this
+  │       natively without rounding loss
+  │     • Supports both paired (blocking factor) and unpaired designs
+  │     • Empirical Bayes shrinkage stabilises estimates for ~20K genes
+  │     • Memory-efficient: no size constraints for 8 GB RAM
+  │
+  │   PURE-PYTHON ALTERNATIVE: PyDESeq2
+  │   ─────────────────────────────────────────────────────────
+  │   Input file  : BRCA.uncv2.mRNAseq_raw_counts.txt (rounded)
+  │   Why?        :
+  │     • No R dependency; runs entirely in Python
+  │     • DESeq2-equivalent negative binomial model
+  │     • Suitable for 8 GB RAM with chunked processing
+  │
+  │   AVOID:
+  │     • Applying DESeq2/edgeR directly to fractional RSEM counts
+  │       without rounding (violates model assumptions)
+  │     • Using Z-score files for DGE (information about variance
+  │       has been removed)
+  └{'─'*60}
+
+  ┌─ Next Steps
+  │   1. Review results/inspection/sample_groups.csv to confirm
+  │      the sample counts above
+  │   2. Review results/inspection/paired_patients.csv to decide
+  │      between paired and unpaired design
+  │   3. Run src/02_group_samples.py to build the design matrix
+  │      (sample metadata table used as input to the DGE method)
+  │   4. Run src/03_preprocess.py to filter low-expressed genes
+  │      and create the filtered count matrix (Parquet format)
+  │   5. Run src/04_dge_analysis.py for differential expression
+  └{'─'*60}
+
+════════════════════════════════════════════════════════════════════════

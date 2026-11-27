@@ -1,0 +1,7 @@
+"Metric","Value"
+"Candidate genes analysed",151
+"Significant genes (FDR < 0.05)",111
+"Higher CNV signal in tumour",62
+"Lower CNV signal in tumour",49
+"Genes with missing symbols",0
+"Matched tumour-normal pairs",58

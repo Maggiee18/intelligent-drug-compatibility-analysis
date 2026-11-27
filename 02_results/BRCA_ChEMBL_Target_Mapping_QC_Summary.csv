@@ -1,0 +1,11 @@
+"Metric","Value"
+"Target-component mapping rows",58
+"Unique ChEMBL target IDs",24
+"Unique UniProt accessions",56
+"Unique target-UniProt pairs",58
+"Rows with missing UniProt accession",0
+"Unique compounds in original analysis",14
+"Exact component-gene matches",8
+"Family-level matches",5
+"Other-target records",55
+"Compounds without a returned mechanism target",1

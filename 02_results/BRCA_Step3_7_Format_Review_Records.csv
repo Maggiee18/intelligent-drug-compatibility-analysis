@@ -1,0 +1,8 @@
+"Activity_ID","Gene_Symbol","Drug_Name","Endpoint","Standard_Value_nM","Assay_Type","BAO_Label","assay_description_source"
+"774626","PTGS2","CELECOXIB","IC50",2,,,"Inhibition of PGE-2 production in CHO cells expressing human COX-2."
+"872461","PTGS2","CELECOXIB","IC50",230,,,"Inhibition of human Prostaglandin G/H synthase 2"
+"914505","PTGS2","CELECOXIB","IC50",70,,,"In vitro inhibition against human Prostaglandin G/H synthase 2"
+"1095297","PTGS2","ETORICOXIB","IC50",81,,,"In vitro inhibition of PGE-2 produced by arachidonic acid-stimulated CHO cells stably expressing human Prostaglandin G/H synthase 2"
+"2717954","PTGS2","CELECOXIB","IC50",63,,,"Inhibition of human COX2 expressed in baculovirus-infected SF9 cells assessed as inhibition of arachidonic acid-stimulated PGE2 production treated 1 hr before arachidonic acid challenge by enzyme immunoassay"
+"18469610","PTGS2","CELECOXIB","IC50",12,,,"Inhibition of human COX2 assessed as reduction in PGF2alpha level using arachidonic acid as substrate preincubated for 10 mins followed by substrate addition by ELISA"
+"19023162","PTGS2","CELECOXIB","IC50",17.79,,,"Inhibition of human COX2 assessed as reduction in PGF2alpha production using arachidonic acid as substrate preincubated with enzyme for 10 mins followed by substrate addition by ELISA"

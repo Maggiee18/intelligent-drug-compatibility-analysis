@@ -1,0 +1,2 @@
+"Gene_Symbol","Target_ChEMBL_ID","Activity_Records","Unique_Activities","Unique_Compounds","Unique_Assays","Human_Direct_Assignment","Homologous_Assignment","Priority_Quantitative_Human","Human_Functional","Non_Human","Organism_Unknown","Other_Evidence"
+"ABCB1","CHEMBL4302",15774,15774,6512,3060,12572,3202,2187,5205,718,2484,5180

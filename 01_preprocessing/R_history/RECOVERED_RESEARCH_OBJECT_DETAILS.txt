@@ -1,0 +1,466 @@
+
+
+====================================
+OBJECT: master 
+CLASS: data.frame 
+DIMENSIONS: 765 x 57 
+COLUMNS:
+ [1] "Evidence_Record_Type"                 "Gene_Symbol"                          "Drug_ChEMBL_ID"                       "Drug_Name"                           
+ [5] "Target_ChEMBL_ID"                     "UniProt_ID"                           "Target_Type"                          "Mechanism_of_Action"                 
+ [9] "Action_Type"                          "Clinical_Phase"                       "Existing_Indication"                  "Activity_ID"                         
+[13] "Assay_ID"                             "Assay_Type"                           "Assay_Confidence"                     "Standard_Type"                       
+[17] "Standard_Value"                       "Standard_Units"                       "Quantitative_Evidence_Flag"           "Potential_Duplicate_Flag"            
+[21] "Evidence_Source"                      "Source_Evidence_Tier"                 "Final_Evidence_Tier"                  "Evidence_Reference"                  
+[25] "Mapping_Class"                        "Ensembl_Gene_ID"                      "Ensembl_Gene_ID.x"                    "Ensembl_Gene_ID.y"                   
+[29] "Candidate_Set"                        "Potential_Duplicate"                  "Data_Validity_Comment"                "Confidence_Score"                    
+[33] "BAO_Format"                           "BAO_Label"                            "Activity_Endpoint_Class"              "Numeric_Result_Flag"                 
+[37] "Evidence_Classification"              "Review_Flag"                          "Tier_Recommendation"                  "OpenTargets_Clinical_Stage"          
+[41] "OpenTargets_Drug_Type"                "OpenTargets_Action_Type"              "OpenTargets_Mechanism"                "OpenTargets_Associated_Diseases"     
+[45] "OpenTargets_Target_Mechanism_Matched" "Cross_Source_Status"                  "Source_Record_ID"                     "Final_Assay_Evidence_Class"          
+[49] "Target_Isoform"                       "Potency_Review_Flag"                  "Target_Species"                       "Direct_Binding_Claim"                
+[53] "Clinical_Efficacy_Claim"              "Source_Validation_Status"             "Manual_Evidence_Review_Status"        "Source_Record_Status"                
+[57] "Pair_Key"                            
+FIRST 5 ROWS:
+    Evidence_Record_Type Gene_Symbol Drug_ChEMBL_ID   Drug_Name Target_ChEMBL_ID UniProt_ID Target_Type                  Mechanism_of_Action Action_Type Clinical_Phase Existing_Indication
+1 Exact-target mechanism       PTGS2      CHEMBL118   CELECOXIB        CHEMBL230     P35354          NA           Cyclooxygenase-2 inhibitor   INHIBITOR             NA                  NA
+2 Exact-target mechanism       PTGS2  CHEMBL1835207   APRICOXIB        CHEMBL230     P35354          NA           Cyclooxygenase-2 inhibitor   INHIBITOR             NA                  NA
+3 Exact-target mechanism      ANGPT1  CHEMBL2108568  TREBANANIB    CHEMBL3217395     Q15389          NA             Angiopoietin-1 inhibitor   INHIBITOR             NA                  NA
+4 Exact-target mechanism        MMP9   CHEMBL279785  MARIMASTAT        CHEMBL321     P14780          NA Matrix metalloproteinase 9 inhibitor   INHIBITOR             NA                  NA
+5 Exact-target mechanism       PRKCB   CHEMBL300138 ENZASTAURIN       CHEMBL3045     P05771          NA      Protein kinase C beta inhibitor   INHIBITOR             NA                  NA
+  Activity_ID Assay_ID Assay_Type Assay_Confidence Standard_Type Standard_Value Standard_Units Quantitative_Evidence_Flag Potential_Duplicate_Flag               Evidence_Source
+1          NA                                   NA                           NA                                        NA                          ChEMBL target mechanism audit
+2          NA                                   NA                           NA                                        NA                          ChEMBL target mechanism audit
+3          NA                                   NA                           NA                                        NA                          ChEMBL target mechanism audit
+4          NA                                   NA                           NA                                        NA                          ChEMBL target mechanism audit
+5          NA                                   NA                           NA                                        NA                          ChEMBL target mechanism audit
+                         Source_Evidence_Tier                          Final_Evidence_Tier Evidence_Reference              Mapping_Class Ensembl_Gene_ID Ensembl_Gene_ID.x
+1 Provisional exact-target mechanism evidence Unassigned — manual evidence review required                    Exact component gene match ENSG00000073756                  
+2 Provisional exact-target mechanism evidence Unassigned — manual evidence review required                    Exact component gene match ENSG00000073756                  
+3 Provisional exact-target mechanism evidence Unassigned — manual evidence review required                    Exact component gene match ENSG00000154188                  
+4 Provisional exact-target mechanism evidence Unassigned — manual evidence review required                    Exact component gene match ENSG00000100985                  
+5 Provisional exact-target mechanism evidence Unassigned — manual evidence review required                    Exact component gene match ENSG00000166501                  
+  Ensembl_Gene_ID.y         Candidate_Set Potential_Duplicate Data_Validity_Comment Confidence_Score BAO_Format BAO_Label Activity_Endpoint_Class Numeric_Result_Flag
+1                   Strict 91-gene subset                  NA                                     NA                                                               NA
+2                   Strict 91-gene subset                  NA                                     NA                                                               NA
+3                   Strict 91-gene subset                  NA                                     NA                                                               NA
+4                   Strict 91-gene subset                  NA                                     NA                                                               NA
+5                   Strict 91-gene subset                  NA                                     NA                                                               NA
+  Evidence_Classification Review_Flag Tier_Recommendation OpenTargets_Clinical_Stage OpenTargets_Drug_Type OpenTargets_Action_Type OpenTargets_Mechanism OpenTargets_Associated_Diseases
+1                                                                                                                                                                                       
+2                                                                                                                                                                                       
+3                                                                                                                                                                                       
+4                                                                                                                                                                                       
+5                                                                                                                                                                                       
+  OpenTargets_Target_Mechanism_Matched Cross_Source_Status Source_Record_ID Final_Assay_Evidence_Class Target_Isoform Potency_Review_Flag Target_Species Direct_Binding_Claim
+1                                   NA                                                                                                                                       
+2                                   NA                                                                                                                                       
+3                                   NA                                                                                                                                       
+4                                   NA                                                                                                                                       
+5                                   NA                                                                                                                                       
+  Clinical_Efficacy_Claim Source_Validation_Status Manual_Evidence_Review_Status Source_Record_Status               Pair_Key
+1                                                                                                          PTGS2|||CHEMBL118
+2                                                                                                      PTGS2|||CHEMBL1835207
+3                                                                                                     ANGPT1|||CHEMBL2108568
+4                                                                                                        MMP9|||CHEMBL279785
+5                                                                                                       PRKCB|||CHEMBL300138
+
+
+====================================
+OBJECT: pre 
+CLASS: data.frame 
+DIMENSIONS: 20531 x 16 
+COLUMNS:
+ [1] "gene_id"            "n_nonzero_total"    "n_nonzero_tumor"    "n_nonzero_normal"   "n_above5_tumor"     "n_above5_normal"    "max_count"          "sum_counts"        
+ [9] "has_negative"       "has_fraction"       "filter_passed"      "filter_reason"      "pct_nonzero_tumor"  "pct_nonzero_normal" "pct_above5_tumor"   "pct_above5_normal" 
+FIRST 5 ROWS:
+      gene_id n_nonzero_total n_nonzero_tumor n_nonzero_normal n_above5_tumor n_above5_normal max_count sum_counts has_negative has_fraction filter_passed          filter_reason
+1 ?|100130426               2               1                1              0               0      1.00       2.00        False        False         False           filtered_out
+2 ?|100133144             214             106              108             94              96    157.55    5711.67        False         True         False           filtered_out
+3 ?|100134869             222             111              111            102              99    117.45    3924.33        False         True         False           filtered_out
+4     ?|10357             224             112              112            112             112   1370.27   60672.84        False         True          True tumor_pass+normal_pass
+5     ?|10431             224             112              112            112             112   6893.00  530109.00        False        False          True tumor_pass+normal_pass
+  pct_nonzero_tumor pct_nonzero_normal pct_above5_tumor pct_above5_normal
+1              0.89               0.89             0.00              0.00
+2             94.64              96.43            83.93             85.71
+3             99.11              99.11            91.07             88.39
+4            100.00             100.00           100.00            100.00
+5            100.00             100.00           100.00            100.00
+
+
+====================================
+OBJECT: drug 
+CLASS: data.frame 
+DIMENSIONS: 324 x 12 
+COLUMNS:
+ [1] "Drug_ChEMBL_ID"       "Target_Count"         "T_Drug"               "A_Targets_Scored"     "V_Targets_Scored"     "A_Drug"               "V_Drug"               "Evidence_Eligibility"
+ [9] "D_Baseline"           "D_Molecular"          "D_Functional"         "Drug_Display_Label"  
+FIRST 5 ROWS:
+  Drug_ChEMBL_ID Target_Count    T_Drug A_Targets_Scored V_Targets_Scored A_Drug V_Drug          Evidence_Eligibility D_Baseline D_Molecular D_Functional Drug_Display_Label
+1      CHEMBL101            1 0.5543758                0                0     NA     NA T-only or incomplete evidence         NA          NA           NA     PHENYLBUTAZONE
+2     CHEMBL1020            1 0.5543758                0                0     NA     NA T-only or incomplete evidence         NA          NA           NA           TOLMETIN
+3     CHEMBL1021            1 0.5543758                0                0     NA     NA T-only or incomplete evidence         NA          NA           NA          NEPAFENAC
+4     CHEMBL1034            1 0.5543758                0                0     NA     NA T-only or incomplete evidence         NA          NA           NA  DICLOFENAC SODIUM
+5     CHEMBL1051            1 0.3496879                1                0      0     NA      T+A available; V missing         NA          NA           NA        LATANOPROST
+
+
+====================================
+OBJECT: target 
+CLASS: data.frame 
+DIMENSIONS: 351 x 6 
+COLUMNS:
+[1] "Gene_Symbol"    "Drug_ChEMBL_ID" "T_Target_Score" "A_Score"        "V_Score"        "Pair_Key"      
+FIRST 5 ROWS:
+  Gene_Symbol Drug_ChEMBL_ID T_Target_Score A_Score V_Score               Pair_Key
+1      ADORA3  CHEMBL3545204      0.4587196     0.5      NA ADORA3|||CHEMBL3545204
+2       ADRB3   CHEMBL545437      0.4248291     0.0      NA   ADRB3|||CHEMBL545437
+3        CD22  CHEMBL2108357      0.2911791      NA      NA   CD22|||CHEMBL2108357
+4        CD22  CHEMBL2109508      0.2911791      NA      NA   CD22|||CHEMBL2109508
+5      CHRNA7   CHEMBL214268      0.4376496     0.5     0.5  CHRNA7|||CHEMBL214268
+
+
+====================================
+OBJECT: evidence_groups 
+CLASS: list 
+LIST LENGTH: 351 
+LIST NAMES:
+ [1] "ABCB1|||CHEMBL1086218"  "ABCB1|||CHEMBL348475"   "ABCB1|||CHEMBL350775"   "ABCB1|||CHEMBL444172"   "ABCB1|||CHEMBL4594298"  "ADORA3|||CHEMBL113"     "ADORA3|||CHEMBL1200434"
+ [8] "ADORA3|||CHEMBL1200569" "ADORA3|||CHEMBL1355736" "ADORA3|||CHEMBL1370561" "ADORA3|||CHEMBL3545204" "ADORA3|||CHEMBL3989873" "ADORA3|||CHEMBL431733"  "ADORA3|||CHEMBL477"    
+[15] "ADRB3|||CHEMBL1193948"  "ADRB3|||CHEMBL1200323"  "ADRB3|||CHEMBL1200705"  "ADRB3|||CHEMBL1201002"  "ADRB3|||CHEMBL1201167"  "ADRB3|||CHEMBL1201234"  "ADRB3|||CHEMBL1201262" 
+[22] "ADRB3|||CHEMBL1204165"  "ADRB3|||CHEMBL1256958"  "ADRB3|||CHEMBL1434513"  "ADRB3|||CHEMBL1437"     "ADRB3|||CHEMBL1523964"  "ADRB3|||CHEMBL1711"     "ADRB3|||CHEMBL2012520" 
+[29] "ADRB3|||CHEMBL208427"   "ADRB3|||CHEMBL2095212" 
+
+
+====================================
+OBJECT: evidence_summary 
+CLASS: data.frame 
+DIMENSIONS: 351 x 8 
+COLUMNS:
+[1] "Pair_Key"              "Evidence_Record_Count" "Evidence_Record_Types" "Mechanisms"            "Action_Types"          "Final_Evidence_Tiers"  "Evidence_Sources"     
+[8] "Clinical_Phases"      
+FIRST 5 ROWS:
+               Pair_Key Evidence_Record_Count                               Evidence_Record_Types
+1 ABCB1|||CHEMBL1086218                     2 CHEMBL_MECHANISM_RECORD; OPENTARGETS_DRUG_CANDIDATE
+2  ABCB1|||CHEMBL348475                     2 CHEMBL_MECHANISM_RECORD; OPENTARGETS_DRUG_CANDIDATE
+3  ABCB1|||CHEMBL350775                     2 CHEMBL_MECHANISM_RECORD; OPENTARGETS_DRUG_CANDIDATE
+4  ABCB1|||CHEMBL444172                     2 CHEMBL_MECHANISM_RECORD; OPENTARGETS_DRUG_CANDIDATE
+5 ABCB1|||CHEMBL4594298                     2 CHEMBL_MECHANISM_RECORD; OPENTARGETS_DRUG_CANDIDATE
+                                                                                                   Mechanisms Action_Types            Final_Evidence_Tiers     Evidence_Sources
+1                                                                                  P-glycoprotein 1 inhibitor    INHIBITOR Unassigned - pending validation ChEMBL; Open Targets
+2                                                                                  P-glycoprotein 1 inhibitor    INHIBITOR Unassigned - pending validation ChEMBL; Open Targets
+3 P-glycoprotein 1 inhibitor; P-glycoprotein 1 inhibitor; Multidrug resistance-associated protein 1 inhibitor    INHIBITOR Unassigned - pending validation ChEMBL; Open Targets
+4                                                                                  P-glycoprotein 1 inhibitor    INHIBITOR Unassigned - pending validation ChEMBL; Open Targets
+5                                                                                  P-glycoprotein 1 inhibitor    INHIBITOR Unassigned - pending validation ChEMBL; Open Targets
+  Clinical_Phases
+1         PHASE_3
+2         PHASE_3
+3         PHASE_2
+4       PHASE_1_2
+5         PHASE_3
+
+
+====================================
+OBJECT: scores 
+CLASS: data.frame 
+DIMENSIONS: 157 x 33 
+COLUMNS:
+ [1] "Gene_Symbol"                   "Expression_Entrez_ID"          "Expression_logFC"              "Expression_P.Value"            "Expression_adj.P.Val"         
+ [6] "Expression_Significant"        "Expression_Status"             "Methylation_logFC"             "Methylation_P.Value"           "Methylation_adj.P.Val"        
+[11] "Methylation_Significant"       "Methylation_Status"            "CNV_logFC"                     "CNV_P.Value"                   "CNV_adj.P.Val"                
+[16] "CNV_Significant"               "CNV_Status"                    "Mutated_Patients_58"           "Mutation_Frequency_Percent_58" "Mutation_Observed_58"         
+[21] "Mutation_Status"               "Omics_Evidence_Count"          "CNV_Entrez_ID"                 "Expression_Score"              "Methylation_Score"            
+[26] "CNV_Score"                     "Mutation_Score"                "Strict_Four_Omics_Score"       "Missingness_Aware_Score"       "Strict_Rank"                  
+[31] "Missingness_Aware_Rank"        "Available_Omics_Count"         "Missing_Omics_Count"          
+FIRST 5 ROWS:
+  Gene_Symbol Expression_Entrez_ID Expression_logFC Expression_P.Value Expression_adj.P.Val Expression_Significant                Expression_Status Methylation_logFC Methylation_P.Value
+1       SPTA1                   NA               NA                 NA                   NA                  FALSE Excluded by complete-case filter        -0.3505310        7.731451e-29
+2          TG                   NA               NA                 NA                   NA                  FALSE Excluded by complete-case filter         0.3861410        9.762992e-30
+3        RYR3                 6263        -3.792556       5.306401e-46         2.468892e-43                   TRUE                         Analysed         0.3055944        7.712437e-24
+4       NR5A2                 2494        -1.437698       4.178730e-21         3.109100e-20                   TRUE                         Analysed         0.4707156        1.127948e-36
+5        GRM1                   NA               NA                 NA                   NA                  FALSE Excluded by complete-case filter         0.3952484        1.378613e-29
+  Methylation_adj.P.Val Methylation_Significant Methylation_Status  CNV_logFC  CNV_P.Value CNV_adj.P.Val CNV_Significant CNV_Status Mutated_Patients_58 Mutation_Frequency_Percent_58
+1          8.916109e-28                    TRUE          Available  0.3369018 1.894538e-12  6.413617e-11            TRUE   Analysed                   2                          3.45
+2          1.304774e-28                    TRUE          Available  0.2656282 2.607012e-06  1.789358e-05            TRUE   Analysed                   2                          3.45
+3          3.943546e-23                    TRUE          Available -0.1242083 1.635372e-04  4.409663e-04            TRUE   Analysed                   2                          3.45
+4          7.116026e-35                    TRUE          Available  0.3036367 2.623767e-12  6.413617e-11            TRUE   Analysed                   0                          0.00
+5          1.776051e-28                    TRUE          Available -0.1494062 2.723227e-05  1.164166e-04            TRUE   Analysed                   1                          1.72
+  Mutation_Observed_58                 Mutation_Status Omics_Evidence_Count CNV_Entrez_ID Expression_Score Methylation_Score CNV_Score Mutation_Score Strict_Four_Omics_Score
+1                 TRUE    Qualifying mutation observed                    3          6708               NA         0.8365385 0.9683333      0.8684211                      NA
+2                 TRUE    Qualifying mutation observed                    3          7038               NA         0.8846154 0.8633333      0.8684211                      NA
+3                 TRUE    Qualifying mutation observed                    4          6263        0.9842105         0.6891026 0.6433333      0.8684211               0.7962669
+4                FALSE No qualifying mutation observed                    3          2494        0.7368421         0.9679487 0.9350000      0.0000000               0.6599477
+5                 TRUE    Qualifying mutation observed                    3          2911               NA         0.8814103 0.7550000      0.3421053                      NA
+  Missingness_Aware_Score Strict_Rank Missingness_Aware_Rank Available_Omics_Count Missing_Omics_Count
+1               0.8910976          NA                      1                     3                   1
+2               0.8721233          NA                      2                     3                   1
+3               0.7962669           1                      3                     4                   0
+4               0.6599477           2                      4                     4                   0
+5               0.6595052          NA                      5                     3                   1
+
+
+====================================
+OBJECT: step3 
+CLASS: data.frame 
+DIMENSIONS: 765 x 56 
+COLUMNS:
+ [1] "Evidence_Record_Type"                 "Gene_Symbol"                          "Drug_ChEMBL_ID"                       "Drug_Name"                           
+ [5] "Target_ChEMBL_ID"                     "UniProt_ID"                           "Target_Type"                          "Mechanism_of_Action"                 
+ [9] "Action_Type"                          "Clinical_Phase"                       "Existing_Indication"                  "Activity_ID"                         
+[13] "Assay_ID"                             "Assay_Type"                           "Assay_Confidence"                     "Standard_Type"                       
+[17] "Standard_Value"                       "Standard_Units"                       "Quantitative_Evidence_Flag"           "Potential_Duplicate_Flag"            
+[21] "Evidence_Source"                      "Source_Evidence_Tier"                 "Final_Evidence_Tier"                  "Evidence_Reference"                  
+[25] "Mapping_Class"                        "Ensembl_Gene_ID"                      "Ensembl_Gene_ID.x"                    "Ensembl_Gene_ID.y"                   
+[29] "Candidate_Set"                        "Potential_Duplicate"                  "Data_Validity_Comment"                "Confidence_Score"                    
+[33] "BAO_Format"                           "BAO_Label"                            "Activity_Endpoint_Class"              "Numeric_Result_Flag"                 
+[37] "Evidence_Classification"              "Review_Flag"                          "Tier_Recommendation"                  "OpenTargets_Clinical_Stage"          
+[41] "OpenTargets_Drug_Type"                "OpenTargets_Action_Type"              "OpenTargets_Mechanism"                "OpenTargets_Associated_Diseases"     
+[45] "OpenTargets_Target_Mechanism_Matched" "Cross_Source_Status"                  "Source_Record_ID"                     "Final_Assay_Evidence_Class"          
+[49] "Target_Isoform"                       "Potency_Review_Flag"                  "Target_Species"                       "Direct_Binding_Claim"                
+[53] "Clinical_Efficacy_Claim"              "Source_Validation_Status"             "Manual_Evidence_Review_Status"        "Source_Record_Status"                
+FIRST 5 ROWS:
+    Evidence_Record_Type Gene_Symbol Drug_ChEMBL_ID   Drug_Name Target_ChEMBL_ID UniProt_ID Target_Type                  Mechanism_of_Action Action_Type Clinical_Phase Existing_Indication
+1 Exact-target mechanism       PTGS2      CHEMBL118   CELECOXIB        CHEMBL230     P35354          NA           Cyclooxygenase-2 inhibitor   INHIBITOR             NA                  NA
+2 Exact-target mechanism       PTGS2  CHEMBL1835207   APRICOXIB        CHEMBL230     P35354          NA           Cyclooxygenase-2 inhibitor   INHIBITOR             NA                  NA
+3 Exact-target mechanism      ANGPT1  CHEMBL2108568  TREBANANIB    CHEMBL3217395     Q15389          NA             Angiopoietin-1 inhibitor   INHIBITOR             NA                  NA
+4 Exact-target mechanism        MMP9   CHEMBL279785  MARIMASTAT        CHEMBL321     P14780          NA Matrix metalloproteinase 9 inhibitor   INHIBITOR             NA                  NA
+5 Exact-target mechanism       PRKCB   CHEMBL300138 ENZASTAURIN       CHEMBL3045     P05771          NA      Protein kinase C beta inhibitor   INHIBITOR             NA                  NA
+  Activity_ID Assay_ID Assay_Type Assay_Confidence Standard_Type Standard_Value Standard_Units Quantitative_Evidence_Flag Potential_Duplicate_Flag               Evidence_Source
+1          NA                                   NA                           NA                                        NA                          ChEMBL target mechanism audit
+2          NA                                   NA                           NA                                        NA                          ChEMBL target mechanism audit
+3          NA                                   NA                           NA                                        NA                          ChEMBL target mechanism audit
+4          NA                                   NA                           NA                                        NA                          ChEMBL target mechanism audit
+5          NA                                   NA                           NA                                        NA                          ChEMBL target mechanism audit
+                         Source_Evidence_Tier                          Final_Evidence_Tier Evidence_Reference              Mapping_Class Ensembl_Gene_ID Ensembl_Gene_ID.x
+1 Provisional exact-target mechanism evidence Unassigned — manual evidence review required                    Exact component gene match ENSG00000073756                  
+2 Provisional exact-target mechanism evidence Unassigned — manual evidence review required                    Exact component gene match ENSG00000073756                  
+3 Provisional exact-target mechanism evidence Unassigned — manual evidence review required                    Exact component gene match ENSG00000154188                  
+4 Provisional exact-target mechanism evidence Unassigned — manual evidence review required                    Exact component gene match ENSG00000100985                  
+5 Provisional exact-target mechanism evidence Unassigned — manual evidence review required                    Exact component gene match ENSG00000166501                  
+  Ensembl_Gene_ID.y         Candidate_Set Potential_Duplicate Data_Validity_Comment Confidence_Score BAO_Format BAO_Label Activity_Endpoint_Class Numeric_Result_Flag
+1                   Strict 91-gene subset                  NA                                     NA                                                               NA
+2                   Strict 91-gene subset                  NA                                     NA                                                               NA
+3                   Strict 91-gene subset                  NA                                     NA                                                               NA
+4                   Strict 91-gene subset                  NA                                     NA                                                               NA
+5                   Strict 91-gene subset                  NA                                     NA                                                               NA
+  Evidence_Classification Review_Flag Tier_Recommendation OpenTargets_Clinical_Stage OpenTargets_Drug_Type OpenTargets_Action_Type OpenTargets_Mechanism OpenTargets_Associated_Diseases
+1                                                                                                                                                                                       
+2                                                                                                                                                                                       
+3                                                                                                                                                                                       
+4                                                                                                                                                                                       
+5                                                                                                                                                                                       
+  OpenTargets_Target_Mechanism_Matched Cross_Source_Status Source_Record_ID Final_Assay_Evidence_Class Target_Isoform Potency_Review_Flag Target_Species Direct_Binding_Claim
+1                                   NA                                                                                                                                       
+2                                   NA                                                                                                                                       
+3                                   NA                                                                                                                                       
+4                                   NA                                                                                                                                       
+5                                   NA                                                                                                                                       
+  Clinical_Efficacy_Claim Source_Validation_Status Manual_Evidence_Review_Status Source_Record_Status
+1                                                                                                    
+2                                                                                                    
+3                                                                                                    
+4                                                                                                    
+5                                                                                                    
+
+
+====================================
+OBJECT: step5 
+CLASS: data.frame 
+DIMENSIONS: 2 x 8 
+COLUMNS:
+[1] "Evidence_Type"       "Dataset"             "Total_Breast_Models" "Models_With_Data"    "Candidate_Genes"     "Genes_Mapped"        "Main_Finding"        "Interpretation"     
+FIRST 5 ROWS:
+                  Evidence_Type                   Dataset Total_Breast_Models Models_With_Data Candidate_Genes Genes_Mapped
+1 DepMap CRISPR gene dependency        DepMap Public 26Q3                 123               67             157          156
+2       PRISM compound response PRISM 24Q2 primary screen                  26               26              NA           NA
+                                                                                              Main_Finding
+1                  MYC showed strong median dependency; MRPL28 and HSF1 showed moderate median dependency.
+2 UCN-01 synonym candidate showed the strongest negative median response; aspirin showed weaker depletion.
+                                                                        Interpretation
+1 Cell-line gene dependency; does not establish drug sensitivity or clinical efficacy.
+2 Single-dose 2.5 uM cell-line response; not an IC50 or clinical efficacy measurement.
+
+
+====================================
+OBJECT: step6_cor 
+CLASS: data.frame 
+DIMENSIONS: 5 x 6 
+COLUMNS:
+[1] "Weighting_Scheme"                     "Integrated_Equal_Rank"                "Integrated_Expression_Emphasis_Rank"  "Integrated_Methylation_Emphasis_Rank"
+[5] "Integrated_CNV_Emphasis_Rank"         "Integrated_Mutation_Emphasis_Rank"   
+FIRST 5 ROWS:
+                      Weighting_Scheme Integrated_Equal_Rank Integrated_Expression_Emphasis_Rank Integrated_Methylation_Emphasis_Rank Integrated_CNV_Emphasis_Rank
+1                Integrated_Equal_Rank             1.0000000                           0.9362106                            0.9330564                    0.9357562
+2  Integrated_Expression_Emphasis_Rank             0.9362106                           1.0000000                            0.8312149                    0.8427813
+3 Integrated_Methylation_Emphasis_Rank             0.9330564                           0.8312149                            1.0000000                    0.8335597
+4         Integrated_CNV_Emphasis_Rank             0.9357562                           0.8427813                            0.8335597                    1.0000000
+5    Integrated_Mutation_Emphasis_Rank             0.9303684                           0.8302251                            0.8286764                    0.8275465
+  Integrated_Mutation_Emphasis_Rank
+1                         0.9303684
+2                         0.8302251
+3                         0.8286764
+4                         0.8275465
+5                         1.0000000
+
+
+====================================
+OBJECT: step6_overlap 
+CLASS: data.frame 
+DIMENSIONS: 5 x 3 
+COLUMNS:
+[1] "Weighting_Scheme" "Top50_Overlap"    "Top50_Jaccard"   
+FIRST 5 ROWS:
+      Weighting_Scheme Top50_Overlap Top50_Jaccard
+1                Equal            50     1.0000000
+2  Expression_Emphasis            42     0.7241379
+3 Methylation_Emphasis            43     0.7543860
+4         CNV_Emphasis            44     0.7857143
+5    Mutation_Emphasis            41     0.6949153
+
+
+====================================
+OBJECT: table1 
+CLASS: data.frame 
+DIMENSIONS: 5 x 5 
+COLUMNS:
+[1] "Dataset"                 "Samples_or_Patients"     "Initial_Features"        "Filtering_or_Processing" "Final_Analysis_Result"  
+FIRST 5 ROWS:
+                        Dataset             Samples_or_Patients             Initial_Features
+1 TCGA-BRCA mRNA-seq expression 112 matched pairs (224 samples)                 20,531 genes
+2               DNA methylation   90 matched tumor-normal pairs                  4,394 genes
+3   Copy number variation (CNV)   58 matched tumor-normal pairs 157 candidate genes assessed
+4              Somatic mutation           58 evaluable patients 157 candidate genes assessed
+5 Integrated candidate-gene set                  Not applicable          157 candidate genes
+                                                                                                Filtering_or_Processing
+1                      RSEM expected counts; retain genes with count >= 5 in at least 112 samples in at least one group
+2                                                        Matched-pair analysis; 4,290 genes with complete data retained
+3                                                          Coverage-based filtering; 6 genes excluded from CNV analysis
+4 Mutation frequency calculated as mutated patients / 58 x 100; zero-mutation genes retained as zero observed frequency
+5                                         Four modalities integrated; missing modality evidence was not imputed as zero
+                                                                        Final_Analysis_Result
+1                                                        14,080 genes retained; 6,451 removed
+2                                                           4,290 genes retained for analysis
+3                                                         151 genes analysed; 111 significant
+4                          20 genes with observed mutations; 137 with zero observed mutations
+5 91 genes with complete four-omics evidence; missingness-aware ranking available for all 157
+
+
+====================================
+OBJECT: table2 
+CLASS: data.frame 
+DIMENSIONS: 157 x 12 
+COLUMNS:
+ [1] "Gene_Symbol"             "Expression_Score"        "Methylation_Score"       "CNV_Score"               "Mutation_Score"          "Omics_Evidence_Count"    "Available_Omics_Count"  
+ [8] "Missing_Omics_Count"     "Strict_Four_Omics_Score" "Strict_Rank"             "Missingness_Aware_Score" "Missingness_Aware_Rank" 
+FIRST 5 ROWS:
+  Gene_Symbol Expression_Score Methylation_Score CNV_Score Mutation_Score Omics_Evidence_Count Available_Omics_Count Missing_Omics_Count Strict_Four_Omics_Score Strict_Rank
+1       SPTA1               NA         0.8365385 0.9683333      0.8684211                    3                     3                   1                      NA          NA
+2          TG               NA         0.8846154 0.8633333      0.8684211                    3                     3                   1                      NA          NA
+3        RYR3        0.9842105         0.6891026 0.6433333      0.8684211                    4                     4                   0               0.7962669           1
+4       NR5A2        0.7368421         0.9679487 0.9350000      0.0000000                    3                     4                   0               0.6599477           2
+5        GRM1               NA         0.8814103 0.7550000      0.3421053                    3                     3                   1                      NA          NA
+  Missingness_Aware_Score Missingness_Aware_Rank
+1               0.8910976                      1
+2               0.8721233                      2
+3               0.7962669                      3
+4               0.6599477                      4
+5               0.6595052                      5
+
+
+====================================
+OBJECT: table3 
+CLASS: data.frame 
+DIMENSIONS: 351 x 23 
+COLUMNS:
+ [1] "Drug_ChEMBL_ID"        "Gene_Symbol"           "T_Target_Score"        "A_Score"               "V_Score"               "Evidence_Record_Count" "Evidence_Record_Types"
+ [8] "Mechanisms"            "Action_Types"          "Final_Evidence_Tiers"  "Evidence_Sources"      "Clinical_Phases"       "Target_Count"          "T_Drug"               
+[15] "A_Targets_Scored"      "V_Targets_Scored"      "A_Drug"                "V_Drug"                "Evidence_Eligibility"  "D_Baseline"            "D_Molecular"          
+[22] "D_Functional"          "Drug_Display_Label"   
+FIRST 5 ROWS:
+  Drug_ChEMBL_ID Gene_Symbol T_Target_Score A_Score V_Score Evidence_Record_Count   Evidence_Record_Types                                                      Mechanisms  Action_Types
+1  CHEMBL3545204      ADORA3      0.4587196     0.5      NA                     1 CHEMBL_MECHANISM_RECORD                                Adenosine A3 receptor antagonist    ANTAGONIST
+2   CHEMBL545437       ADRB3      0.4248291     0.0      NA                     1 CHEMBL_MECHANISM_RECORD                              Beta-3 adrenergic receptor agonist       AGONIST
+3  CHEMBL2108357        CD22      0.2911791      NA      NA                     1 CHEMBL_MECHANISM_RECORD                                              CD22 binding agent BINDING AGENT
+4  CHEMBL2109508        CD22      0.2911791      NA      NA                     1 CHEMBL_MECHANISM_RECORD                                              CD22 binding agent BINDING AGENT
+5   CHEMBL214268      CHRNA7      0.4376496     0.5     0.5                     1 CHEMBL_MECHANISM_RECORD Neuronal acetylcholine receptor protein alpha-7 subunit agonist       AGONIST
+             Final_Evidence_Tiers Evidence_Sources Clinical_Phases Target_Count    T_Drug A_Targets_Scored V_Targets_Scored A_Drug V_Drug          Evidence_Eligibility D_Baseline
+1 Unassigned - pending validation           ChEMBL            <NA>            1 0.4587196                1                0    0.5     NA      T+A available; V missing         NA
+2 Unassigned - pending validation           ChEMBL            <NA>            1 0.4248291                1                0    0.0     NA      T+A available; V missing         NA
+3 Unassigned - pending validation           ChEMBL            <NA>            1 0.2911791                0                0     NA     NA T-only or incomplete evidence         NA
+4 Unassigned - pending validation           ChEMBL            <NA>            1 0.2911791                0                0     NA     NA T-only or incomplete evidence         NA
+5 Unassigned - pending validation           ChEMBL            <NA>            1 0.4376496                1                1    0.5    0.5      Eligible for composite D  0.4688248
+  D_Molecular D_Functional               Drug_Display_Label
+1          NA           NA CHEMBL3545204 (name unavailable)
+2          NA           NA  CHEMBL545437 (name unavailable)
+3          NA           NA CHEMBL2108357 (name unavailable)
+4          NA           NA CHEMBL2109508 (name unavailable)
+5   0.4625897    0.4750598  CHEMBL214268 (name unavailable)
+
+
+====================================
+OBJECT: table4 
+CLASS: data.frame 
+DIMENSIONS: 13 x 4 
+COLUMNS:
+[1] "Category"       "Metric"         "Result"         "Interpretation"
+FIRST 5 ROWS:
+                       Category                       Metric                                        Result                                                      Interpretation
+1               DepMap coverage         Breast cancer models               123 models; 67 with CRISPR data                                 Public DepMap breast-model coverage
+2           DepMap gene mapping       Candidate genes mapped              156 of 157 genes mapped (99.36%)                                     One candidate gene was unmapped
+3 DepMap functional association Integrated-score association             Spearman rho = -0.0854; p = 0.289                            No statistically significant association
+4                PRISM coverage     Breast cancer cell lines                                 26 cell lines                                     PRISM breast-cell-line coverage
+5       PRISM compound response    Compound response records 260 records; 10 compounds; single-dose 2.5 µM Compound-level single-dose screening, not IC50 or clinical efficacy
+
+
+====================================
+OBJECT: table4_broader 
+CLASS: data.frame 
+DIMENSIONS: 2 x 4 
+COLUMNS:
+[1] "Category"       "Metric"         "Result"         "Interpretation"
+FIRST 5 ROWS:
+                            Category                             Metric                  Result                                      Interpretation
+1 Broader missingness-aware analysis Broader versus common-1115 ranking  Spearman rho = 0.99793 High ranking concordance between analysis universes
+2 Broader missingness-aware analysis                     Top-50 overlap 49/50; Jaccard = 0.9608   Strong agreement between the two top-50 gene sets
+
+
+====================================
+OBJECT: table4_robustness 
+CLASS: data.frame 
+DIMENSIONS: 4 x 4 
+COLUMNS:
+[1] "Category"       "Metric"         "Result"         "Interpretation"
+FIRST 5 ROWS:
+               Category                                       Metric                                                         Result                                          Interpretation
+1 Weighting sensitivity  Expression weighting versus equal weighting Spearman rho = 0.9362; Top-50 overlap = 42/50; Jaccard = 0.724 Ranking robustness under alternative weight assignments
+2 Weighting sensitivity Methylation weighting versus equal weighting Spearman rho = 0.9331; Top-50 overlap = 43/50; Jaccard = 0.754 Ranking robustness under alternative weight assignments
+3 Weighting sensitivity         CNV weighting versus equal weighting Spearman rho = 0.9358; Top-50 overlap = 44/50; Jaccard = 0.786 Ranking robustness under alternative weight assignments
+4 Weighting sensitivity    Mutation weighting versus equal weighting Spearman rho = 0.9304; Top-50 overlap = 41/50; Jaccard = 0.695 Ranking robustness under alternative weight assignments
+
+
+====================================
+OBJECT: table4_validation 
+CLASS: data.frame 
+DIMENSIONS: 7 x 4 
+COLUMNS:
+[1] "Category"       "Metric"         "Result"         "Interpretation"
+FIRST 5 ROWS:
+                       Category                       Metric                                        Result                                                      Interpretation
+1               DepMap coverage         Breast cancer models               123 models; 67 with CRISPR data                                 Public DepMap breast-model coverage
+2           DepMap gene mapping       Candidate genes mapped              156 of 157 genes mapped (99.36%)                                     One candidate gene was unmapped
+3 DepMap functional association Integrated-score association             Spearman rho = -0.0854; p = 0.289                            No statistically significant association
+4                PRISM coverage     Breast cancer cell lines                                 26 cell lines                                     PRISM breast-cell-line coverage
+5       PRISM compound response    Compound response records 260 records; 10 compounds; single-dose 2.5 µM Compound-level single-dose screening, not IC50 or clinical efficacy
+
+
+====================================
+OBJECT: heatmap_data 
+CLASS: data.frame 
+DIMENSIONS: 628 x 5 
+COLUMNS:
+[1] ".row_id"     "Gene_Symbol" "Omics"       "Score"       "id"         
+FIRST 5 ROWS:
+             .row_id Gene_Symbol      Omics      Score id
+1.Expression       1       BRSK2 Expression         NA  1
+2.Expression       2       CRHR1 Expression         NA  2
+3.Expression       3       CALCA Expression         NA  3
+4.Expression       4       NAPSA Expression         NA  4
+5.Expression       5       KAT2A Expression 0.01578947  5

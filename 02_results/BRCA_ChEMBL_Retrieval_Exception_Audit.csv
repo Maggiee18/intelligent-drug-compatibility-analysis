@@ -1,0 +1,3 @@
+"Exception","Identifier","Resolution"
+"Retried accession with zero targets","A0A087WVD0","HTTP 200; zero ChEMBL targets found"
+"Non-human target group","CHEMBL4524129","Excluded from primary human target network; retained in raw data"

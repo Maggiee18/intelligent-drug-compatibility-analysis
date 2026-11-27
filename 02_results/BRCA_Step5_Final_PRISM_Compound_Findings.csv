@@ -1,0 +1,11 @@
+Project_Compound,PRISM_Compound_Name,Candidate_BROAD_ID,Dose_uM,Screen,Breast_Cell_Lines,Mean_LogFoldChange,Median_LogFoldChange,SD_LogFoldChange,MOA,Identity_Qualification
+UCN-01,7-hydroxystaurosporine,BRD-K45293975-001-02-0,2.5,HTS,24,-3.31500467295796,-3.49813704308,1.37205888561166,"CDK inhibitor, CHK inhibitor, PKC inhibitor",Matched through 7-hydroxystaurosporine synonym; independent identity verification required
+ASPIRIN,aspirin,BRD-K11433652-001-17-0,2.5,HTS,26,-0.706399947306654,-0.70310490992,0.449258495238449,cyclooxygenase inhibitor,Candidate name match; verify chemical identity
+MARIMASTAT,marimastat,BRD-K21396683-001-04-8,2.5,HTS,26,-0.28314939202835,-0.288495428325,0.380276955685817,matrix metalloprotease inhibitor,Candidate name match; verify chemical identity
+ENZASTAURIN,enzastaurin,BRD-K79404599-001-09-3,2.5,HTS,26,-0.0132595631611042,-0.06211388166445,0.502062883809803,PKC inhibitor,Candidate name match; verify chemical identity
+PENTOXIFYLLINE,pentoxifylline,BRD-K57569181-001-27-5,2.5,HTS,26,-0.0184630513129731,-0.01789647419175,0.33198302149924,phosphodiesterase inhibitor,Candidate name match; verify chemical identity
+ACETAMINOPHEN,paracetamol,BRD-K41524689-001-23-5,2.5,HTS,24,0.113059854091254,0.09663901643175,0.334268737527748,cyclooxygenase inhibitor,Matched through paracetamol synonym; independent identity verification required
+KETOROLAC,ketorolac,BRD-A40639672-234-18-0,2.5,HTS,24,0.14738785069205,0.1729957692825,0.376294044679947,cyclooxygenase inhibitor,Candidate name match; verify chemical identity
+ETORICOXIB,etoricoxib,BRD-K54770957-001-04-3,2.5,HTS,24,0.199193574484254,0.2248490936325,0.320363111694673,cyclooxygenase inhibitor,Candidate name match; verify chemical identity
+SULINDAC,sulindac,BRD-A13946108-001-17-1,2.5,HTS,25,0.239329289895604,0.240794950571,0.332987411345679,cyclooxygenase inhibitor,Candidate name match; verify chemical identity
+CELECOXIB,celecoxib,BRD-K02637541-001-18-0,2.5,HTS,26,0.247927223172392,0.2497219041075,0.3309585452091,cyclooxygenase inhibitor,Candidate name match; verify chemical identity

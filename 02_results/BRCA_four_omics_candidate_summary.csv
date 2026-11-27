@@ -1,0 +1,5 @@
+"Omics","Candidate_Genes","Analysed_or_Covered","Significant_or_Observed","Not_Significant_or_Not_Observed","Not_Analysed_or_Not_Assessed"
+"Expression",157,96,39,57,61
+"Methylation",157,157,157,0,0
+"CNV",157,151,111,40,6
+"Mutation",157,157,20,137,0

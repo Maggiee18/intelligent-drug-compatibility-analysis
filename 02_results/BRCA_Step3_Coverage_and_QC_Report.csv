@@ -1,0 +1,12 @@
+"Metric","Value"
+"Candidate genes",157
+"Genes with human ChEMBL component matches",76
+"Genes without human ChEMBL component matches",81
+"Unique drug IDs in existing mapping",101
+"Genes represented in existing drug mapping",8
+"Fully retrieved activity targets",3
+"Partially retrieved activity targets",1
+"Pending activity targets",69
+"Unified activity evidence records",11565
+"Primary network edges",0
+"Exploratory network edges",101

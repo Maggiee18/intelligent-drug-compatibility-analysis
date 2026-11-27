@@ -1,0 +1,8 @@
+Output,File,Exists,File_Size_Bytes,Status
+dependency,BRCA_Step5_DepMap_Target_Dependency_Evidence.csv,TRUE,19709,PASS
+gene_mapping,BRCA_Step5_DepMap_Candidate_Gene_Mapping.csv,TRUE,5153,PASS
+breast_coverage,BRCA_Step5_DepMap_Breast_Model_Coverage.csv,TRUE,5648,PASS
+prism_cell,BRCA_Step5_PRISM_Breast_CellLine_Response_Evidence.csv,TRUE,59642,PASS
+prism_summary,BRCA_Step5_PRISM_Breast_Drug_Response_Summary.csv,TRUE,2535,PASS
+prism_heatmap,BRCA_Step5_PRISM_Breast_Drug_Response_Heatmap.png,TRUE,130842,PASS
+dependency_figure,BRCA_Step5_DepMap_Target_Dependency_Top20.png,TRUE,20578,PASS

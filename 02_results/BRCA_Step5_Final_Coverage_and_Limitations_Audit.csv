@@ -1,0 +1,8 @@
+Check,Result,Status
+DepMap candidate gene mapping,156 of 157 genes mapped,PASS
+DepMap breast models with CRISPR data,67 of 123 breast models,PASS
+PRISM candidate compounds,10 candidate compounds,PASS
+PRISM cell-line response records,260,PASS
+PRISM breast cell lines,26,PASS
+GDSC2 original shortlist response overlap,0 of 14 original compounds,NO OVERLAP
+Alteration-stratified analysis,Not performed: matched molecular features unavailable,DATA LIMITATION
