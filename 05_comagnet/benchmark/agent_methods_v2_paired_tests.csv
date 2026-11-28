@@ -1,0 +1,43 @@
+method,compared_with,metric,difference,diff_lo,diff_hi,p
+Agent + druggability: CoMAG-Net with druggability agent (strict),CoMAG-Net,AUROC,0.011384550531274962,0.0046475572691870885,0.018327288080145818,0.0
+Agent + druggability: CoMAG-Net with druggability agent (strict),CoMAG-Net,AUPRC,0.009455432053527318,0.0028540097514155724,0.019317693664894022,0.0
+Agent + druggability: CoMAG-Net with druggability agent (strict),CoMAG-Net,P@50,0.09999999999999999,0.019999999999999997,0.16,0.036
+Agent + druggability: CoMAG-Net with druggability agent (strict),CoMAG-Net,NDCG@50,0.13057597793323206,0.015233937317446902,0.2034673619636767,0.014
+Agent + druggability: CoMAG-Net with druggability agent (strict),CoMAG-Net,Spearman_rho,0.0025134120342346095,-0.07032971979918838,0.08408664368199639,0.856
+Agent + druggability: CoMAG-Net with druggability agent (strict),CoMAG-Net,AUROC_coverage_stratified,0.015692323268947428,0.005567210443757612,0.025599661950870357,0.0
+Agent: Coordinator that learns agent trust (5-fold CV),CoMAG-Net,AUROC,0.2880295528985338,0.25677660790162243,0.3158031143296783,0.0
+Agent: Coordinator that learns agent trust (5-fold CV),CoMAG-Net,AUPRC,0.03453327787427603,0.022797294091573855,0.05004865829942069,0.0
+Agent: Coordinator that learns agent trust (5-fold CV),CoMAG-Net,P@50,0.14,0.020000000000000004,0.26,0.01
+Agent: Coordinator that learns agent trust (5-fold CV),CoMAG-Net,NDCG@50,0.09738503931765669,-0.032112832599487995,0.21332258140530255,0.146
+Agent: Coordinator that learns agent trust (5-fold CV),CoMAG-Net,Spearman_rho,-0.0568436575521624,-0.2716971091978031,0.16164316666801987,0.668
+Agent: Coordinator that learns agent trust (5-fold CV),CoMAG-Net,AUROC_coverage_stratified,0.2562459764547581,0.2201108394898748,0.286863358598478,0.0
+Agent: Coordinator that learns agent trust (5-fold CV),Control: druggability agent alone (strict),AUROC,0.0203735854658067,0.011227402767821174,0.030519207349156217,0.0
+Agent: Coordinator that learns agent trust (5-fold CV),Control: druggability agent alone (strict),AUPRC,-0.009794666420544787,-0.02575644480248734,0.00638076318361063,0.296
+Agent: Coordinator that learns agent trust (5-fold CV),Control: druggability agent alone (strict),P@50,-0.07999999999999999,-0.24,0.06,0.38
+Agent: Coordinator that learns agent trust (5-fold CV),Control: druggability agent alone (strict),NDCG@50,-0.1552793812037449,-0.30304713371594955,0.014309102296330062,0.08
+Agent: Coordinator that learns agent trust (5-fold CV),Control: druggability agent alone (strict),Spearman_rho,0.07256027241362825,-0.03006410855724952,0.1792780451938065,0.182
+Agent: Coordinator that learns agent trust (5-fold CV),Control: druggability agent alone (strict),AUROC_coverage_stratified,0.009858223372293029,-0.002574987271587467,0.023010505364666037,0.128
+Ablation: Coordinator without druggability (5-fold CV),CoMAG-Net,AUROC,0.18196107508479442,0.15254375011942528,0.20914541901269662,0.0
+Ablation: Coordinator without druggability (5-fold CV),CoMAG-Net,AUPRC,0.010861526689828083,0.0015084593040602702,0.0166974672648254,0.026
+Ablation: Coordinator without druggability (5-fold CV),CoMAG-Net,P@50,0.02,-0.04,0.1,0.568
+Ablation: Coordinator without druggability (5-fold CV),CoMAG-Net,NDCG@50,-0.005575837945496237,-0.10881747096441834,0.0782912128865429,0.958
+Ablation: Coordinator without druggability (5-fold CV),CoMAG-Net,Spearman_rho,0.05152194438237316,-0.16209533280645758,0.2555911655677733,0.61
+Ablation: Coordinator without druggability (5-fold CV),CoMAG-Net,AUROC_coverage_stratified,0.08146109301682525,0.05319807024144095,0.10828951450945669,0.0
+Ablation: Coordinator without druggability (5-fold CV),PPI-based Neighbourhood Scoring (PNS),AUROC,0.058708565693374015,0.0400364941085692,0.07507848306943353,0.0
+Ablation: Coordinator without druggability (5-fold CV),PPI-based Neighbourhood Scoring (PNS),AUPRC,-0.00045070695311209136,-0.006232941301290729,0.0032868150430950416,0.85
+Ablation: Coordinator without druggability (5-fold CV),PPI-based Neighbourhood Scoring (PNS),P@50,-0.019999999999999997,-0.08,0.04049999999999955,1.0
+Ablation: Coordinator without druggability (5-fold CV),PPI-based Neighbourhood Scoring (PNS),NDCG@50,-0.01961774862131392,-0.08278731804971955,0.041482114506229434,0.756
+Ablation: Coordinator without druggability (5-fold CV),PPI-based Neighbourhood Scoring (PNS),Spearman_rho,0.026049849061971518,-0.0946057113508646,0.1404430814950641,0.628
+Ablation: Coordinator without druggability (5-fold CV),PPI-based Neighbourhood Scoring (PNS),AUROC_coverage_stratified,0.038741087840136745,0.015475840856375128,0.06002883796870141,0.0
+"Agent: Network Consensus, degree corrected",Agent: Network Consensus (DeGroot),AUROC,-0.07597712490589181,-0.10378396780071042,-0.04900495393119386,0.0
+"Agent: Network Consensus, degree corrected",Agent: Network Consensus (DeGroot),AUPRC,-0.005374182887356801,-0.007429694821181707,-0.003745803169027725,0.0
+"Agent: Network Consensus, degree corrected",Agent: Network Consensus (DeGroot),P@50,0.0,0.0,0.0,1.0
+"Agent: Network Consensus, degree corrected",Agent: Network Consensus (DeGroot),NDCG@50,0.0,0.0,0.0,1.0
+"Agent: Network Consensus, degree corrected",Agent: Network Consensus (DeGroot),Spearman_rho,-0.08363073129869923,-0.19431836603737232,0.025998139199542705,0.128
+"Agent: Network Consensus, degree corrected",Agent: Network Consensus (DeGroot),AUROC_coverage_stratified,-0.07350351236798941,-0.10375475632636935,-0.04398639756418438,0.0
+Agent + druggability: CoMAG-Net with druggability agent (strict),Control: druggability agent alone (strict),AUROC,-0.25627141690145216,-0.28963035117312397,-0.2194210215923611,0.0
+Agent + druggability: CoMAG-Net with druggability agent (strict),Control: druggability agent alone (strict),AUPRC,-0.034872512241293493,-0.05439473619650839,-0.016248536210289866,0.0
+Agent + druggability: CoMAG-Net with druggability agent (strict),Control: druggability agent alone (strict),P@50,-0.12,-0.28,0.0,0.058
+Agent + druggability: CoMAG-Net with druggability agent (strict),Control: druggability agent alone (strict),NDCG@50,-0.12208844258816953,-0.31500055514648745,0.05902070923151621,0.136
+Agent + druggability: CoMAG-Net with druggability agent (strict),Control: druggability agent alone (strict),Spearman_rho,0.13191734200002528,-0.056288739382713046,0.32175489392681794,0.174
+Agent + druggability: CoMAG-Net with druggability agent (strict),Control: druggability agent alone (strict),AUROC_coverage_stratified,-0.23069542981351765,-0.26811016204177235,-0.1906646934792051,0.0

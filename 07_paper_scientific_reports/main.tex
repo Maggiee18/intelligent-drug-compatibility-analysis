@@ -1,0 +1,433 @@
+\documentclass[fleqn,10pt]{wlscirep}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{array}
+\graphicspath{{figs/}}
+\newcommand{\gene}[1]{\textit{#1}}
+\newtheorem{proposition}{Proposition}
+\renewcommand{\algorithmicrequire}{\textbf{Input:}}
+\renewcommand{\algorithmicensure}{\textbf{Output:}}
+
+\title{A cooperative multi-agent game for explainable breast cancer target prioritisation from multi-omics evidence}
+
+\author[1]{Sai Meghana Annepu}
+\author[1]{Devi Harshitha Penugonda}
+\author[1]{Lakshmi Maheswari Yedumbakula}
+\author[1,*]{Ashmita Dey}
+\affil[1]{Department of Computer Science and Engineering, SRM University AP, Amaravati, Andhra Pradesh 522240, India}
+\affil[*]{ashmita.de@srmap.edu.in}
+
+\begin{abstract}
+Tumour omics layers are rarely measured on the same patients or genes, they often disagree in direction, and missing values are common. Most integration methods score a missing layer as zero, give no direction, and are benchmarked against known drug targets, which favours well-studied genes. We developed CoMAG-Net, a two-stage multi-agent framework for breast cancer target prioritisation in which each omics layer acts as an agent that abstains when it has not measured a gene. In the first stage, a coalition game is played separately for inhibition and restoration; we show that it is supermodular and that its explanatory Shapley values have a closed form. In the second stage, a coordinator agent learns from held-out genes how far to trust each agent, including a druggability agent. On matched tumour--normal TCGA breast data, CoMAG-Net ranked 268 targets of advanced breast cancer drugs with an AUROC of 0.861, held 0.783 and 0.816 after adjusting for layer coverage and network degree, and outperformed eleven baselines. Trained only on targets known before 2016, it ranked 28 targets that first reached Phase 3 later with an AUROC of 0.902. A leakage test rejected a variant whose extra accuracy came from past drug research.
+\end{abstract}
+
+\begin{document}
+
+\flushbottom
+\maketitle
+\thispagestyle{empty}
+
+\section*{Introduction}
+
+Breast cancer remains the most common cancer in women worldwide, and drug resistance means that new targets are still needed. Repurposing approved or late-stage compounds is an attractive shortcut, since their safety profiles are already known, but it only works if we pick the right gene and know whether to block it or restore it. The raw material for that choice is now public. TCGA profiled breast tumours alongside matched normal tissue on several molecular platforms\cite{tcga2012,firehose}, Open Targets links genes to diseases and drugs\cite{ochoa2023}, and DepMap reports how much cancer cell lines depend on each gene\cite{tsherniak2017,dempster2021}.
+
+Combining these layers into a ranked target list is harder than it looks, for at least three reasons. Coverage is uneven: expression, methylation, copy number and mutation calls come from different subsets of patients and genes, so most genes are seen in only some layers. Rank aggregation and weighted sums typically fill the gaps with zeros, which penalises partly measured genes and treats ``not measured'' as ``not changed''. Direction also matters. A copy-number gain that coincides with overexpression argues for inhibition, while a truncating mutation together with copy loss argues for restoring function\cite{hasin2017}; summing absolute scores blurs the two. Finally, evaluation is easily misled. Methods are usually judged by how well they recover known drug targets, but those targets tend to be heavily studied proteins with many annotated interactions and good assay coverage. A benchmark built on them can end up rewarding study bias\cite{gillis2011,haynes2018}, and any feature that encodes earlier drug research leaks the label into the model\cite{kaufman2012}.
+
+Several families of methods tackle parts of this problem. MOFA learns latent factors shared across layers\cite{argelaguet2018}; NetICS and related approaches propagate molecular changes over interaction networks\cite{dimitrakopoulos2018}; robust rank aggregation merges ranked lists without needing a common scale\cite{kolde2012}; and multi-criteria methods such as TOPSIS rank items by their distance to an ideal point\cite{hwang1981}. In breast cancer specifically, repurposing studies have drawn on expression signatures, pathway activity, networks and, more recently, graph neural networks\cite{turanli2019,mejia2018,firoozbakht2022,cui2021}. Game theory has also been used in genomics, mostly to rank genes by their Shapley value in a microarray game\cite{moretti2008,albino2008}, and Shapley values are the basis of SHAP explanations in machine learning\cite{lundberg2017}. As far as we are aware, none of these approaches makes direction part of the evidence, lets unmeasured layers stay silent, and explains each call exactly, and few of them check whether their gains hold up once annotation and network degree are controlled for.
+
+This paper introduces CoMAG-Net (Cooperative Multi-Agent Game Network). We model each omics layer as an agent. For every gene, an agent reports whether it measured the gene, how strong its evidence is and which way it points. A first-stage coalition game, run once for inhibition and once for restoration, rewards agreement between agents, penalises evidence that points the other way, and lets network context strengthen a nomination without ever creating one. Exact Shapley values\cite{shapley1953} then divide each score among the agents responsible. In the second stage, a coordinator agent, in the spirit of stacked generalisation\cite{wolpert1992}, learns how much weight to give each message, including those from a druggability agent and a tumour expression agent; it only ever scores genes it was not trained on. We also set out an evaluation protocol designed to catch the biases described above (coverage- and degree-stratified AUROC, paired bootstrap tests, models written down before they were run, and an explicit leakage test) and use it to compare CoMAG-Net with eleven baselines, five of them agent-based.
+
+\section*{Results}
+
+\subsection*{Overview of CoMAG-Net}
+
+The framework is outlined in Fig.~\ref{fig:arch}, and the formal definitions are in Methods. Four omics agents (expression, methylation, copy number and mutation) post one message per gene. If a layer did not measure a gene, its agent abstains instead of reporting zero. We call an observation eligible when it is significant, exceeds an effect-size threshold and has a sign: a gain supports inhibition and a loss supports restoration. For each gene and each of the two hypotheses, the first stage tries every coalition of eligible agents and keeps the one with the highest value (equation~\ref{eq:value}). Members are paid for their evidence minus a small entry cost; expression and copy number earn a bonus when they agree; every member is charged for opposing evidence; and network context adds a modest term. This gives two scores, $T_I$ and $T_R$, from which we take the priority $T$, the direction and a directional confidence $C_{\mathrm{dir}}$. The Shapley values of the winning coalition explain the score. The second stage feeds these outputs, together with the raw agent messages, network context, druggability and tumour expression, into a regularised logistic model whose coefficients play the role of learned trust. All second-stage scores are cross-fitted.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.82\linewidth]{Figure1.png}
+\caption{\textbf{Overview of CoMAG-Net.} Expression, methylation, copy-number and mutation agents send their evidence to the stage 1 coalition game, which looks for agreeing evidence in favour of inhibiting or restoring each gene and explains the result with exact Shapley values. Network context is computed once and cannot nominate a gene on its own. In stage 2 a coordinator agent combines the game output and all agent messages with druggability and tumour expression, and learns how much to trust each input (five-fold cross-fitting, repeated with five seeds).}
+\label{fig:arch}
+\end{figure}
+
+\subsection*{Stage 1 yields directional, multi-layer candidates with exact explanations}
+
+Of the 31,036 genes measured in at least one layer, 11,668 changed significantly somewhere, 9,685 had at least one eligible agent, and 9,424 of these had a clear direction ($C_{\mathrm{dir}} \ge 0.2$). Requiring at least two concordant layers left 503 genes, 150 proposed for inhibition and 353 for restoration (Supplementary Fig.~S1). Most of these coalitions paired expression with copy number (387 genes); copy number with mutation accounted for 62, expression with mutation for 53, and a single gene had all three. Methylation never entered a coalition, because at gene level it carries no direction in our setup. Tightening the copy-number threshold from 0.1 to 0.2 kept 224 of the 503.
+
+Figure~\ref{fig:shap} shows how the game explains five familiar breast cancer genes. For \gene{PIK3CA}, an inhibition candidate, the score splits between an activating hotspot mutation (0.204) and copy gain (0.149). \gene{ERBB2} and its 17q12 neighbour \gene{GRB7} are explained in roughly equal parts by overexpression and copy gain. \gene{TP53} and \gene{CDH1} come out as restoration candidates, driven by loss-of-function mutations and copy loss. \gene{CDH1} is a useful case: its expression actually points the other way and on its own gives a weak inhibition score ($T_I = 0.059$), but copy number and mutation outweigh it, so the gene keeps a clear restoration call ($C_{\mathrm{dir}} = 0.71$). Where the layers were more evenly split, as for \gene{PTGS2} ($T_I = 0.167$, $T_R = 0.151$), the gene was flagged as ambiguous ($C_{\mathrm{dir}} = 0.05$) and dropped. The Shapley values always add up to the hypothesis score (Proposition~\ref{prop:shapley}).
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.5\linewidth]{Figure2.png}
+\caption{\textbf{How stage 1 explains its calls.} For five well-known breast cancer genes, the bar length is the score $T$ of the chosen hypothesis, divided among the agents of the winning coalition according to equation~\ref{eq:shapley}. Numbers inside the bars are the Shapley values.}
+\label{fig:shap}
+\end{figure}
+
+\subsection*{The stage 1 ranking depends on copy number and expression but not on game parameters}
+
+We next asked how sensitive the stage 1 ranking is to its ingredients (Fig.~\ref{fig:sens}). Dropping either the copy-number or the expression agent changed the ranking almost completely; only 3 and 5 of the original top 100 genes survived, respectively. Dropping mutation or methylation left 91 of them in place. The four game parameters mattered much less. Varying the entry cost $\tau$ or the opposition penalty $\delta$ over the tested range barely moved anything (Spearman $\rho \ge 0.998$), whereas switching off the cooperation bonus ($\beta = 0$) or the network term ($\mu = 0$) reshuffled the head of the list (65 and 71 of the top 100 retained) while leaving the overall ranking intact ($\rho \ge 0.997$). Rewiring the interaction network with node degree held fixed kept 86. Upstream choices had a bigger effect than any game parameter: with a looser copy-number threshold of 0.05, the selection grew from 503 to 944 genes.
+
+One result surprised us at first. For every one of the 4,196 inhibition and 5,795 restoration hypotheses that had an eligible agent, the winning coalition was simply the full set of eligible agents. Proposition~\ref{prop:super} accounts for this: no eligible observation scored below 0.55, comfortably above the entry cost $\tau = 0.25$, so an agent's standalone contribution stayed positive unless the opposing evidence was strong. On this cohort, then, the search gives the same answer as a static coalition. We would expect it to matter more in data where layers disagree more often.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.45\linewidth]{Figure3.png}
+\caption{\textbf{Sensitivity of the stage 1 ranking.} Each row removes one agent, moves one game parameter away from its default ($\tau = 0.25$, $\beta = 0.30$, $\delta = 0.50$, $\mu = 0.15$), or rewires the STRING network while preserving node degree. Left: how many of the original top 100 genes remain in the top 100. Right: Spearman correlation between the perturbed and default scores across all genes.}
+\label{fig:sens}
+\end{figure}
+
+\subsection*{CoMAG-Net recovers known targets better than all eleven baselines}
+
+All methods were scored on the same 31,036 genes, with 268 targets of Phase 3 or approved breast cancer drugs as positives (Table~\ref{tab:bench}, Fig.~\ref{fig:roc}). CoMAG-Net reached an AUROC of 0.861 (95\% CI 0.844--0.875) and an average precision of 0.046, roughly five times the prevalence of 0.0086. Among the baselines, Borda count did best overall (0.722) and PPI-based neighbourhood scoring (PNS) was the strongest fixed method (0.692); CoMAG-Net beat both ($p < 0.001$). It is worth looking closely at the two controls, neither of which uses any omics signal. Simply ranking genes by network degree gave an AUROC of 0.652 and a higher average precision (0.034) than any fixed integration method, and ranking by the number of layers in which a gene was measured gave 0.741. Once we compared targets only with genes measured in the same number of layers, the fixed omics methods dropped to between 0.488 and 0.566, and Borda count's apparent advantage over equal-weighted rank aggregation disappeared entirely (difference 0.000, $p = 0.51$). CoMAG-Net, by contrast, kept a coverage-stratified AUROC of 0.783 and a degree-stratified AUROC of 0.816.
+
+Stage 1 alone did poorly here, with an AUROC of 0.568 (the same as a static coalition without search). The reason is easy to see in the data. More than half of the known targets (154 of 268) received a score of zero because none of their layers was both significant and directional, and they were left tied with 21,197 other unscored genes at the bottom of the list. Even among nominated genes, stage 1 separated targets from non-targets only weakly (AUROC 0.585), and known targets showed no more copy-number change than other genes (median absolute log2 ratio 0.059 in both groups). In other words, being consistently altered in a tumour is not the same thing as being druggable, which is exactly what the second stage is there to add. We note that no method, CoMAG-Net included, correlated with DepMap dependency.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Method & AUROC & Coverage AUROC & AP & P@50 & NDCG@50 & $\rho$ (DepMap) \\
+\midrule
+Equal-weighted rank aggregation (EWRA) & 0.529 & 0.531 & 0.009 & 0.00 & 0.000 & $-0.125$ \\
+Robust rank aggregation (RRA)\cite{kolde2012} & 0.476 & 0.536 & 0.009 & 0.02 & 0.019 & $-0.060$ \\
+TOPSIS\cite{hwang1981} & 0.677 & 0.533 & 0.019 & 0.06 & 0.052 & $-0.034$ \\
+PPI-based neighbourhood scoring (PNS) & 0.692 & 0.566 & 0.024 & 0.06 & 0.053 & 0.036 \\
+Agents: majority vote & 0.533 & 0.528 & 0.012 & 0.04 & 0.038 & $-0.084$ \\
+Agents: Borda count & 0.722 & 0.531 & 0.022 & 0.08 & 0.073 & $-0.027$ \\
+Agents: trust-weighted consensus & 0.521 & 0.526 & 0.008 & 0.00 & 0.000 & $-0.125$ \\
+Agents: communicating agents & 0.673 & 0.488 & 0.018 & 0.06 & 0.077 & 0.071 \\
+Agents: DeGroot network consensus\cite{degroot1974} & 0.681 & 0.531 & 0.018 & 0.00 & 0.000 & 0.017 \\
+Stage 1 coalition game only$^{a}$ & 0.568 & 0.523 & 0.013 & 0.02 & 0.039 & 0.010 \\
+\textbf{CoMAG-Net} & \textbf{0.861} & \textbf{0.783} & \textbf{0.046} & \textbf{0.10} & \textbf{0.079} & $-0.010$ \\
+\midrule
+Control: network degree & 0.652 & 0.615 & 0.034 & 0.08 & 0.097 & 0.080 \\
+Control: number of layers measured & 0.741 & 0.500 & 0.018 & 0.02 & 0.030 & 0.161 \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Recovery of known breast cancer drug targets.} Scores for 31,036 genes, with 268 targets of Phase 3 or approved drugs as positives. Coverage AUROC compares each target only with genes measured in the same number of layers. AP, average precision; P@50, precision in the top 50; NDCG@50, normalised discounted cumulative gain in the top 50; $\rho$, Spearman correlation with the negative median DepMap Chronos score (156 genes). CoMAG-Net scores are out-of-fold. $^{a}$Gives the same result as a static coalition of all eligible agents.}
+\label{tab:bench}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.78\linewidth]{Figure4.png}
+\caption{\textbf{Known target recovery for CoMAG-Net and selected baselines.} (\textbf{a}) ROC curves, with AUROC in the legend; the grey diagonal is chance. (\textbf{b}) Precision--recall curves, with average precision in the legend; the grey horizontal line marks the prevalence of known targets (0.0086). CoMAG-Net scores are out-of-fold. Network degree uses no omics data and is included as a bias control.}
+\label{fig:roc}
+\end{figure}
+
+\subsection*{Where the accuracy comes from}
+
+The ablations in Table~\ref{tab:abl} and Fig.~\ref{fig:abl} show that druggability does most of the work. Removing the druggability agent brought the AUROC down to 0.765, while druggability on its own reached 0.836. The full model still did better than druggability alone on AUROC (by 0.024, $p < 0.001$) and on coverage-stratified AUROC (by 0.013, $p = 0.046$). It did not improve on degree-stratified AUROC ($p = 0.82$) or average precision ($p = 0.15$); at the very top of the list, druggability alone was actually slightly stronger. Taking out the game outputs or the tumour expression agent made almost no difference (0.004 and 0.003). Perhaps the more interesting row is the model restricted to omics agents: with learned trust weights it reached 0.757, and 0.616 after the coverage adjustment, which is better than any fixed method in Table~\ref{tab:bench}. So the same omics evidence that fixed agent rules could not exploit becomes useful once the weights are learned.
+
+The learned trust weights are shown in Supplementary Fig.~S2. Druggability (1.39) and network context (0.98) receive the largest positive weights, followed by restoration support (0.82), the inhibition score $T_I$ (0.64) and tumour expression (0.32). Several game outputs ($T_R$, inhibition support and $C_{\mathrm{dir}}$) get negative weights, but these inputs are strongly correlated with each other and with the support totals, so we would caution against reading any of them in isolation.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Model & AUROC & Coverage AUROC & Degree AUROC & AP \\
+\midrule
+\textbf{CoMAG-Net (full)} & \textbf{0.861} & \textbf{0.783} & \textbf{0.816} & 0.046 \\
+Without tumour expression agent & 0.858 & 0.783 & 0.819 & 0.047 \\
+Without game outputs & 0.857 & 0.777 & 0.810 & 0.046 \\
+Without druggability agent & 0.765 & 0.616 & 0.675 & 0.024 \\
+Omics agents only & 0.757 & 0.616 & 0.677 & 0.025 \\
+Druggability agent alone & 0.836 & 0.770 & 0.814 & 0.057 \\
+Stage 1 coalition game only & 0.568 & 0.523 & 0.434 & 0.013 \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Leakage test (rejected)}} \\
+Extended model with ChEMBL protein class & 0.895 & 0.841 & 0.863 & 0.118 \\
+Extended model without protein class & 0.863 & 0.790 & 0.819 & 0.078 \\
+Control: protein has a ChEMBL class & 0.776 & 0.717 & 0.719 & 0.026 \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Ablations and leakage test.} Coverage and degree AUROC compare each target only with genes in the same stratum of layer coverage or network degree. All learned models are scored out-of-fold. The extended model was specified in advance and then rejected, because its gain came from a feature that reflects past drug research.}
+\label{tab:abl}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.76\linewidth]{Figure5.png}
+\caption{\textbf{Ablation results under both fairness checks.} AUROC, coverage-stratified AUROC and degree-stratified AUROC for the full model, each ablation, the best fixed baseline (PNS) and stage 1 on its own. Error bars are 95\% confidence intervals from 1,000 paired bootstrap resamples of genes. The dashed line marks chance.}
+\label{fig:abl}
+\end{figure}
+
+
+\subsection*{A leakage test rules out a higher-scoring model}
+
+Before running it, we specified an extended model that added Open Targets disease evidence (genetic association, somatic mutation, pathway and animal model scores, but no clinical or literature evidence) and a protein-class agent based on ChEMBL. It reached an AUROC of 0.895. Almost all of that gain, however, came from the protein-class agent: without it the AUROC fell back to 0.863, statistically indistinguishable from CoMAG-Net ($p = 0.06$). ChEMBL only classifies proteins that have been screened against drug-like compounds, and 74.6\% of known targets had a class compared with 19.4\% of other genes. The mere presence of a class gave an AUROC of 0.776 on its own. Since this feature mostly records past drug research rather than biology, our protocol required us to reject the extended model. The external disease evidence did not change the AUROC but did raise average precision from 0.046 to 0.078. Because Open Targets' somatic mutation evidence also includes drug-response biomarkers, we have not adopted it until a more careful leakage check is done.
+
+\subsection*{Validation on targets that reached Phase 3 after 2016}
+
+The benchmark above asks whether CoMAG-Net can recover targets that were already known, which is a weaker test than asking whether it would have found targets in advance. We therefore ran a time-split validation, written down before it was run. For each drug in the label set we looked up the earliest Phase 3 breast cancer trial in ClinicalTrials.gov. Of the 271 targets, 226 had a drug in Phase 3 before 2016 (the year the omics data were released), 28 first reached Phase 3 in 2016 or later, and 17 could not be dated. We refitted the coordinator using only the pre-2016 targets as positives, so the 28 newer targets were treated as ordinary unlabelled genes during training, and then asked how highly they were ranked among the 30,796 genes that were not known targets.
+
+CoMAG-Net ranked the newer targets with an AUROC of 0.902 (95\% CI 0.856--0.941), and 0.838 and 0.856 after the coverage and degree adjustments (Table~\ref{tab:time}). It outperformed every integration and agent-based baseline ($p \le 0.01$) and the omics-only coordinator (0.801, $p < 0.001$). ERBB3, whose antibody--drug conjugate patritumab deruxtecan entered Phase 3 in 2025, was ranked 37th; LRP1 and AKT3 were ranked 157th and 188th. The druggability agent on its own, however, did just as well (AUROC 0.919, $p = 0.34$) and was better under the coverage adjustment (0.896, $p = 0.048$) and at the top of the list (average precision 0.049 against 0.008). Many of the 28 newer targets belong to supportive-care drugs tested in breast cancer patients, such as antihistamines, proton pump inhibitors and sedatives. In a post hoc analysis restricted to the nine targets of anticancer agents (AKT1--3, CXCR4, ERBB3, LAG3, LRP1, MTOR and TACSTD2), CoMAG-Net reached an AUROC of 0.975 (0.957--0.989) and druggability alone 0.954 (0.926--0.978); with nine positives, this difference should not be over-interpreted.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Method & AUROC (95\% CI) & Coverage AUROC & Degree AUROC & AP \\
+\midrule
+\textbf{CoMAG-Net (trained on pre-2016 targets)} & \textbf{0.902} (0.856--0.941) & 0.838 & 0.856 & 0.008 \\
+Druggability agent alone & 0.919 (0.879--0.953) & 0.896 & 0.903 & 0.049 \\
+Omics agents only (same training) & 0.801 (0.734--0.860) & 0.651 & 0.712 & 0.003 \\
+TOPSIS & 0.786 (0.707--0.857) & 0.640 & 0.733 & 0.006 \\
+PPI-based neighbourhood scoring (PNS) & 0.776 (0.706--0.841) & 0.624 & 0.713 & 0.004 \\
+Agents: Borda count & 0.767 (0.696--0.833) & 0.567 & 0.692 & 0.006 \\
+Stage 1 coalition game only & 0.588 (0.494--0.697) & 0.530 & 0.464 & 0.002 \\
+\midrule
+Control: number of layers measured & 0.773 (0.696--0.842) & 0.500 & 0.725 & 0.002 \\
+Control: network degree & 0.652 (0.555--0.754) & 0.599 & 0.533 & 0.003 \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Time-split validation.} Positives are the 28 targets whose first Phase 3 breast cancer trial started in 2016 or later; the evaluation set is the 30,796 genes that were not targets before 2016. The coordinators were trained only on the 226 pre-2016 targets. Confidence intervals come from 1,000 paired bootstrap resamples.}
+\label{tab:time}
+\end{table}
+
+\subsection*{Candidate targets and a literature check}
+
+Of the 100 top-ranked genes in the main analysis, 88 are not targets of advanced breast cancer drugs. We searched PubMed for the ten highest-ranked of these that have a clear stage 1 direction (Supplementary Table~S3). Three are supported by functional work in breast cancer that agrees with our direction: CD24, whose blockade releases macrophage phagocytosis of triple-negative breast tumours\cite{barkal2019}; ADAM12, whose inhibition reduced lung metastasis in mice\cite{wang2021adam12}; and SEMA7A, which drives postpartum breast cancer progression\cite{tarullo2020}. For two genes the literature points the other way. CoMAG-Net proposes restoring SEMA3C and LAMA4, both of which are lower in tumour than in normal tissue, yet breast cancer cells have been shown to depend on them\cite{bhasin2023,yang2018lama4}. The remaining five (GDE1, SYNPO, SVEP1, GALNT12 and LCP1) have little or no functional breast cancer literature and are, in that sense, genuinely new. Reactome over-representation analysis\cite{gillespie2022} of the stage 1 inhibition candidates pointed mainly to the cell cycle (20 genes, FDR $3.4 \times 10^{-4}$), together with polo-like kinase-mediated events and the mitotic cell cycle.
+
+\section*{Discussion}
+
+The main contribution of CoMAG-Net is a principled way to turn incomplete, sometimes contradictory omics evidence into a call that comes with a direction and an exact breakdown of which layers support it. Abstention, the penalty for opposing evidence and the cap on network influence all follow from the form of the value function (Propositions~\ref{prop:abstain} and \ref{prop:super}); none of them depends on tuning. The closed-form Shapley values make the explanations exact and essentially free to compute.
+
+These properties alone were not enough to recover known drug targets. Stage 1 on its own, like the fixed-rule agent baselines, showed no advantage once layer coverage was taken into account; the improvement appeared only when a coordinator learned how much to trust each message, and it was visible even with omics data alone.
+
+Druggability accounts for most of the final accuracy, with the omics agents adding a smaller but statistically significant gain in AUROC and coverage-stratified AUROC on the known targets. The time split makes the point more sharply: for targets that reached Phase 3 after 2016, druggability alone did as well as the full model. In hindsight this is not surprising. A known drug target is, almost by definition, a protein that someone has managed to drug, and tumour omics cannot tell us that. What the omics layers do contribute is the direction of intervention for each candidate and an explanation tied to concrete molecular changes, neither of which a druggability score provides. The literature check shows that this direction should still be read with care. Two of the ten candidates we checked were called for restoration because they were lower in bulk tumour than in normal tissue, while experiments suggest that cancer cells depend on them; bulk tissue mixes tumour, stromal and immune cells, and a lower average level does not mean the gene is lost in the cancer cells themselves.
+
+A broader lesson concerns benchmarking. Two controls with no biological content performed on a par with published integration methods; without the coverage adjustment Borda count would have looked like the best agent-based method, and without the leakage test we would have reported an AUROC close to 0.9. We would encourage others to report stratified AUROC, time-split results and feature-level leakage tests\cite{gillis2011,haynes2018,kaufman2012}.
+
+This study has clear limitations. The copy-number and mutation layers come from only 58 patients, and without promoter-level annotation the methylation agent cannot vote on direction. On this cohort the coalition search always chose the full set of eligible agents, so its benefit over a static coalition remains theoretical for now. The coordinator is supervised and therefore only as good as the known-target list, and unlabelled genes should not be read as true negatives\cite{elkan2008}. The list also includes targets of supportive-care drugs that happened to be tested in breast cancer patients, which adds noise to both the benchmark and the time split. The druggability agent relies on a current release of Open Targets tractability data; we removed every clinical field, but structural and localisation evidence gathered after 2016 may still flatter it in the time split. DepMap scores were available for just 156 genes, and none of the methods tracked them. Finally, everything here comes from a single cohort and cancer type. We plan to derive promoter-level methylation from probe data, extend the analysis to other TCGA cancers and to labels split by approval date, add genome-wide DepMap dependency as an agent, check candidates in independent cohorts, and replace ChEMBL classes with protein families that do not encode drug history.
+
+\section*{Methods}
+
+\subsection*{Data}
+
+TCGA breast invasive carcinoma data were taken from the Broad GDAC Firehose release of 28 January 2016\cite{firehose}. These comprised RSEM gene counts for 112 matched tumour--normal pairs, gene-level methylation for 90 pairs, copy-number segments for 58 pairs and protein-altering somatic mutations for the 58 patients with all layers available. Mutation recurrence and gene classification were based on all 977 patients in the mutation file.
+
+Most rows of the archived expression results had lost their gene identifiers, so we recomputed differential expression from the saved count matrix. We applied TMM normalisation\cite{robinson2010}, converted to log2 counts per million with a prior count of 0.5\cite{law2014}, and fitted a paired moderated $t$-test with empirical Bayes variance shrinkage\cite{smyth2004,ritchie2015}. For the 2,434 genes that the archive had reported as significant, our log2 fold changes matched the archived values closely (Pearson $r = 0.99998$; largest absolute difference 0.093). The recomputation increased the number of genes measured in all four layers from 1,115 to 2,334. For methylation (4,290 genes) and copy number (27,882 genes) we used the archived paired gene-level analyses. Network context was based on STRING 12.0\cite{szklarczyk2023}, keeping edges with a combined score of at least 0.7 and some experimental support; this gave 35,134 edges covering 7,106 measured genes.
+
+\subsection*{Agent messages}
+
+We write $\mathcal{G}$ for the 31,036 genes measured in at least one layer and $\mathcal{A} = \{E, M, C, U\}$ for the expression, methylation, copy-number and mutation agents. For gene $g$, agent $i$ sends the message $\langle m_i, s_i, d_i, \varepsilon_i \rangle$: $m_i \in \{0,1\}$ says whether the layer measured the gene, $s_i \in [0,1]$ is the strength of the evidence, $d_i \in \{+1, -1, 0\}$ is its direction (gain, loss or unknown), and $\varepsilon_i$ marks eligibility. An agent that did not measure the gene abstains by sending $\langle 0, \cdot, 0, \text{false}\rangle$.
+
+For expression, methylation and copy number, every measured gene has an effect size $x_i(g)$ (log2 fold change, change in beta value, or log2 copy ratio) and a Benjamini--Hochberg adjusted $q$-value $q_i(g)$\cite{bh1995}. Writing $\mathrm{pct}_i$ for the mid-rank percentile within layer $i$, the evidence score is
+\begin{equation}
+s_i(g) = \tfrac{1}{2}\left[\mathrm{pct}_i\big(|x_i(g)|\big) + \mathrm{pct}_i\big(-\log_{10} q_i(g)\big)\right].
+\label{eq:score}
+\end{equation}
+This favours genes whose change is both large and reliable, and it puts all layers on the same scale without pretending they share a unit. For mutation, $s_U(g)$ is the percentile of the fraction of patients with a protein-altering variant. A gene that was sequenced but carries no variant is treated as a measured zero rather than as missing.
+
+Expression and copy number take their direction from the sign of the effect. A mutation counts as activating ($+1$) if it is a missense variant seen in at least three of the 977 patients\cite{chang2016} in a gene that the 20/20 rule classifies as an oncogene\cite{vogelstein2013}. It counts as loss-of-function ($-1$) if it truncates the protein or recurs in a 20/20 tumour suppressor. We did not assign a direction to methylation, since gene-level methylation without promoter annotation cannot be interpreted as silencing\cite{jones2012}; it does, however, contribute to disease relevance. An observation is called altered if $q < 0.05$ and its effect passes the layer threshold ($|\log_2 \mathrm{FC}| \ge 1$, $|\Delta\beta| \ge 0.1$ or $|\log_2$ copy ratio$| \ge 0.1$), or, for mutation, if the gene carries a classified variant. It is eligible ($\varepsilon_i = 1$) only if it is altered and has a non-zero direction. Encoding inhibition ($I$) as $h = +1$ and restoration ($R$) as $h = -1$, the supporting and opposing evidence are
+\begin{equation}
+p_i(g,h) = m_i s_i \,\mathbb{1}[\varepsilon_i = 1,\ d_i = h], \qquad n_i(g,h) = m_i s_i \,\mathbb{1}[\varepsilon_i = 1,\ d_i = -h].
+\label{eq:pn}
+\end{equation}
+
+\subsection*{Network context agent}
+
+Disease relevance summarises all of a gene's measured evidence, including methylation: $D(g) = \frac{1}{|\mathcal{A}|}\sum_{i} m_i(g)\, s_i(g)$. Dividing by the number of agents, not the number of measured layers, stops a gene seen in one layer from matching a gene that is equally strong in all four. Network context is then the edge-weighted average relevance of a gene's measured neighbours,
+\begin{equation}
+H(g) = \frac{\sum_{j \in N(g)} w_{gj} D(j)}{\sum_{j \in N(g)} w_{gj}},
+\label{eq:H}
+\end{equation}
+where $N(g)$ contains the partners with combined score $w_{gj} \ge 0.7$ and experimental support. We set $H(g) = 0$ when $N(g)$ is empty and do not propagate $H$ any further.
+
+\subsection*{Stage 1: direction-aware coalition game}
+
+Fix a gene $g$ and a hypothesis $h$. Let $\mathcal{E}_h = \{i : p_i > 0\}$ be the agents with eligible supporting evidence and $F = \frac{1}{4}\sum_{i \in \mathcal{A}} n_i$ the average opposing evidence across all agents. A coalition $S \subseteq \mathcal{E}_h$ has value
+\begin{equation}
+v(S) = \frac{1}{4}\sum_{i \in S}(p_i - \tau) + \frac{\beta}{6}\sum_{\{i,j\} \subseteq S} K_{ij}\sqrt{p_i p_j} - \delta\frac{|S|}{4}F + \mu\frac{|S|}{4}H, \qquad v(\emptyset) = 0.
+\label{eq:value}
+\end{equation}
+Each member earns its evidence less an entry cost $\tau$. Pairs of layers that are mechanistically compatible earn a bonus; here only expression and copy number ($K_{EC} = 1$) qualify, since their agreement points to a dosage effect, and the geometric mean means both have to be strong. Every member pays for evidence pointing the other way, and network context adds a term that grows with coalition size. Dividing by 4 (agents) and 6 (agent pairs) keeps values comparable across genes. The parameters were fixed before any benchmarking at $\tau = 0.25$, $\beta = 0.30$, $\delta = 0.50$ and $\mu = 0.15$.
+
+The winning coalition is $S^{*}_h = \arg\max_{S \subseteq \mathcal{E}_h} v(S)$, with score $T_h = v(S^{*}_h)$; ties go to the smaller coalition and then follow the agent order $E, M, C, U$. A gene's priority is $T = \max(T_I, T_R)$, and its directional confidence is
+\begin{equation}
+C_{\mathrm{dir}} = \frac{|T_I - T_R|}{T_I + T_R + \epsilon}, \qquad \epsilon = 10^{-12}.
+\label{eq:cdir}
+\end{equation}
+A gene with $T_I = T_R = 0$ is not nominated; one with $C_{\mathrm{dir}} < 0.2$ is called ambiguous; otherwise it takes the direction of the larger score. We select genes whose winning coalition has at least two members and whose direction is not ambiguous. The full procedure is given as Algorithm~\ref{alg:stage1}.
+
+\begin{algorithm}[ht]
+\caption{Stage 1 of CoMAG-Net for a single gene}
+\label{alg:stage1}
+\begin{algorithmic}[1]
+\REQUIRE messages $\langle m_i, s_i, d_i, \varepsilon_i \rangle_{i \in \mathcal{A}}$, context $H$, parameters $\tau, \beta, \delta, \mu$
+\ENSURE $T_I, T_R, C_{\mathrm{dir}}$, direction, coalitions $S^{*}_I, S^{*}_R$, Shapley values
+\FOR{$h \in \{I, R\}$}
+  \STATE compute $p_i, n_i$ by equation~\ref{eq:pn}; $F \leftarrow \frac{1}{4}\sum_i n_i$; $\mathcal{E}_h \leftarrow \{i : p_i > 0\}$
+  \STATE $S^{*}_h \leftarrow \emptyset$; $T_h \leftarrow 0$
+  \FOR{each $S \subseteq \mathcal{E}_h$, by size and then agent order}
+    \IF{$v(S) > T_h$}
+      \STATE $S^{*}_h \leftarrow S$; $T_h \leftarrow v(S)$
+    \ENDIF
+  \ENDFOR
+  \STATE $\phi_i \leftarrow a_i + \frac{1}{2}\sum_{j \in S^{*}_h \setminus \{i\}} b_{ij}$ for each $i \in S^{*}_h$ (equation~\ref{eq:shapley})
+\ENDFOR
+\STATE $C_{\mathrm{dir}} \leftarrow |T_I - T_R| / (T_I + T_R + \epsilon)$
+\IF{$T_I = T_R = 0$}
+  \STATE direction $\leftarrow$ not nominated
+\ELSIF{$C_{\mathrm{dir}} < 0.2$}
+  \STATE direction $\leftarrow$ ambiguous
+\ELSE
+  \STATE direction $\leftarrow \arg\max_h T_h$
+\ENDIF
+\end{algorithmic}
+\end{algorithm}
+
+\subsection*{Properties of the game}
+
+If we write $a_i = \frac{1}{4}(p_i - \tau - \delta F + \mu H)$ for agent $i$'s standalone term and $b_{ij} = \frac{\beta}{6}K_{ij}\sqrt{p_i p_j} \ge 0$ for the pair term, equation~\ref{eq:value} takes the simpler form
+\begin{equation}
+v(S) = \sum_{i \in S} a_i + \sum_{\{i,j\} \subseteq S} b_{ij}.
+\label{eq:quad}
+\end{equation}
+Three properties follow directly.
+
+\begin{proposition}[Abstention and bounded context]
+\label{prop:abstain}
+If $m_i(g) = 0$ or $\varepsilon_i(g) = 0$, agent $i$ has no effect on $T_I$ or $T_R$. If no agent is eligible for $h$, then $S^{*}_h = \emptyset$ and $T_h = 0$, whatever the value of $H$.
+\end{proposition}
+\noindent\textit{Proof.} By equation~\ref{eq:pn}, such an agent has $p_i = n_i = 0$; it is therefore not in $\mathcal{E}_h$ and contributes nothing to $F$. If $\mathcal{E}_h$ is empty, the only coalition is $\emptyset$, whose value is 0, and $H$ enters $v$ only through $|S|$. $\square$
+
+\begin{proposition}[Supermodularity]
+\label{prop:super}
+For $S \subseteq S' \subseteq \mathcal{E}_h$ and $k \in \mathcal{E}_h \setminus S'$, $v(S' \cup \{k\}) - v(S') \ge v(S \cup \{k\}) - v(S)$. Consequently, if $a_i > 0$ for every eligible agent, the full set $\mathcal{E}_h$ is optimal.
+\end{proposition}
+\noindent\textit{Proof.} From equation~\ref{eq:quad}, adding $k$ to $S$ changes the value by $a_k + \sum_{j \in S} b_{jk}$. Since $b_{jk} \ge 0$, this cannot shrink as $S$ grows. If every $a_i$ is positive, so is every marginal gain. $\square$
+
+Put informally, an agent that is worth adding to a small coalition is also worth adding to a larger one, so agreement is never penalised. Opposing evidence lowers every $a_i$ by the same amount, which is why the search only drops weak supporters when there is strong evidence for the other hypothesis.
+
+\begin{proposition}[Closed-form Shapley value]
+\label{prop:shapley}
+For each member of $S^{*}_h$, the Shapley value in the game restricted to $S^{*}_h$ is
+\begin{equation}
+\phi_i = a_i + \frac{1}{2}\sum_{j \in S^{*}_h \setminus \{i\}} b_{ij}, \qquad \sum_{i \in S^{*}_h}\phi_i = T_h.
+\label{eq:shapley}
+\end{equation}
+\end{proposition}
+\noindent\textit{Proof.} The Shapley value is linear in the game. In the additive part $\sum_i a_i \mathbb{1}[i \in S]$ each player simply receives $a_i$. Each pair term $b_{ij}\mathbb{1}[i, j \in S]$ is a scaled unanimity game on $\{i, j\}$, which the symmetry and null-player axioms split equally between $i$ and $j$. The sum then follows from efficiency\cite{shapley1953}. $\square$
+
+A small example helps. Suppose a gene has $p_E = 0.8$ and $p_C = 0.7$ in favour of inhibition, a third agent opposes with 0.4, and $H = 0.6$. Then $F = 0.10$, $a_E = 0.1475$, $a_C = 0.1225$ and $b_{EC} = 0.0374$. The best coalition is $\{E, C\}$ with $T_I = 0.3074$, split as $\phi_E = 0.1662$ and $\phi_C = 0.1412$. If the opposing agent is the only one supporting restoration, $T_R = 0.0131$ and $C_{\mathrm{dir}} = 0.918$. The unit tests of our implementation check these numbers. Because each gene and hypothesis involves at most $2^{|\mathcal{E}_h|} \le 16$ subsets, each costing $O(|\mathcal{A}|^2)$, the game scales linearly with the number of genes, and exact enumeration avoids the sampling error of approximate Shapley estimators\cite{lundberg2017}.
+
+\subsection*{Stage 2: druggability, tumour expression and the coordinator}
+
+The druggability agent uses Open Targets tractability data\cite{ochoa2023}. For small molecules it considers high- or medium-quality pockets and druggable protein families; for antibodies it considers membrane or secreted localisation according to UniProt, Gene Ontology, signal-peptide or transmembrane prediction, and the Human Protein Atlas. We deliberately removed every field that records an approved drug, a clinical candidate or a phase 1 trial before scoring, so that the agent describes the protein rather than its drug history. The agent's score is the percentile of the fraction of remaining criteria a protein meets. The tumour expression agent reports the percentile of mean log2 expression across tumour and normal samples, on the reasoning that a target has to be present in the tissue to be reached.
+
+For each gene the coordinator receives 13 inputs, $\mathbf{z}(g) = [s_E, s_M, s_C, s_U, \sum_i p_i^{I}, \sum_i p_i^{R}, T_I, T_R, C_{\mathrm{dir}}, H, D, \mathrm{Dg}, X]$, with unmeasured layer scores set to zero after the game, $\mathrm{Dg}$ the druggability score and $X$ tumour expression. It fits an L2-regularised logistic regression on standardised inputs, $\hat{y}(g) = \sigma(w_0 + \mathbf{w}^{\top}\tilde{\mathbf{z}}(g))$, with balanced class weights and $C = 1$; we did not tune any setting. Scores are cross-fitted (Supplementary Algorithm~S1): genes are split into five stratified folds, each fold is scored by a model fitted to the other four, and the whole procedure is repeated with seeds 11 to 15 and averaged.
+
+
+
+\subsection*{Evaluation protocol}
+
+We took as positives the genes listed in the Open Targets Platform (MONDO\_0007254)\cite{ochoa2023} as the mechanism target of a breast cancer drug that has reached Phase 3 (including Phase 2/3) or approval. Open Targets lists 715 drugs at Phase 2 or beyond, giving 1,762 drug--target pairs; 268 of the resulting targets fall within our 31,036 measured genes, a prevalence of 0.86\%. Every method was evaluated on the same genes and labels. Unlabelled genes were treated as unlabelled rather than negative\cite{elkan2008}.
+
+AUROC was computed as the Mann--Whitney probability that a random positive ranks above a random unlabelled gene, counting ties as one half\cite{hanley1982}. Average precision summarises the precision--recall curve\cite{davis2006}. For the head of the ranking we report precision among the top 50 genes and $\mathrm{NDCG}@k = \sum_{r=1}^{k} y_{(r)}/\log_2(r+1) \big/ \sum_{r=1}^{\min(k,|P|)} 1/\log_2(r+1)$ with $k = 50$, breaking ties by gene name\cite{jarvelin2002}. As an independent functional check, we report the Spearman correlation with the negative median DepMap Chronos score\cite{dempster2021} for the 156 genes that have one.
+
+Known targets tend to be measured in more layers and to have more interaction partners than other genes, so we also computed stratified AUROC. If $c(g)$ is a stratum label and $P_c$, $U_c$ are the positives and unlabelled genes in stratum $c$,
+\begin{equation}
+\mathrm{AUROC}_{\mathrm{strat}} = \frac{\sum_c |P_c|\,\mathrm{AUROC}_c}{\sum_c |P_c|},
+\label{eq:strat}
+\end{equation}
+so each positive is compared only with genes from its own stratum, and strata without both positives and unlabelled genes are skipped. For the coverage check the strata are the number of layers in which a gene was measured; for the degree check, genes without a STRING partner form one stratum and the rest are split into ten quantile bins of degree. Confidence intervals and two-sided $p$-values come from 1,000 paired bootstrap resamples of genes (seed 11), with every method scored on the same resample.
+
+Before running each new model (the agent baselines, CoMAG-Net and the extended model), we wrote down its inputs, settings, planned comparisons and decision rule in a dated protocol, and we report every variant listed there. A model was only accepted if it passed a leakage test, in which each added feature is evaluated on its own; a model was rejected if one of its features separated known targets mainly because it reflects earlier drug research.
+
+\subsection*{Time-split validation}
+
+For every drug in the label set at Phase 3, Phase 2/3 or approval (197 drugs), we queried the ClinicalTrials.gov API (version 2) for Phase 3 trials with the condition ``breast cancer'' and the drug as an intervention, after removing salt names, and recorded the earliest start date. A target was called old if at least one of its drugs had a Phase 3 trial starting before 1 January 2016, new if all of its drugs were dated and the earliest started on or after that date, and excluded otherwise (26 drugs had no matching trial). The coordinator, with the same inputs and settings as above, was fitted once to all genes with the old targets as positives. Evaluation used the new targets as positives and all genes that were not old or excluded targets as the background; confidence intervals and $p$-values came from 1,000 paired bootstrap resamples of the evaluation genes. The comparators, the split rules and the caveat about current tractability data were recorded in a protocol before the analysis was run. The restriction to anticancer targets was decided afterwards and is reported as post hoc.
+
+\subsection*{Literature check}
+
+For the ten highest-ranked genes that are not known targets and have a stage 1 direction ($C_{\mathrm{dir}} \ge 0.2$), we searched PubMed for the gene symbol in the title or abstract together with ``breast cancer'' (or ``cancer'' when there were no breast cancer hits), read the most relevant abstracts, and recorded whether functional evidence supported, contradicted or did not address the proposed direction.
+
+\subsection*{Baselines}
+
+All baselines start from the same agent scores. The fixed methods are equal-weighted rank aggregation, robust rank aggregation\cite{kolde2012}, TOPSIS\cite{hwang1981}, PPI-based neighbourhood scoring ($0.5D + 0.5H$) and the static coalition of all eligible agents. The agent-based methods are majority vote and Borda count over agent rankings, trust-weighted consensus with fixed agent weights, a communicating-agents scheme in which the copy-number and methylation agents tell the expression agent whether they can account for its change, and DeGroot network consensus with a stubbornness of 0.5\cite{degroot1974,wooldridge2009}. Two further controls use no omics method at all and rank genes by STRING degree and by the number of measured layers.
+
+\subsection*{Implementation}
+
+CoMAG-Net is written in Python using pandas and scikit-learn. Eleven unit tests cover the worked example, Shapley efficiency, abstention, measured-zero mutations, tie-breaking and the exhaustive search. On a two-core virtual machine, stage 1 scored all 31,036 genes in 1.5 s, and a complete cross-fitted run of stage 2 took 1.8 s. All settings are listed in Supplementary Table~S1.
+
+\subsection*{Use of artificial intelligence tools}
+
+Claude (Anthropic), a large language model, was used to assist with writing and running the analysis code, producing the figures, and drafting and editing the manuscript. The authors reviewed and verified all code, results and text and take full responsibility for them.
+
+\section*{Data availability}
+
+TCGA data are available from the Broad GDAC Firehose (release 2016\_01\_28). Open Targets, STRING 12.0 and DepMap data can be obtained from their providers. All processed data, pre-specified protocols and benchmark tables generated in this study are available at \url{https://github.com/Maggiee18/intelligent-drug-compatibility-analysis}.
+
+\section*{Code availability}
+
+The CoMAG-Net implementation, its unit tests and the scripts needed to reproduce every number and figure are available at \url{https://github.com/Maggiee18/intelligent-drug-compatibility-analysis}.
+
+\begin{thebibliography}{99}
+\bibitem{tcga2012} Cancer Genome Atlas Network. Comprehensive molecular portraits of human breast tumours. \textit{Nature} \textbf{490}, 61--70 (2012).
+\bibitem{firehose} Broad Institute TCGA Genome Data Analysis Center. Analysis-ready standardized TCGA data from Broad GDAC Firehose 2016\_01\_28 run. \textit{Broad Institute of MIT and Harvard} \url{https://doi.org/10.7908/C11G0KM9} (2016).
+\bibitem{ochoa2023} Ochoa, D. \textit{et al.} The next-generation Open Targets Platform: reimagined, redesigned, rebuilt. \textit{Nucleic Acids Res.} \textbf{51}, D1353--D1359 (2023).
+\bibitem{tsherniak2017} Tsherniak, A. \textit{et al.} Defining a cancer dependency map. \textit{Cell} \textbf{170}, 564--576 (2017).
+\bibitem{dempster2021} Dempster, J. M. \textit{et al.} Chronos: a cell population dynamics model of CRISPR experiments that improves inference of gene fitness effects. \textit{Genome Biol.} \textbf{22}, 343 (2021).
+\bibitem{hasin2017} Hasin, Y., Seldin, M. \& Lusis, A. Multi-omics approaches to disease. \textit{Genome Biol.} \textbf{18}, 83 (2017).
+\bibitem{gillis2011} Gillis, J. \& Pavlidis, P. The impact of multifunctional genes on ``guilt by association'' analysis. \textit{PLoS ONE} \textbf{6}, e17258 (2011).
+\bibitem{haynes2018} Haynes, W. A., Tomczak, A. \& Khatri, P. Gene annotation bias impedes biomedical research. \textit{Sci. Rep.} \textbf{8}, 1362 (2018).
+\bibitem{kaufman2012} Kaufman, S., Rosset, S., Perlich, C. \& Stitelman, O. Leakage in data mining: formulation, detection, and avoidance. \textit{ACM Trans. Knowl. Discov. Data} \textbf{6}, 15 (2012).
+\bibitem{argelaguet2018} Argelaguet, R. \textit{et al.} Multi-Omics Factor Analysis: a framework for unsupervised integration of multi-omics data sets. \textit{Mol. Syst. Biol.} \textbf{14}, e8124 (2018).
+\bibitem{dimitrakopoulos2018} Dimitrakopoulos, C. \textit{et al.} Network-based integration of multi-omics data for prioritizing cancer genes. \textit{Bioinformatics} \textbf{34}, 2441--2448 (2018).
+\bibitem{kolde2012} Kolde, R., Laur, S., Adler, P. \& Vilo, J. Robust rank aggregation for gene list integration and meta-analysis. \textit{Bioinformatics} \textbf{28}, 573--580 (2012).
+\bibitem{hwang1981} Hwang, C.-L. \& Yoon, K. \textit{Multiple Attribute Decision Making: Methods and Applications} (Springer, 1981).
+\bibitem{turanli2019} Turanli, B. \textit{et al.} Multi-omic data interpretation to repurpose subtype specific drug candidates for breast cancer. \textit{Front. Genet.} \textbf{10}, 420 (2019).
+\bibitem{mejia2018} Mej\'ia-Pedroza, R. A., Espinal-Enr\'iquez, J. \& Hern\'andez-Lemus, E. Pathway-based drug repositioning for breast cancer molecular subtypes. \textit{Front. Pharmacol.} \textbf{9}, 905 (2018).
+\bibitem{firoozbakht2022} Firoozbakht, F., Rezaeian, I., Rueda, L. \& Ngom, A. Computationally repurposing drugs for breast cancer subtypes using a network-based approach. \textit{BMC Bioinformatics} \textbf{23}, 143 (2022).
+\bibitem{cui2021} Cui, C. \textit{et al.} Drug repurposing against breast cancer by integrating drug-exposure expression profiles and drug--drug links based on graph neural network. \textit{Bioinformatics} \textbf{37}, 2930--2937 (2021).
+\bibitem{moretti2008} Moretti, S. \textit{et al.} Combining Shapley value and statistics to the analysis of gene expression data in children exposed to air pollution. \textit{BMC Bioinformatics} \textbf{9}, 361 (2008).
+\bibitem{albino2008} Albino, D. \textit{et al.} Identification of low intratumoral gene expression heterogeneity in neuroblastic tumors by genome-wide expression analysis and game theory. \textit{Cancer} \textbf{113}, 1412--1422 (2008).
+\bibitem{lundberg2017} Lundberg, S. M. \& Lee, S.-I. A unified approach to interpreting model predictions. In \textit{Advances in Neural Information Processing Systems} \textbf{30}, 4765--4774 (2017).
+\bibitem{shapley1953} Shapley, L. S. A value for n-person games. In \textit{Contributions to the Theory of Games II} (eds Kuhn, H. W. \& Tucker, A. W.) 307--317 (Princeton University Press, 1953).
+\bibitem{wolpert1992} Wolpert, D. H. Stacked generalization. \textit{Neural Netw.} \textbf{5}, 241--259 (1992).
+\bibitem{degroot1974} DeGroot, M. H. Reaching a consensus. \textit{J. Am. Stat. Assoc.} \textbf{69}, 118--121 (1974).
+\bibitem{gillespie2022} Gillespie, M. \textit{et al.} The reactome pathway knowledgebase 2022. \textit{Nucleic Acids Res.} \textbf{50}, D687--D692 (2022).
+\bibitem{elkan2008} Elkan, C. \& Noto, K. Learning classifiers from only positive and unlabeled data. In \textit{Proc. 14th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining} 213--220 (2008).
+\bibitem{robinson2010} Robinson, M. D. \& Oshlack, A. A scaling normalization method for differential expression analysis of RNA-seq data. \textit{Genome Biol.} \textbf{11}, R25 (2010).
+\bibitem{law2014} Law, C. W., Chen, Y., Shi, W. \& Smyth, G. K. voom: precision weights unlock linear model analysis tools for RNA-seq read counts. \textit{Genome Biol.} \textbf{15}, R29 (2014).
+\bibitem{smyth2004} Smyth, G. K. Linear models and empirical Bayes methods for assessing differential expression in microarray experiments. \textit{Stat. Appl. Genet. Mol. Biol.} \textbf{3}, 3 (2004).
+\bibitem{ritchie2015} Ritchie, M. E. \textit{et al.} limma powers differential expression analyses for RNA-sequencing and microarray studies. \textit{Nucleic Acids Res.} \textbf{43}, e47 (2015).
+\bibitem{szklarczyk2023} Szklarczyk, D. \textit{et al.} The STRING database in 2023: protein-protein association networks and functional enrichment analyses for any sequenced genome of interest. \textit{Nucleic Acids Res.} \textbf{51}, D638--D646 (2023).
+\bibitem{bh1995} Benjamini, Y. \& Hochberg, Y. Controlling the false discovery rate: a practical and powerful approach to multiple testing. \textit{J. R. Stat. Soc. B} \textbf{57}, 289--300 (1995).
+\bibitem{chang2016} Chang, M. T. \textit{et al.} Identifying recurrent mutations in cancer reveals widespread lineage diversity and mutational specificity. \textit{Nat. Biotechnol.} \textbf{34}, 155--163 (2016).
+\bibitem{vogelstein2013} Vogelstein, B. \textit{et al.} Cancer genome landscapes. \textit{Science} \textbf{339}, 1546--1558 (2013).
+\bibitem{jones2012} Jones, P. A. Functions of DNA methylation: islands, start sites, gene bodies and beyond. \textit{Nat. Rev. Genet.} \textbf{13}, 484--492 (2012).
+\bibitem{hanley1982} Hanley, J. A. \& McNeil, B. J. The meaning and use of the area under a receiver operating characteristic (ROC) curve. \textit{Radiology} \textbf{143}, 29--36 (1982).
+\bibitem{davis2006} Davis, J. \& Goadrich, M. The relationship between precision-recall and ROC curves. In \textit{Proc. 23rd International Conference on Machine Learning} 233--240 (2006).
+\bibitem{jarvelin2002} J\"arvelin, K. \& Kek\"al\"ainen, J. Cumulated gain-based evaluation of IR techniques. \textit{ACM Trans. Inf. Syst.} \textbf{20}, 422--446 (2002).
+\bibitem{wooldridge2009} Wooldridge, M. \textit{An Introduction to MultiAgent Systems} 2nd edn (Wiley, 2009).
+\bibitem{barkal2019} Barkal, A. A. \textit{et al.} CD24 signalling through macrophage Siglec-10 is a target for cancer immunotherapy. \textit{Nature} \textbf{572}, 392--396 (2019).
+\bibitem{wang2021adam12} Wang, R. \textit{et al.} Hypoxia-inducible factor-dependent ADAM12 expression mediates breast cancer invasion and metastasis. \textit{Proc. Natl Acad. Sci. USA} \textbf{118}, e2020490118 (2021).
+\bibitem{tarullo2020} Tarullo, S. E. \textit{et al.} Postpartum breast cancer progression is driven by semaphorin 7a-mediated invasion and survival. \textit{Oncogene} \textbf{39}, 2772--2785 (2020).
+\bibitem{bhasin2023} Bhasin, S. \textit{et al.} Dependency of tamoxifen sensitive and resistant ER+ breast cancer cells on semaphorin 3C (SEMA3C) for growth. \textit{Cells} \textbf{12}, 1715 (2023).
+\bibitem{yang2018lama4} Yang, Z. X. \textit{et al.} MiR-539 inhibits proliferation and migration of triple-negative breast cancer cells by down-regulating LAMA4 expression. \textit{Cancer Cell Int.} \textbf{18}, 16 (2018).
+\end{thebibliography}
+
+\section*{Acknowledgements}
+
+This work was carried out as an Undergraduate Research Opportunities Programme (UROP) project at SRM University AP.
+
+\section*{Author contributions statement}
+
+[To be completed by the authors, for example: S.M.A., D.H.P. and L.M.Y. designed the method, performed the analysis and wrote the manuscript; A.D. supervised the project and revised the manuscript. All authors reviewed the manuscript.]
+
+\section*{Additional information}
+
+\textbf{Competing interests:} The authors declare no competing interests.
+
+\end{document}

@@ -1,0 +1,11 @@
+gene,rank_overall,CoMAG_direction,breast_cancer_evidence,direction_consistent,key_reference,doi
+CD24,3,inhibition,"CD24 is a dominant 'don't eat me' signal in triple-negative breast and ovarian cancer; antibody blockade of CD24-Siglec-10 reduced tumour growth in mice",yes,Barkal et al. 2019 Nature,10.1038/s41586-019-1456-0
+GDE1,4,inhibition,No cancer studies found in PubMed,not assessable,,
+SEMA3C,6,restoration,"ER-positive breast cancer cells depend on SEMA3C; a SEMA3C pathway inhibitor reduced growth",no (literature supports inhibition),Bhasin et al. 2023 Cells,10.3390/cells12131715
+ADAM12,8,inhibition,"HIF-dependent ADAM12 drives breast cancer invasion; inhibition impaired lung metastasis in mice",yes,Wang et al. 2021 PNAS,10.1073/pnas.2020490118
+SYNPO,9,restoration,No breast cancer studies found,not assessable,,
+SVEP1,10,restoration,No breast cancer studies found,not assessable,,
+GALNT12,12,restoration,"No breast cancer studies; suppresses bone metastasis in prostate cancer but promotes glioblastoma",not assessable,Yang et al. 2024 Int J Biol Sci,10.7150/ijbs.91925
+LCP1,13,restoration,Prognostic and immune infiltration marker in triple-negative breast cancer; no functional direction,not assessable,Pan et al. 2024 BMC Immunol,10.1186/s12865-024-00635-x
+LAMA4,14,restoration,"LAMA4 knockdown inhibited proliferation and migration of triple-negative breast cancer cells",no (literature supports inhibition),Yang et al. 2018 Cancer Cell Int,10.1186/s12935-018-0512-4
+SEMA7A,15,inhibition,"SEMA7A drives postpartum breast cancer invasion and survival; proposed as a therapeutic target",yes,Tarullo et al. 2020 Oncogene,10.1038/s41388-020-1192-9

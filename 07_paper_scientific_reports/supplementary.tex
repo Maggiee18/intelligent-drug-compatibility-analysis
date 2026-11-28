@@ -1,0 +1,129 @@
+\documentclass[fleqn,10pt]{wlscirep}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\renewcommand{\algorithmicrequire}{\textbf{Input:}}
+\renewcommand{\algorithmicensure}{\textbf{Output:}}
+\renewcommand{\thealgorithm}{S\arabic{algorithm}}
+\graphicspath{{figs/}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\title{Supplementary Information: A cooperative multi-agent game for explainable breast cancer target prioritisation from multi-omics evidence}
+\author[1]{Sai Meghana Annepu}
+\author[1]{Devi Harshitha Penugonda}
+\author[1]{Lakshmi Maheswari Yedumbakula}
+\author[1,*]{Ashmita Dey}
+\affil[1]{Department of Computer Science and Engineering, SRM University AP, Amaravati, Andhra Pradesh 522240, India}
+\affil[*]{ashmita.de@srmap.edu.in}
+\begin{abstract}
+This file contains Supplementary Figs.~S1 and S2, Supplementary Tables~S1 to S3 and Supplementary Algorithm~S1.
+\end{abstract}
+\begin{document}
+\flushbottom
+\maketitle
+\thispagestyle{empty}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.55\linewidth]{FigureS1.png}
+\caption{\textbf{Gene selection in stage 1 of CoMAG-Net.} Grey bars give the number of genes measured in each layer and dark bars the successive filtering steps. The magenta bar shows the 503 genes that are supported by at least two agreeing layers and have a clear direction.}
+\end{figure}
+
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.5\linewidth]{FigureS2.png}
+\caption{\textbf{Trust weights learned by the coordinator.} Standardised logistic regression coefficients, averaged over the 25 cross-fitted models. Magenta, stage 2 agents; blue, stage 1 outputs; grey, omics and context messages. Because correlated inputs share credit, negative coefficients should not be interpreted one by one.}
+\end{figure}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Component & Setting \\
+\midrule
+Significance & Benjamini--Hochberg $q < 0.05$ \\
+Effect thresholds & $|\log_2 \mathrm{FC}| \ge 1$; $|\Delta\beta| \ge 0.1$; $|\log_2$ copy ratio$| \ge 0.1$ \\
+Activating mutation & recurrent missense variant ($\ge 3$ of 977 patients) in a 20/20 oncogene \\
+Loss-of-function mutation & truncating variant, or recurrent variant in a 20/20 tumour suppressor \\
+Game parameters & $\tau = 0.25$, $\beta = 0.30$, $\delta = 0.50$, $\mu = 0.15$ \\
+Compatible layer pair & $K_{EC} = 1$, all other pairs 0 \\
+Selection rule & best coalition with at least 2 members and $C_{\mathrm{dir}} \ge 0.2$ \\
+Interaction network & STRING 12.0, combined score $\ge 0.7$, experimental score $> 0$ \\
+Coordinator & logistic regression, L2, $C = 1$, class-balanced, standardised inputs \\
+Cross fitting & 5 stratified folds, repeated with seeds 11 to 15 \\
+Bootstrap & 1,000 paired resamples of genes, seed 11 \\
+Degree strata & 10 quantile bins of STRING degree \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Settings used in all experiments.} No setting was tuned on the benchmark labels.}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$\mathcal{A} = \{E, M, C, U\}$ & expression, methylation, copy number and mutation agents \\
+$m_i(g)$ & 1 if agent $i$ measured gene $g$, otherwise 0 \\
+$s_i(g)$ & evidence score in $[0,1]$ \\
+$d_i(g)$ & direction: $+1$ gain, $-1$ loss, $0$ unknown \\
+$\varepsilon_i(g)$ & eligibility: altered and directional \\
+$p_i, n_i$ & supporting and opposing evidence for hypothesis $h$ \\
+$F$ & mean opposing evidence for $h$ \\
+$D(g), H(g)$ & disease relevance and network context \\
+$v(S)$ & value of coalition $S$ \\
+$S^{*}_h, T_h$ & best coalition and its value for hypothesis $h \in \{I, R\}$ \\
+$C_{\mathrm{dir}}$ & directional confidence \\
+$\phi_i$ & Shapley value of agent $i$ in $S^{*}_h$ \\
+$\tau, \beta, \delta, \mu$ & nomination cost, cooperation reward, opposition penalty, context weight \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Notation.}}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{1.3cm}p{1.6cm}p{7.6cm}p{2.3cm}p{3.2cm}@{}}
+\toprule
+Gene (rank) & CoMAG-Net direction & Evidence in the literature & Agrees with direction? & Reference \\
+\midrule
+CD24 (3) & Inhibit & Dominant ``don't eat me'' signal in triple-negative breast cancer; antibody blockade reduced tumour growth in mice & Yes & Barkal \textit{et al.} 2019, Nature \\
+GDE1 (4) & Inhibit & No cancer studies found & Not assessable & -- \\
+SEMA3C (6) & Restore & ER-positive breast cancer cells depend on SEMA3C; a pathway inhibitor reduced growth & No & Bhasin \textit{et al.} 2023, Cells \\
+ADAM12 (8) & Inhibit & Drives hypoxia-induced invasion; inhibition impaired lung metastasis in mice & Yes & Wang \textit{et al.} 2021, PNAS \\
+SYNPO (9) & Restore & No breast cancer studies found & Not assessable & -- \\
+SVEP1 (10) & Restore & No breast cancer studies found & Not assessable & -- \\
+GALNT12 (12) & Restore & No breast cancer studies; suppresses bone metastasis in prostate cancer, promotes glioblastoma & Not assessable & Yang \textit{et al.} 2024, Int. J. Biol. Sci. \\
+LCP1 (13) & Restore & Prognostic and immune infiltration marker in triple-negative breast cancer only & Not assessable & Pan \textit{et al.} 2024, BMC Immunol. \\
+LAMA4 (14) & Restore & Knockdown inhibited proliferation and migration of triple-negative breast cancer cells & No & Yang \textit{et al.} 2018, Cancer Cell Int. \\
+SEMA7A (15) & Inhibit & Drives postpartum breast cancer invasion and survival; proposed as a target & Yes & Tarullo \textit{et al.} 2020, Oncogene \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Literature check of the ten highest-ranked new candidates with a clear direction.} Rank is the position in the main CoMAG-Net ranking of all 31,036 genes. PubMed was searched for each gene together with ``breast cancer'' (or ``cancer'' when there were no breast cancer hits).}
+\end{table}
+
+\begin{algorithm}[ht]
+\caption{Stage 2 of CoMAG-Net: cross-fitted coordinator }
+\label{alg:stage2}
+\begin{algorithmic}[1]
+\REQUIRE message matrix $Z \in \mathbb{R}^{|\mathcal{G}| \times 13}$, labels $y$, $K = 5$ folds, seeds $\{11, \dots, 15\}$
+\ENSURE out-of-fold scores $\hat{y}$, mean trust weights $\bar{\mathbf{w}}$
+\STATE $\hat{y} \leftarrow \mathbf{0}$
+\FOR{each seed $r$}
+  \STATE split $\mathcal{G}$ into $K$ stratified folds with seed $r$
+  \FOR{$k = 1$ to $K$}
+    \STATE standardise $Z$ using the training folds; fit the logistic coordinator
+    \STATE add $\frac{1}{5}\sigma(w_0 + \mathbf{w}^{\top}\tilde{\mathbf{z}})$ to $\hat{y}$ for genes in fold $k$; store $\mathbf{w}$
+  \ENDFOR
+\ENDFOR
+\STATE $\bar{\mathbf{w}} \leftarrow$ mean of the 25 stored weight vectors
+\end{algorithmic}
+\end{algorithm}
+\end{document}

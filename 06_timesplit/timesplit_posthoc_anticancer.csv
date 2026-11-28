@@ -1,0 +1,10 @@
+method,AUROC,lo,hi
+CoMAG-Net (trained on pre-2016 targets),0.975,0.957,0.989
+Omics agents only (same training),0.838,0.751,0.918
+Druggability agent alone,0.954,0.926,0.978
+Stage 1 coalition game only,0.578,0.402,0.776
+PNS,0.769,0.634,0.892
+TOPSIS,0.705,0.54,0.852
+Borda count,0.767,0.693,0.848
+Control: network degree,0.678,0.501,0.881
+Control: number of layers measured,0.799,0.751,0.869
