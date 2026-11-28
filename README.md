@@ -3,7 +3,7 @@
 Multi omics drug repurposing for breast cancer. We take matched tumour and normal samples from TCGA BRCA, find genes that are clearly altered across four molecular layers (expression, DNA methylation, copy number and somatic mutation), and rank existing drugs that act on those genes using graded evidence.
 
 UROP project, SRM University AP.
-Team: Sai Meghana Annepu, Devi Harshitha Penugonda, Lakshmi Maheswari Yedumbakula.
+Team: Annepu Sai Meghana, Penugonda Devi Harshitha, Yedumbakula Lakshmi Maheswari.
 Guide: Dr. Ashmita Dey, Assistant Professor.
 
 ## What is in this repository
